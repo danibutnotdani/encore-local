@@ -6,8 +6,8 @@
       "mis": "/igef/tecnica/computo/aulas/reservaciones",
       "mis_nombre": "Mis Reservaciones de Aulas",
       "calendario": "/igef/tecnica/computo/aulas/calendario",
-      "detalle": "Al aprobarse tu reservación, tu credencial de acceso queda habilitada para esa aula en el horario reservado.",
-      "cancelar": "Puedes cancelar tu reservación desde «Mis reservaciones» mientras esté pendiente o aprobada.",
+      "detalle": "Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.",
+      "cancelar": "Puede cancelar su reservación desde «Mis reservaciones» mientras esté pendiente o aprobada.",
       "fuente": "Preguntas frecuentes 1–4 (Reservación de Aulas)"
     },
     "auditorio": {
@@ -16,8 +16,8 @@
       "mis": "/igef/tecnica/computo/auditorios/reservaciones",
       "mis_nombre": "Mis Reservaciones de Auditorios",
       "calendario": "/igef/tecnica/computo/auditorios/calendario",
-      "detalle": "Cuando se aprueba, el evento aparece en el calendario de auditorios y el servicio le asigna una persona encargada, que ves en los detalles de tu reservación.",
-      "cancelar": "Puedes cancelar tu reservación desde «Mis reservaciones» mientras esté pendiente o aprobada.",
+      "detalle": "Cuando se aprueba, el evento aparece en el calendario de auditorios y el servicio le asigna una persona encargada, que usted ve en los detalles de su reservación.",
+      "cancelar": "Puede cancelar su reservación desde «Mis reservaciones» mientras esté pendiente o aprobada.",
       "fuente": "Preguntas frecuentes 5–7 (Reservación de Auditorios)"
     },
     "estacionamiento": {
@@ -25,7 +25,7 @@
       "crear": "/igef/tecnica/computo/estacionamiento/solicitar",
       "mis": "/igef/tecnica/computo/estacionamiento/solicitudes",
       "mis_nombre": "Mis Solicitudes Sticker o Tarjeta de Estacionamiento",
-      "cancelar": "Puedes cancelar tu sticker desde «Mis solicitudes», aunque ya esté aprobado.",
+      "cancelar": "Puede cancelar su sticker desde «Mis solicitudes», aunque ya esté aprobado.",
       "fuente": "Preguntas frecuentes 19–22 (Sticker para Acceso al Estacionamiento)"
     },
     "vehiculo": {
@@ -33,7 +33,7 @@
       "crear": "/igef/tecnica/vehiculos/apartado/solicitar",
       "mis": "/igef/tecnica/vehiculos/apartado/solicitudes",
       "mis_nombre": "Mis Solicitudes de Apartado de Vehículo",
-      "cancelar": "Puedes cancelar tu apartado desde «Mis solicitudes» hasta antes de su inicio.",
+      "cancelar": "Puede cancelar su apartado desde «Mis solicitudes» hasta antes de su inicio.",
       "fuente": "Preguntas frecuentes 23–26 (Apartado de Vehículos)"
     },
     "computo": {
@@ -41,7 +41,7 @@
       "crear": "/igef/tecnica/computo/servicio/solicitud",
       "mis": "/igef/tecnica/computo/servicio/solicitudes",
       "mis_nombre": "Mis Solicitudes de Servicio de Cómputo",
-      "cancelar": "Puedes cancelar tu solicitud desde «Mis solicitudes» mientras esté pendiente o asignada.",
+      "cancelar": "Puede cancelar su solicitud desde «Mis solicitudes» mientras esté pendiente o asignada.",
       "fuente": "Preguntas frecuentes 11–13 (Solicitud de Servicio)"
     },
     "mantenimiento": {
@@ -49,7 +49,7 @@
       "crear": "/igef/tecnica/infraestructura/mantenimiento/solicitud",
       "mis": "/igef/tecnica/infraestructura/mantenimiento/solicitudes",
       "mis_nombre": "Mis Solicitudes de Mantenimiento",
-      "cancelar": "Puedes cancelar tu solicitud desde «Mis solicitudes» mientras no se haya finalizado.",
+      "cancelar": "Puede cancelar su solicitud desde «Mis solicitudes» mientras no se haya finalizado.",
       "fuente": "Preguntas frecuentes 14–15 (Solicitud de Mantenimiento)"
     },
     "pantallas": {
@@ -57,7 +57,7 @@
       "crear": "/igef/tecnica/computo/pantallas/solicitar",
       "mis": "/igef/tecnica/computo/pantallas/solicitudes",
       "mis_nombre": "Mis Solicitudes de Publicación en Pantalla",
-      "cancelar": "Puedes cancelar tu publicación mientras esté pendiente; al terminar su periodo, el servicio la retira de las pantallas.",
+      "cancelar": "Puede cancelar su publicación mientras esté pendiente; al terminar su periodo, el servicio la retira de las pantallas.",
       "fuente": "Preguntas frecuentes 16–18 (Publicación en Pantallas)"
     },
     "licencias": {
@@ -65,7 +65,7 @@
       "crear": "/igef/consejo-interno/licencias",
       "mis": "/igef/consejo-interno/licencias/solicitudes",
       "mis_nombre": "Mis Solicitudes de Licencias y Comisiones",
-      "cancelar": "Puedes cancelar hasta el día anterior al inicio del evento (si empieza el viernes, hasta el jueves a las 23:59). Los días de licencia se devuelven si cancelas antes de su inicio.",
+      "cancelar": "Puede cancelar hasta el día anterior al inicio del evento (si empieza el viernes, hasta el jueves a las 23:59). Los días de licencia se devuelven si cancela antes de su inicio.",
       "fuente": "Preguntas frecuentes 32–35 (Licencia con Goce de Sueldo y Comisión Menor)"
     }
   },
@@ -74,9 +74,9 @@
       "proposito": "La persona inicia la conversación.",
       "fuente": "",
       "respuestas": [
-        "¡Hola! Soy la ayuda de PSI. Pregúntame cómo funciona un servicio: aulas, auditorios, estacionamiento, vehículos, cómputo, mantenimiento, pantallas, licencias…",
-        "Hola, ¿qué duda tienes sobre PSI?",
-        "¡Buen día! Dime qué quieres hacer en la plataforma y te explico cómo."
+        "¡Hola! Soy la ayuda de PSI. Pregúnteme cómo funciona un servicio: aulas, auditorios, estacionamiento, vehículos, cómputo, mantenimiento, pantallas, licencias…",
+        "Hola, ¿qué duda tiene sobre PSI?",
+        "¡Buen día! Dígame qué quiere hacer en la plataforma y le explico cómo."
       ]
     },
     "despedida": {
@@ -85,16 +85,16 @@
       "respuestas": [
         "¡Con gusto! Aquí estoy si surge otra duda.",
         "Hasta luego.",
-        "Gracias a ti. Si tienes otra duda de PSI, escríbeme."
+        "Gracias a usted. Si tiene otra duda de PSI, escríbame."
       ]
     },
     "reiniciar": {
       "proposito": "La persona quiere empezar de cero; se borra el contexto.",
       "fuente": "",
       "respuestas": [
-        "Listo, empecemos de nuevo. ¿Qué duda tienes de PSI?",
-        "Conversación reiniciada. Cuéntame.",
-        "Borrón y cuenta nueva. ¿En qué te ayudo?"
+        "Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?",
+        "Conversación reiniciada. Cuénteme.",
+        "Borrón y cuenta nueva. ¿En qué le ayudo?"
       ]
     },
     "fuera_de_dominio": {
@@ -103,78 +103,78 @@
       "respuestas": [
         "Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.",
         "Lo siento, solo sé cómo funcionan los servicios de PSI.",
-        "Esa pregunta está fuera de lo que sé. Puedo explicarte cómo usar PSI."
+        "Esa pregunta está fuera de lo que sé. Puedo explicarle cómo usar PSI."
       ]
     },
     "accion_o_dato_propio": {
       "proposito": "Pide ver sus propios datos o que se haga una acción por la persona; el clasificador no puede, así que lo cede (atendido = false).",
       "fuente": "",
       "respuestas": [
-        "Eso necesita ver tus datos o hacer el trámite por ti, y yo solo explico cómo funciona PSI. Encore, el asistente de PSI, sí puede hacerlo.",
-        "No puedo consultar tus solicitudes ni actuar por ti. Pídeselo a Encore, o revisa «Mis solicitudes» del servicio.",
-        "Para eso hay que entrar a tu cuenta: Encore puede consultarlo o hacerlo contigo."
+        "Eso necesita ver sus datos o hacer el trámite por usted, y yo solo explico cómo funciona PSI. Encore, el asistente de PSI, sí puede hacerlo.",
+        "No puedo consultar sus solicitudes ni actuar por usted. Pídaselo a Encore, o revise «Mis solicitudes» del servicio.",
+        "Para eso hay que entrar a su cuenta: Encore puede consultarlo o hacerlo con usted."
       ]
     },
     "cuenta_pendiente": {
       "proposito": "La cuenta está PENDIENTE: se activa al completar el perfil o la activa la administración.",
       "fuente": "lib/auth/profile.ts (completeProfile), components/auth/profile-completion-dialog.tsx, lib/auth/user.ts; tutorial «¿Cómo completar su perfil?»",
       "respuestas": [
-        "Tu cuenta queda **pendiente** hasta que completas tu perfil en la ventana «¡Bienvenido! Completa tu perfil»: nombre, sobrenombre, género, teléfonos, sede, área y subárea. Al guardarlo, tu cuenta pasa a activa. Mientras esté pendiente no puedes usar el resto de la plataforma.",
-        "Una cuenta nueva empieza pendiente. Para activarla, llena la ventana «Completa tu perfil» (datos personales, teléfonos, sede, área y subárea) y presiona «Completar perfil y continuar». También la administración de la plataforma puede activarla con tu sede y área.",
-        "Se activa completando tu perfil: nombre, teléfonos, sede, área y subárea. Si tu sede todavía no tiene áreas, pide a la administración de la plataforma que dé de alta una, o elige otra sede. Hay un tutorial: «¿Cómo completar su perfil?» en [Tutoriales](/tutoriales)."
+        "Su cuenta queda **pendiente** hasta que completa su perfil en la ventana «¡Bienvenido! Completa tu perfil»: nombre, sobrenombre, género, teléfonos, sede, área y subárea. Al guardarlo, su cuenta pasa a activa. Mientras esté pendiente no puede usar el resto de la plataforma.",
+        "Una cuenta nueva empieza pendiente. Para activarla, llene la ventana «Completa tu perfil» (datos personales, teléfonos, sede, área y subárea) y presione «Completar perfil y continuar». También la administración de la plataforma puede activarla con su sede y área.",
+        "Se activa completando su perfil: nombre, teléfonos, sede, área y subárea. Si su sede todavía no tiene áreas, pida a la administración de la plataforma que dé de alta una, o elija otra sede. Hay un tutorial: «¿Cómo completar su perfil?» en [Tutoriales](/tutoriales)."
       ]
     },
     "iniciar_sesion": {
       "proposito": "No puede entrar; un diagnóstico de tres preguntas (paso 1 a 3) separa cuenta pendiente, correo no institucional y cuenta eliminada.",
       "fuente": "lib/auth/index.ts (mensajes «Solo se pueden crear cuentas con un correo institucional» y «Tu cuenta ya no tiene acceso»), lib/auth/google.ts (dominios de la instancia)",
       "respuestas": [
-        "Revisemos por qué no entras.",
+        "Revisemos por qué no puede entrar.",
         "Vamos a encontrar la causa con unas preguntas.",
-        "Te ayudo a ubicar el problema."
+        "Le ayudo a ubicar el problema."
       ]
     },
     "reservar_espacio": {
       "proposito": "Apartar un aula o un auditorio; pregunta cuál si no lo dice.",
       "fuente": "Preguntas frecuentes 1–7; rutas de ElementoNavegacion",
       "respuestas": [
-        "Para {nombre}, entra a [crear la solicitud]({crear}). Antes revisa el [calendario]({calendario}), que muestra lo reservado y los horarios libres. Tu solicitud queda pendiente hasta que el servicio la aprueba; te avisamos cuando cambia de estado. {detalle}",
-        "Se pide en [{nombre}]({crear}). Mira primero el [calendario]({calendario}) para elegir un horario libre. Queda pendiente hasta que el servicio la aprueba. {detalle}",
-        "Revisa el [calendario]({calendario}) y luego llena la [solicitud]({crear}). El servicio la aprueba y te avisamos por correo y en la plataforma. {detalle}"
+        "Para {nombre}, entre a [crear la solicitud]({crear}). Antes revise el [calendario]({calendario}), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. {detalle}",
+        "Se pide en [{nombre}]({crear}). Mire primero el [calendario]({calendario}) para elegir un horario libre. Queda pendiente hasta que el servicio la aprueba. {detalle}",
+        "Revise el [calendario]({calendario}) y luego llene la [solicitud]({crear}). El servicio la aprueba y le avisamos por correo y en la plataforma. {detalle}"
       ]
     },
     "estacionamiento": {
       "proposito": "Sticker o tarjeta de estacionamiento y la pluma.",
       "fuente": "Preguntas frecuentes 19–22",
       "respuestas": [
-        "El sticker se pide en [Crear Solicitud de Sticker o Tarjeta de Estacionamiento]({crear}) con los datos de tu vehículo; cada placa solo puede tener un sticker vigente. Puedes entrar cuando el servicio aprueba tu solicitud y te entrega el sticker.",
-        "Necesitas los datos de tu vehículo para la [solicitud]({crear}); una placa, un sticker vigente. Si la pluma no te deja entrar o salir, puede que tu sticker haya quedado marcado como dentro: el servicio puede corregirlo, acércate a él.",
-        "Pídelo en [la solicitud de sticker]({crear}). Te avisamos con «Solicitud Aprobada» cuando ya puedes entrar. Las plumas registran cada entrada y salida; si una no te deja pasar, acércate al servicio."
+        "El sticker se pide en [Crear Solicitud de Sticker o Tarjeta de Estacionamiento]({crear}) con los datos de su vehículo; cada placa solo puede tener un sticker vigente. Puede entrar cuando el servicio aprueba su solicitud y le entrega el sticker.",
+        "Necesita los datos de su vehículo para la [solicitud]({crear}); una placa, un sticker vigente. Si la pluma no le deja entrar o salir, puede que su sticker haya quedado marcado como dentro: el servicio puede corregirlo, acérquese a él.",
+        "Pídalo en [la solicitud de sticker]({crear}). Le avisamos con «Solicitud Aprobada» cuando ya puede entrar. Las plumas registran cada entrada y salida; si una no le deja pasar, acérquese al servicio."
       ]
     },
     "vehiculo": {
       "proposito": "Apartar un vehículo del instituto.",
       "fuente": "Preguntas frecuentes 23–26",
       "respuestas": [
-        "Se aparta en [Crear Solicitud de Apartado de Vehículo]({crear}), de 3 a 30 días antes de la salida y por 15 días como máximo. Necesitas una licencia de manejo del tipo que pide el vehículo; el servicio te asigna uno libre de tu grupo.",
-        "Pide el vehículo entre 3 y 30 días antes de salir, por hasta 15 días, en [la solicitud]({crear}). El servicio registra la entrega antes de tu salida y, al regreso, el kilometraje final y el estado del vehículo.",
-        "Necesitas licencia de manejo del tipo que pide el vehículo. La [solicitud]({crear}) se hace de 3 a 30 días antes, por máximo 15 días. Te recordamos tu apartado 7 días y 1 día antes."
+        "Se aparta en [Crear Solicitud de Apartado de Vehículo]({crear}), de 3 a 30 días antes de la salida y por 15 días como máximo. Necesita una licencia de manejo del tipo que pide el vehículo; el servicio le asigna uno libre de su grupo.",
+        "Pida el vehículo entre 3 y 30 días antes de salir, por hasta 15 días, en [la solicitud]({crear}). El servicio registra la entrega antes de su salida y, al regreso, el kilometraje final y el estado del vehículo.",
+        "Necesita licencia de manejo del tipo que pide el vehículo. La [solicitud]({crear}) se hace de 3 a 30 días antes, por máximo 15 días. Le recordamos su apartado 7 días y 1 día antes."
       ]
     },
     "soporte_computo": {
       "proposito": "Pedir apoyo de la Unidad de Cómputo (equipo, programas, fallas).",
       "fuente": "Preguntas frecuentes 11–13",
       "respuestas": [
-        "Pide apoyo en [Crear Solicitud de Servicio de Cómputo]({crear}). El servicio asigna a una o más personas técnicas y te avisa; al terminar, la finalizan con una nota de lo que se hizo.",
-        "Para fallas de tu equipo o programas, llena la [solicitud de servicio de cómputo]({crear}). Si eres asistente de alguien, puedes pedirla a su nombre y los avisos les llegan a las dos personas.",
-        "Se reporta en [la solicitud de cómputo]({crear}). Te avisamos cuando se asigna a una persona técnica y cuando se finaliza."
+        "Pida apoyo en [Crear Solicitud de Servicio de Cómputo]({crear}). El servicio asigna a una o más personas técnicas y le avisa; al terminar, la finalizan con una nota de lo que se hizo.",
+        "Para fallas de su equipo o programas, llene la [solicitud de servicio de cómputo]({crear}). Si es asistente de alguien, puede pedirla a su nombre y los avisos les llegan a las dos personas.",
+        "Se reporta en [la solicitud de cómputo]({crear}). Le avisamos cuando se asigna a una persona técnica y cuando se finaliza."
       ]
     },
     "mantenimiento": {
       "proposito": "Reportar algo descompuesto en las instalaciones.",
       "fuente": "Preguntas frecuentes 14–15",
       "respuestas": [
-        "Repórtalo en [Crear Solicitud de Mantenimiento]({crear}). Tu solicitud recibe un folio; el servicio la autoriza, asigna a quien hará el trabajo y la finaliza con una nota. Te avisamos en cada paso.",
-        "Para fugas, puertas, luz y demás, usa la [solicitud de mantenimiento]({crear}). Recibe un folio y te avisamos cuando la autorizan, la asignan y la finalizan.",
+        "Repórtelo en [Crear Solicitud de Mantenimiento]({crear}). Su solicitud recibe un folio; el servicio la autoriza, asigna a quien hará el trabajo y la finaliza con una nota. Le avisamos en cada paso.",
+        "Para fugas, puertas, luz y demás, use la [solicitud de mantenimiento]({crear}). Recibe un folio y le avisamos cuando la autorizan, la asignan y la finalizan.",
         "Se pide en [la solicitud de mantenimiento]({crear}). El servicio la autoriza, la asigna y, al terminar, la finaliza con una nota."
       ]
     },
@@ -182,27 +182,27 @@
       "proposito": "Publicar imágenes o videos en las pantallas del instituto.",
       "fuente": "Preguntas frecuentes 16–18",
       "respuestas": [
-        "Pide la publicación en [Crear Solicitud de Publicación en Pantalla]({crear}). Se aceptan imágenes o video MP4, de hasta 100 MB cada uno, que subes a la carpeta de tu solicitud.",
-        "Las pantallas aceptan imágenes o MP4 de hasta 100 MB cada archivo. Se publica cuando el servicio aprueba tu [solicitud]({crear}), y para eso necesita tus archivos en la carpeta y que el periodo no haya terminado.",
-        "Sube imágenes o video MP4 (hasta 100 MB por archivo) a la carpeta de tu [solicitud]({crear}). Al terminar el periodo, el servicio la retira de las pantallas."
+        "Pida la publicación en [Crear Solicitud de Publicación en Pantalla]({crear}). Se aceptan imágenes o video MP4, de hasta 100 MB cada uno, que usted sube a la carpeta de su solicitud.",
+        "Las pantallas aceptan imágenes o MP4 de hasta 100 MB cada archivo. Se publica cuando el servicio aprueba su [solicitud]({crear}), y para eso necesita sus archivos en la carpeta y que el periodo no haya terminado.",
+        "Suba imágenes o video MP4 (hasta 100 MB por archivo) a la carpeta de su [solicitud]({crear}). Al terminar el periodo, el servicio la retira de las pantallas."
       ]
     },
     "licencias_consejo": {
       "proposito": "Licencias con goce de sueldo, comisiones menores y otros trámites de Consejo Interno.",
       "fuente": "Preguntas frecuentes 32–43 (Consejo Interno)",
       "respuestas": [
-        "Las licencias y comisiones se piden en [{nombre}]({crear}). Tienes 45 días de licencia por año calendario: se descuentan al aprobarse y se devuelven si cancelas antes de su inicio.",
-        "Tienes 45 días de licencia por año calendario. Puedes cancelar hasta el día anterior al inicio del evento. Mientras tengas una solicitud aprobada cuyo evento ya pasó y no esté finalizada, sube sus documentos posteriores para que la administración la finalice; hasta entonces no puedes pedir otro trámite de Consejo.",
-        "Se solicitan en [{nombre}]({crear}). Si hay que corregir una solicitud, se cancela y se registra una nueva con los datos corregidos, con su propia carpeta y una copia de tus documentos."
+        "Las licencias y comisiones se piden en [{nombre}]({crear}). Tiene 45 días de licencia por año calendario: se descuentan al aprobarse y se devuelven si cancela antes de su inicio.",
+        "Tiene 45 días de licencia por año calendario. Puede cancelar hasta el día anterior al inicio del evento. Mientras tenga una solicitud aprobada cuyo evento ya pasó y no esté finalizada, suba sus documentos posteriores para que la administración la finalice; hasta entonces no puede pedir otro trámite de Consejo.",
+        "Se solicitan en [{nombre}]({crear}). Si hay que corregir una solicitud, se cancela y se registra una nueva con los datos corregidos, con su propia carpeta y una copia de sus documentos."
       ]
     },
     "estado_solicitud": {
       "proposito": "Dónde ver el estado de una solicitud; usa el servicio del contexto o lo pregunta.",
       "fuente": "Preguntas frecuentes 1, 38 y 40; rutas «Mis …» de ElementoNavegacion",
       "respuestas": [
-        "Su estado está en [{mis_nombre}]({mis}). Te avisamos cada vez que cambia.",
-        "Revísala en [{mis_nombre}]({mis}); ahí ves si está pendiente, aprobada o denegada. Además te avisamos por correo y en la plataforma cuando cambia.",
-        "Entra a [{mis_nombre}]({mis}). Cada cambio de estado también te llega como aviso."
+        "Su estado está en [{mis_nombre}]({mis}). Le avisamos cada vez que cambia.",
+        "Revísela en [{mis_nombre}]({mis}); ahí ve si está pendiente, aprobada o denegada. Además le avisamos por correo y en la plataforma cuando cambia.",
+        "Entre a [{mis_nombre}]({mis}). Cada cambio de estado también le llega como aviso."
       ]
     },
     "cancelar_solicitud": {
@@ -210,88 +210,88 @@
       "fuente": "Preguntas frecuentes 3, 6, 12, 15, 18, 22, 26 y 33",
       "respuestas": [
         "{cancelar} Está en [{mis_nombre}]({mis}).",
-        "En {nombre}: {cancelar} Hazlo desde [{mis_nombre}]({mis}).",
-        "{cancelar} Búscala en [{mis_nombre}]({mis})."
+        "En {nombre}: {cancelar} Hágalo desde [{mis_nombre}]({mis}).",
+        "{cancelar} Búsquela en [{mis_nombre}]({mis})."
       ]
     },
     "notificaciones": {
       "proposito": "Avisos que no llegan o dónde verlos.",
       "fuente": "app/(protected)/notificaciones (página y bell-controls.tsx); pregunta frecuente 1",
       "respuestas": [
-        "Los avisos de la plataforma quedan en [Notificaciones del Sistema](/notificaciones), además del correo. Ahí puedes marcarlos como leídos y activar los avisos push en este navegador.",
-        "Además del correo, cada aviso queda en [Notificaciones del Sistema](/notificaciones). Si quieres que te lleguen al navegador, activa ahí «Avisos push en este navegador».",
-        "Revisa [Notificaciones del Sistema](/notificaciones): ahí están tus avisos de la plataforma, puedes marcarlos como leídos y activar los avisos push."
+        "Los avisos de la plataforma quedan en [Notificaciones del Sistema](/notificaciones), además del correo. Ahí puede marcarlos como leídos y activar los avisos push en este navegador.",
+        "Además del correo, cada aviso queda en [Notificaciones del Sistema](/notificaciones). Si quiere que le lleguen al navegador, active ahí «Avisos push en este navegador».",
+        "Revise [Notificaciones del Sistema](/notificaciones): ahí están sus avisos de la plataforma, puede marcarlos como leídos y activar los avisos push."
       ]
     },
     "codigo_acceso": {
       "proposito": "El código de las puertas con lector biométrico.",
       "fuente": "components/servicios/accesos/credencial (tarjeta.tsx y sheets.tsx); pregunta frecuente 4",
       "respuestas": [
-        "Tu código está en [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial), con tu número de usuario y tu forma de entrar (rostro y código, o solo código). Es un solo código para todas tus puertas.",
-        "En [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial) puedes cambiarlo: son 4 dígitos, o déjalo vacío y la plataforma genera uno. Al cambiarlo, el anterior deja de servir.",
-        "Consúltalo en [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial). La credencial se genera sola al crear tu cuenta; si no aparece, avisa a la Unidad de Cómputo."
+        "Su código está en [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial), con su número de usuario y su forma de entrar (rostro y código, o solo código). Es un solo código para todas sus puertas.",
+        "En [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial) puede cambiarlo: son 4 dígitos, o déjelo vacío y la plataforma genera uno. Al cambiarlo, el anterior deja de servir.",
+        "Consúltelo en [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial). La credencial se genera sola al crear su cuenta; si no aparece, avise a la Unidad de Cómputo."
       ]
     },
     "accion_reservar_aula": {
       "proposito": "Pide que se haga la reservación de un aula; se piden los datos del formulario uno por uno.",
       "fuente": "lib/encore/formularios.ts y el formulario «aulas» de PSI",
       "respuestas": [
-        "Con gusto preparo tu {nombre} ({herramienta}).",
-        "Va, armo tu {nombre} con {herramienta}.",
-        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+        "Con gusto preparo su {nombre} ({herramienta}).",
+        "Claro, armo su {nombre} con {herramienta}.",
+        "Le ayudo con su {nombre}; la propongo con {herramienta}."
       ]
     },
     "accion_reservar_auditorio": {
       "proposito": "Pide que se haga la reservación de un auditorio; se piden los datos del formulario uno por uno.",
       "fuente": "lib/encore/formularios.ts y el formulario «auditorios» de PSI",
       "respuestas": [
-        "Con gusto preparo tu {nombre} ({herramienta}).",
-        "Va, armo tu {nombre} con {herramienta}.",
-        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+        "Con gusto preparo su {nombre} ({herramienta}).",
+        "Claro, armo su {nombre} con {herramienta}.",
+        "Le ayudo con su {nombre}; la propongo con {herramienta}."
       ]
     },
     "accion_solicitar_computo": {
       "proposito": "Pide que se levante una solicitud de servicio de cómputo; se piden sus datos uno por uno.",
       "fuente": "lib/encore/formularios.ts y el formulario «computo» de PSI",
       "respuestas": [
-        "Con gusto preparo tu {nombre} ({herramienta}).",
-        "Va, armo tu {nombre} con {herramienta}.",
-        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+        "Con gusto preparo su {nombre} ({herramienta}).",
+        "Claro, armo su {nombre} con {herramienta}.",
+        "Le ayudo con su {nombre}; la propongo con {herramienta}."
       ]
     },
     "accion_solicitar_mantenimiento": {
       "proposito": "Pide que se levante una solicitud de mantenimiento; se piden sus datos uno por uno.",
       "fuente": "lib/encore/formularios.ts y el formulario «mantenimiento» de PSI",
       "respuestas": [
-        "Con gusto preparo tu {nombre} ({herramienta}).",
-        "Va, armo tu {nombre} con {herramienta}.",
-        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+        "Con gusto preparo su {nombre} ({herramienta}).",
+        "Claro, armo su {nombre} con {herramienta}.",
+        "Le ayudo con su {nombre}; la propongo con {herramienta}."
       ]
     },
     "accion_solicitar_estacionamiento": {
       "proposito": "Pide que se levante la solicitud del sticker de estacionamiento; se piden los datos del vehículo uno por uno.",
       "fuente": "lib/encore/formularios.ts y el formulario «estacionamiento» de PSI",
       "respuestas": [
-        "Con gusto preparo tu {nombre} ({herramienta}).",
-        "Va, armo tu {nombre} con {herramienta}.",
-        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+        "Con gusto preparo su {nombre} ({herramienta}).",
+        "Claro, armo su {nombre} con {herramienta}.",
+        "Le ayudo con su {nombre}; la propongo con {herramienta}."
       ]
     },
     "accion_abrir_pagina": {
       "proposito": "Pide que se abra una página de PSI; no hace falta ningún dato más.",
       "fuente": "Herramienta abrir_pagina de Encore; búsqueda de páginas de ElementoNavegacion",
       "respuestas": [
-        "Esto lo resuelve {herramienta}: busco la página y la abro, sin preguntarte nada más.",
+        "Esto lo resuelve {herramienta}: busco la página y la abro, sin preguntarle nada más.",
         "Para esto basta {herramienta}; no hace falta otro dato.",
-        "Lo hace {herramienta} directamente: busca la página en el menú y te lleva a ella."
+        "Lo hace {herramienta} directamente: busca la página en el menú y le lleva a ella."
       ]
     },
     "accion_ver_solicitudes": {
       "proposito": "Pide ver sus propias solicitudes; no hace falta ningún dato más.",
       "fuente": "Herramienta ver_solicitudes de Encore; app/api/agente/tramites",
       "respuestas": [
-        "Esto lo resuelve {herramienta}, sin preguntarte nada más.",
-        "Para esto basta {herramienta}: muestra tus solicitudes con su estado.",
+        "Esto lo resuelve {herramienta}, sin preguntarle nada más.",
+        "Para esto basta {herramienta}: muestra sus solicitudes con su estado.",
         "Lo hace {herramienta} directamente; no hace falta otro dato."
       ]
     },
@@ -299,9 +299,9 @@
       "proposito": "Pide marcar sus avisos como leídos; no hace falta ningún dato, solo confirmar.",
       "fuente": "Herramienta proponer_marcar_avisos de Encore; app/(protected)/notificaciones",
       "respuestas": [
-        "Esto lo resuelve {herramienta}: te pide confirmar y marca tus avisos como leídos.",
-        "Para esto basta {herramienta}; solo falta que lo confirmes.",
-        "Lo hace {herramienta} directamente, después de tu confirmación."
+        "Esto lo resuelve {herramienta}: le pide confirmar y marca sus avisos como leídos.",
+        "Para esto basta {herramienta}; solo falta que lo confirme.",
+        "Lo hace {herramienta} directamente, después de su confirmación."
       ]
     }
   },
@@ -310,10 +310,10 @@
       "herramienta": "proponer_solicitud, formulario «aulas»",
       "nombre": "reservación de aula",
       "campos": [
-        ["Aula", "¿Qué aula quieres?"],
+        ["Aula", "¿Qué aula quiere?"],
         ["Tipo de evento", "¿Qué tipo de evento es: clase, curso, seminario…?"],
         ["Evento", "¿Cómo se llama el evento?"],
-        ["Descripción", "Descríbelo en una o dos frases."],
+        ["Descripción", "Descríbalo en una o dos frases."],
         ["Periodo", "¿De qué fecha a qué fecha?"],
         ["Horario", "¿Qué días de la semana y en qué horario?"]
       ]
@@ -322,10 +322,10 @@
       "herramienta": "proponer_solicitud, formulario «auditorios»",
       "nombre": "reservación de auditorio",
       "campos": [
-        ["Auditorio", "¿Qué auditorio quieres?"],
+        ["Auditorio", "¿Qué auditorio quiere?"],
         ["Tipo de evento", "¿Qué tipo de evento es: conferencia, seminario, ceremonia…?"],
         ["Evento", "¿Cómo se llama el evento?"],
-        ["Descripción", "Descríbelo en una o dos frases."],
+        ["Descripción", "Descríbalo en una o dos frases."],
         ["Fecha y horario", "¿Qué día y de qué hora a qué hora?"]
       ]
     },
@@ -333,8 +333,8 @@
       "herramienta": "proponer_solicitud, formulario «computo»",
       "nombre": "solicitud de servicio de cómputo",
       "campos": [
-        ["Tipo de servicio", "¿Qué tipo de servicio necesitas: equipo, programas, impresión…?"],
-        ["Descripción", "Describe el problema en una o dos frases."]
+        ["Tipo de servicio", "¿Qué tipo de servicio necesita: equipo, programas, impresión…?"],
+        ["Descripción", "Describa el problema en una o dos frases."]
       ]
     },
     "accion_solicitar_mantenimiento": {
@@ -343,7 +343,7 @@
       "campos": [
         ["Categoría", "¿De qué categoría es: plomería, electricidad, carpintería…?"],
         ["Tipo de servicio", "¿Qué tipo de servicio es?"],
-        ["Descripción", "Describe el trabajo y dónde es."],
+        ["Descripción", "Describa el trabajo y dónde es."],
         ["Disponible desde", "¿Desde cuándo pueden pasar?"]
       ]
     },
@@ -351,7 +351,7 @@
       "herramienta": "proponer_solicitud, formulario «estacionamiento»",
       "nombre": "solicitud de sticker de estacionamiento",
       "campos": [
-        ["Marca", "¿Qué marca es tu vehículo?"],
+        ["Marca", "¿Qué marca es su vehículo?"],
         ["Modelo", "¿Qué modelo?"],
         ["Año", "¿De qué año?"],
         ["Placa", "¿Cuál es la placa?"],
@@ -364,85 +364,85 @@
   },
   "preguntas": {
     "servicio_espacio": [
-      "¿Quieres un auditorio o un aula?",
+      "¿Quiere un auditorio o un aula?",
       "¿Es auditorio o aula?",
-      "Para darte el enlace correcto: ¿auditorio o aula?"
+      "Para darle el enlace correcto: ¿auditorio o aula?"
     ],
     "servicio": [
       "¿De qué servicio? Por ejemplo: aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias.",
       "¿Qué servicio es: aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias?",
-      "Dime el servicio (aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias) y te digo dónde."
+      "Dígame el servicio (aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias) y le digo dónde."
     ],
     "sesion_pendiente": [
-      "¿Te aparece la ventana «Completa tu perfil» o que tu cuenta está pendiente?",
-      "Primero: ¿te sale que tu cuenta está pendiente o te pide completar tu perfil?",
-      "¿Ves un aviso de cuenta pendiente o el formulario «Completa tu perfil»?"
+      "¿Le aparece la ventana «Completa tu perfil» o que su cuenta está pendiente?",
+      "Primero: ¿le sale que su cuenta está pendiente o le pide completar su perfil?",
+      "¿Ve un aviso de cuenta pendiente o el formulario «Completa tu perfil»?"
     ],
     "sesion_correo": [
-      "¿Estás entrando con tu correo institucional?",
-      "¿La cuenta con la que entras es tu correo institucional?",
-      "¿Usas tu correo institucional para entrar?"
+      "¿Está entrando con su correo institucional?",
+      "¿La cuenta con la que entra es su correo institucional?",
+      "¿Usa su correo institucional para entrar?"
     ],
     "sesion_eliminada": [
-      "¿Te sale el mensaje «Tu cuenta ya no tiene acceso»?",
+      "¿Le sale el mensaje «Tu cuenta ya no tiene acceso»?",
       "¿Aparece «Tu cuenta ya no tiene acceso» al intentar entrar?",
-      "Última pregunta: ¿ves el mensaje «Tu cuenta ya no tiene acceso»?"
+      "Última pregunta: ¿ve el mensaje «Tu cuenta ya no tiene acceso»?"
     ],
     "tema": [
-      "¿Qué quieres saber de {nombre}: cómo pedirlo, ver su estado o cancelarlo?",
-      "Sobre {nombre}, ¿quieres solicitarlo, ver cómo va o cancelarlo?",
-      "¿Te interesa pedir {nombre}, revisar su estado o cancelarlo?"
+      "¿Qué quiere saber de {nombre}: cómo pedirlo, ver su estado o cancelarlo?",
+      "Sobre {nombre}, ¿quiere solicitarlo, ver cómo va o cancelarlo?",
+      "¿Le interesa pedir {nombre}, revisar su estado o cancelarlo?"
     ]
   },
   "sistema": {
     "fallback": [
-      "No entendí bien. ¿Me lo dices de otra forma? Por ejemplo: «quiero reservar un aula» o «¿cómo cancelo mi solicitud?».",
-      "No estoy seguro de qué necesitas. ¿Puedes darme más detalle?",
-      "Perdón, no lo entendí. Dime qué servicio de PSI te interesa."
+      "No entendí bien. ¿Me lo dice de otra forma? Por ejemplo: «quiero reservar un aula» o «¿cómo cancelo mi solicitud?».",
+      "No estoy seguro de qué necesita. ¿Puede darme más detalle?",
+      "Perdón, no lo entendí. Dígame qué servicio de PSI le interesa."
     ],
     "aclaracion": [
-      "No estoy seguro: ¿tu duda es sobre {opcion_a} o sobre {opcion_b}?",
+      "No estoy seguro: ¿su duda es sobre {opcion_a} o sobre {opcion_b}?",
       "Puede ser dos cosas: {opcion_a}, o {opcion_b}. ¿Cuál es?",
       "Para no adivinar: ¿se trata de {opcion_a} o de {opcion_b}?"
     ],
     "sesion_correo_no": [
-      "Solo se pueden crear cuentas con un correo institucional. Entra con el tuyo.",
-      "PSI solo acepta correos institucionales: con uno personal la entrada se deniega. Usa tu correo institucional.",
-      "Ahí está la causa: las cuentas solo se crean con correo institucional. Vuelve a entrar con él."
+      "Solo se pueden crear cuentas con un correo institucional. Entre con el suyo.",
+      "PSI solo acepta correos institucionales: con uno personal la entrada se deniega. Use su correo institucional.",
+      "Ahí está la causa: las cuentas solo se crean con correo institucional. Vuelva a entrar con él."
     ],
     "sesion_eliminada_si": [
       "Ese mensaje aparece cuando la cuenta ya no tiene acceso a la plataforma. Solo la administración de la plataforma puede revisarlo.",
-      "Tu cuenta perdió el acceso; eso solo lo puede revisar la administración de la plataforma.",
-      "Con ese mensaje, la cuenta no tiene acceso. Acude a la administración de la plataforma."
+      "Su cuenta perdió el acceso; eso solo lo puede revisar la administración de la plataforma.",
+      "Con ese mensaje, la cuenta no tiene acceso. Acuda a la administración de la plataforma."
     ],
     "sesion_sin_causa": [
-      "Con lo que sé no encuentro la causa. Pide ayuda a la administración de la plataforma.",
-      "No es ninguno de los casos que conozco. La administración de la plataforma puede revisar tu cuenta.",
-      "Ya descarté lo que sé revisar. Acude a la administración de la plataforma."
+      "Con lo que sé no encuentro la causa. Pida ayuda a la administración de la plataforma.",
+      "No es ninguno de los casos que conozco. La administración de la plataforma puede revisar su cuenta.",
+      "Ya descarté lo que sé revisar. Acuda a la administración de la plataforma."
     ],
     "accion_lista": [
-      "Ya tengo todo para tu {nombre}:\n{resumen}\nEn PSI aparecería la tarjeta con estos datos para que la confirmes.",
-      "Con esto se puede proponer tu {nombre}:\n{resumen}\nNada se hace hasta que confirmes en la tarjeta.",
-      "Listo para proponer tu {nombre}:\n{resumen}\nRevisa los datos y confírmalos en la tarjeta."
+      "Ya tengo todo para su {nombre}:\n{resumen}\nEn PSI aparecería la tarjeta con estos datos para que la confirme.",
+      "Con esto se puede proponer su {nombre}:\n{resumen}\nNada se hace hasta que confirme en la tarjeta.",
+      "Listo para proponer su {nombre}:\n{resumen}\nRevise los datos y confírmelos en la tarjeta."
     ],
     "accion_cancelada": [
-      "Va, dejo tu {nombre} sin hacer.",
-      "Listo, no se propone tu {nombre}.",
-      "Entendido: olvido tu {nombre}."
+      "De acuerdo, dejo su {nombre} sin hacer.",
+      "Listo, no se propone su {nombre}.",
+      "Entendido: olvido su {nombre}."
     ],
     "varias": [
-      "Me pides varias cosas a la vez; eso lo atiende Encore completo.",
+      "Me pide varias cosas a la vez; eso lo atiende Encore completo.",
       "Son varias acciones en un mensaje: las cedo a Encore, que puede hacerlas juntas.",
       "Para hacer varias cosas en un solo mensaje hace falta Encore completo."
     ],
     "vacio": [
-      "No escribiste nada. ¿Qué duda tienes de PSI?",
-      "Escribe tu pregunta y te ayudo.",
-      "Estoy aquí: cuéntame qué necesitas."
+      "No escribió nada. ¿Qué duda tiene de PSI?",
+      "Escriba su pregunta y le ayudo.",
+      "Estoy aquí: cuénteme qué necesita."
     ]
   },
   "descripciones": {
-    "cuenta_pendiente": "tu cuenta pendiente o tu perfil",
+    "cuenta_pendiente": "su cuenta pendiente o su perfil",
     "iniciar_sesion": "no poder entrar a PSI",
     "reservar_espacio": "apartar un aula o auditorio",
     "estacionamiento": "el sticker de estacionamiento",
@@ -453,15 +453,15 @@
     "licencias_consejo": "licencias y trámites de Consejo",
     "estado_solicitud": "ver el estado de una solicitud",
     "cancelar_solicitud": "cancelar una solicitud",
-    "notificaciones": "tus avisos",
-    "codigo_acceso": "tu código de acceso",
-    "accion_reservar_aula": "reservar un aula por ti",
-    "accion_reservar_auditorio": "reservar un auditorio por ti",
-    "accion_solicitar_computo": "levantar tu solicitud de cómputo",
-    "accion_solicitar_mantenimiento": "levantar tu solicitud de mantenimiento",
-    "accion_solicitar_estacionamiento": "levantar tu solicitud de sticker",
+    "notificaciones": "sus avisos",
+    "codigo_acceso": "su código de acceso",
+    "accion_reservar_aula": "reservar un aula por usted",
+    "accion_reservar_auditorio": "reservar un auditorio por usted",
+    "accion_solicitar_computo": "levantar su solicitud de cómputo",
+    "accion_solicitar_mantenimiento": "levantar su solicitud de mantenimiento",
+    "accion_solicitar_estacionamiento": "levantar su solicitud de sticker",
     "accion_abrir_pagina": "abrir una página",
-    "accion_ver_solicitudes": "ver tus solicitudes",
-    "accion_marcar_avisos": "marcar tus avisos como leídos"
+    "accion_ver_solicitudes": "ver sus solicitudes",
+    "accion_marcar_avisos": "marcar sus avisos como leídos"
   }
 }
