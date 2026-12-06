@@ -1,0 +1,9 @@
+# Clasificador y procesamiento de texto (lo único que necesita el servidor: requirements-servidor.txt)
+-r requirements-servidor.txt
+# Evaluación, interfaz, cuaderno y pruebas
+matplotlib==3.11.2
+streamlit==1.68.0
+notebook==7.6.6
+nbconvert==7.17.2
+ipykernel==7.4.0
+pytest==9.2.0
