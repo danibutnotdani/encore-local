@@ -83,6 +83,51 @@ def test_dato_propio_o_accion_se_cede(chatbot):
         assert r.intencion == "accion_o_dato_propio" and not r.atendido, mensaje
 
 
+def test_accion_pide_sus_datos_uno_por_turno(chatbot):
+    estado = Estado()
+    r = chatbot.responder(estado, "levanta un reporte de cómputo porque mi impresora no imprime")
+    assert r.intencion == "accion_solicitar_computo" and not r.atendido
+    assert "proponer_solicitud" in r.texto and "tipo de servicio" in r.texto
+    chatbot.responder(estado, "impresión")
+    assert estado.datos == {"Tipo de servicio": "impresión"}
+    r = chatbot.responder(estado, "La impresora del cubículo 12 no imprime")
+    assert "- Descripción: La impresora del cubículo 12 no imprime" in r.texto
+    assert estado.accion is None and estado.datos == {}
+
+
+def test_accion_sin_datos_no_pregunta(chatbot):
+    estado = Estado()
+    r = chatbot.responder(estado, "muéstrame mis solicitudes")
+    assert r.intencion == "accion_ver_solicitudes" and "ver_solicitudes" in r.texto
+    assert estado.accion is None
+
+
+def test_accion_se_abandona_o_se_cambia(chatbot):
+    estado = Estado()
+    chatbot.responder(estado, "apártame el aula 3 para el lunes")
+    r = chatbot.responder(estado, "olvídalo")
+    assert estado.accion is None and "reservación de aula" in r.texto
+    chatbot.responder(estado, "apártame el aula 3 para el lunes")
+    r = chatbot.responder(estado, "abre la página de mis avisos")
+    assert r.intencion == "accion_abrir_pagina" and estado.datos == {}
+
+
+def test_varias_acciones_se_ceden(chatbot):
+    for mensaje in ("aparta el auditorio el viernes y marca mis avisos como leídos", "muéstrame mis solicitudes, ábreme la página de avisos"):
+        r = chatbot.responder(Estado(), mensaje)
+        assert r.varias and not r.atendido, mensaje
+    assert not chatbot.responder(Estado(), "muéstrame mis solicitudes").varias
+
+
+def test_accion_dudosa_se_cede_como_dato_propio(chatbot):
+    chatbot.umbral_accion, original = 1.01, chatbot.umbral_accion
+    try:
+        r = chatbot.responder(Estado(), "apártame el aula 3 para el lunes")
+    finally:
+        chatbot.umbral_accion = original
+    assert r.intencion == "accion_o_dato_propio" and not r.atendido
+
+
 def test_tema_nuevo_cancela_la_pregunta(chatbot):
     estado = Estado()
     chatbot.responder(estado, "quiero apartar un lugar")

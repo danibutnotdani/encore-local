@@ -1,13 +1,16 @@
 """Servicio HTTP mínimo que expone el mismo diálogo (src/dialogo.py) a otros sistemas.
 
 POST /mensaje   {"conversacionId": "...", "mensaje": "..."}
-             -> {"intencion": "...", "confianza": 0.93, "respuesta": "...", "atendido": true}
+             -> {"intencion": "...", "confianza": 0.93, "respuesta": "...", "atendido": true, "varias": false}
 GET  /salud     -> {"ok": true}
 
 `atendido` es false cuando el bot no entendió (fallback) o cuando el mensaje no es una
 duda de uso de PSI (saludo, despedida, reinicio, fuera de dominio, o un dato propio o una
-acción que hay que hacer en la cuenta de la persona): quien llama decide qué hacer con él. El estado de cada conversación vive en memoria y expira tras unos minutos
-sin mensajes, porque el contexto solo importa durante unos cuantos turnos.
+acción que hay que hacer en la cuenta de la persona): quien llama decide qué hacer con él.
+Una intención `accion_*` dice qué herramienta de PSI tomar; solo llega con confianza ≥
+umbral_accion (por debajo llega como `accion_o_dato_propio`). `varias` es true si el mensaje
+pide más de una acción. El estado de cada conversación vive en memoria y expira tras unos
+minutos sin mensajes, porque el contexto solo importa durante unos cuantos turnos.
 
 El estado en memoria exige UNA sola instancia: dos copias no compartirían las conversaciones.
 
@@ -55,8 +58,19 @@ def atender(cuerpo: dict) -> tuple[int, dict]:
     # Un candado global: los turnos de una misma conversación no deben mezclarse, y el
     # clasificador tarda milisegundos, así que serializar no es un cuello de botella.
     with candado:
-        r = chatbot.responder(obtener_estado(conversacion_id), mensaje)
-    return 200, {"intencion": r.intencion, "confianza": round(r.confianza, 4), "respuesta": r.texto, "atendido": r.atendido}
+        estado = obtener_estado(conversacion_id)
+        r = chatbot.responder(estado, mensaje)
+        # Los datos de una acción los lleva quien llama (PSI guarda su borrador): aquí cada
+        # mensaje se clasifica de nuevo, para que «el lunes» no se tome por el dato de una
+        # acción que PSI ya cerró o abandonó.
+        estado.accion, estado.datos = None, {}
+    return 200, {
+        "intencion": r.intencion,
+        "confianza": round(r.confianza, 4),
+        "respuesta": r.texto,
+        "atendido": r.atendido,
+        "varias": r.varias,
+    }
 
 
 class Manejador(BaseHTTPRequestHandler):

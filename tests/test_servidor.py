@@ -4,8 +4,15 @@ from app import servidor
 def test_responde_con_el_contrato():
     codigo, datos = servidor.atender({"conversacionId": "a", "mensaje": "¿cómo pido un vehículo?"})
     assert codigo == 200
-    assert set(datos) == {"intencion", "confianza", "respuesta", "atendido"}
-    assert datos["atendido"] is True
+    assert set(datos) == {"intencion", "confianza", "respuesta", "atendido", "varias"}
+    assert datos["atendido"] is True and datos["varias"] is False
+
+
+def test_la_accion_no_se_queda_en_el_servidor():
+    _, accion = servidor.atender({"conversacionId": "e", "mensaje": "apártame el aula 3 para el lunes"})
+    _, siguiente = servidor.atender({"conversacionId": "e", "mensaje": "¿cómo pido un vehículo?"})
+    assert accion["intencion"] == "accion_reservar_aula" and accion["atendido"] is False
+    assert siguiente["intencion"] == "vehiculo"  # PSI lleva el borrador; aquí se clasifica de nuevo
 
 
 def test_el_estado_es_por_conversacion():

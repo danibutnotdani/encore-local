@@ -27,7 +27,7 @@ def reiniciar() -> None:
 
 st.set_page_config(page_title="Ayuda de PSI")
 st.title("Ayuda de PSI")
-st.caption("Clasificador de intenciones con TF-IDF y regresión logística. Solo resuelve dudas sobre el uso de la plataforma.")
+st.caption("Clasificador de intenciones con TF-IDF y regresión logística. Resuelve dudas sobre el uso de la plataforma y, si pides una acción, elige la herramienta de PSI y te pide sus datos.")
 
 if "estado" not in st.session_state:
     reiniciar()
@@ -41,6 +41,8 @@ with st.sidebar:
             "servicio": estado.servicio,
             "pregunta_pendiente": estado.pregunta_pendiente,
             "paso": estado.paso,
+            "accion": estado.accion,
+            "datos": estado.datos,
             "turnos": estado.turnos,
         }
     )
@@ -53,6 +55,6 @@ for rol, texto, detalle in st.session_state.historial:
 
 if mensaje := st.chat_input("Escribe tu duda sobre PSI…"):
     r = cargar_chatbot().responder(st.session_state.estado, mensaje)
-    detalle = f"{r.intencion} · confianza {r.confianza:.2f}"
+    detalle = f"{r.intencion} · confianza {r.confianza:.2f}" + (" · varias acciones" if r.varias else "")
     st.session_state.historial += [("user", mensaje, None), ("assistant", r.texto, detalle)]
     st.rerun()  # vuelve a dibujar con el historial y el contexto ya actualizados

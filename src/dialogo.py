@@ -9,12 +9,17 @@ El contexto es una máquina de estados sencilla con tres slots:
 - paso: en qué paso va el diagnóstico de "no puedo entrar".
 Así «aula», «sí» o «¿y cómo la cancelo?» se entienden por lo que ya se dijo, aunque por sí
 solos no le digan nada al clasificador.
+
+Las intenciones de acción («apártame el aula 3 el lunes») no se contestan con texto: se elige
+la herramienta de PSI que la hace y se piden sus datos uno por turno (slots `accion` y `datos`).
+Una acción solo se toma con confianza ≥ umbral_accion; por debajo, o si el mensaje pide varias
+acciones a la vez, se cede a Encore completo.
 """
 
 import json
 import random
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import joblib
@@ -83,6 +88,11 @@ _SALUDO = re.compile(r"^((hola+|holi|hey|oye|saludos|que tal|buen dia|buenos dia
 _TEMA_CANCELAR = re.compile(r"\b(cancel|anul|quit|baja)")
 _TEMA_ESTADO = re.compile(r"\b(estado|como va|ver|veo|consult|aprob|seguimiento)")
 _TEMA_PEDIR = re.compile(r"\b(pedir|pido|solicit|reserv|apart|sacar|tramit|como)")
+# Mientras se piden los datos de una acción, esto la abandona.
+_CANCELAR_ACCION = re.compile(r"^(cancela|cancelalo|olvidalo|olvida|dejalo|mejor no|ya no)\b")
+# Separadores de un mensaje que pide varias cosas («aparta el aula y abre mis avisos»). Se
+# aplican al mensaje original, porque normalizar borra las comas.
+_SEPARADORES = re.compile(r"\s*(?:[,;]|\by\b|\btambi[eé]n\b|\badem[aá]s\b|\bluego\b|\bdespu[eé]s\b)\s*", re.IGNORECASE)
 
 
 @dataclass
@@ -95,6 +105,8 @@ class Estado:
     intencion_pendiente: str | None = None  # la intención que espera el dato pedido
     ultima_intencion: str | None = None
     turnos: int = 0
+    accion: str | None = None  # la acción cuyos datos se están pidiendo
+    datos: dict[str, str] = field(default_factory=dict)  # los datos ya contestados
 
 
 @dataclass
@@ -103,6 +115,7 @@ class Respuesta:
     confianza: float
     texto: str
     atendido: bool  # True si fue una duda de PSI que el bot contestó
+    varias: bool = False  # True si el mensaje pide más de una acción
 
 
 def respuesta_corta(texto: str) -> str | None:
@@ -130,10 +143,12 @@ def quitar_saludo(texto: str) -> str:
 
 
 class Chatbot:
-    def __init__(self, modelo, umbral: float, respuestas: dict, semilla: int | None = None):
+    def __init__(self, modelo, umbral: float, respuestas: dict, semilla: int | None = None, umbral_accion: float = 1.0):
         self.modelo = modelo
         self.umbral = umbral
+        self.umbral_accion = umbral_accion
         self.textos = respuestas
+        self.acciones = respuestas["acciones"]
         self.azar = random.Random(semilla)
 
     @classmethod
@@ -141,7 +156,7 @@ class Chatbot:
         config = json.loads((RAIZ / "models" / "config.json").read_text())
         modelo = joblib.load(RAIZ / "models" / f"{config['modelo']}.joblib")
         respuestas = json.loads((RAIZ / "src" / "respuestas.json").read_text())
-        return cls(modelo, config["umbral"], respuestas, semilla)
+        return cls(modelo, config["umbral"], respuestas, semilla, config["umbral_accion"])
 
     # --- utilidades de texto ------------------------------------------------------
 
@@ -180,6 +195,20 @@ class Chatbot:
         # Clasificar el contenido, no el saludo que lo acompaña.
         contenido = quitar_saludo(texto)
         ranking = self.clasificar(contenido)
+        intencion, confianza = ranking[0]
+
+        # Varias acciones en un mensaje: el camino corto hace una sola, así que se cede entero.
+        if self.contar_acciones(mensaje) >= 2:
+            estado.accion, estado.datos = None, {}
+            return Respuesta(intencion, confianza, self._sistema("varias"), False, varias=True)
+
+        # Se están pidiendo los datos de una acción: el mensaje es el dato, salvo que la
+        # abandone, reinicie, se despida o pida otra acción con confianza.
+        if estado.accion:
+            continua = self._continuar_accion(estado, mensaje, texto, intencion, confianza)
+            if continua:
+                return continua
+
         # El servicio se toma de cualquier mensaje: «¿cómo cancelo el aula?» ya lo dice.
         estado.servicio = detectar_servicio(contenido) or estado.servicio
 
@@ -192,7 +221,7 @@ class Chatbot:
             estado.pregunta_pendiente = estado.intencion_pendiente = None
             estado.paso = 0
 
-        intencion, confianza = ranking[0]  # decidir
+        # decidir
         if confianza < self.umbral:
             # Confianza baja: si el mensaje nombra un servicio, preguntamos qué quiere de él
             # (aclaración). Si no entendimos nada, lo admitimos.
@@ -208,7 +237,57 @@ class Chatbot:
             return Respuesta(intencion, confianza, self._sistema("aclaracion", opcion_a=d[intencion], opcion_b=d[segunda]), True)
         if intencion == "reiniciar":
             return self._reiniciar(estado, confianza)
+        if intencion in self.acciones:
+            if confianza < self.umbral_accion:
+                # Acción dudosa: no se arriesga una herramienta equivocada; la decide Encore.
+                return self._atender(estado, "accion_o_dato_propio", confianza)
+            return self._empezar_accion(estado, intencion, confianza)
         return self._atender(estado, intencion, confianza)
+
+    # --- acciones -----------------------------------------------------------------
+
+    def contar_acciones(self, mensaje: str) -> int:
+        """Cuántas acciones distintas pide el mensaje, clasificando cada parte por separado."""
+        partes = [p for p in map(normalizar, _SEPARADORES.split(mensaje)) if len(p.split()) >= 2]
+        if len(partes) < 2:
+            return 0
+        acciones = set()
+        for parte in partes:
+            intencion, confianza = self.clasificar(parte)[0]
+            if intencion in self.acciones and confianza >= self.umbral_accion:
+                acciones.add(intencion)
+        return len(acciones)
+
+    def _empezar_accion(self, estado: Estado, accion: str, confianza: float) -> Respuesta:
+        estado.accion, estado.datos = accion, {}
+        estado.pregunta_pendiente = estado.intencion_pendiente = None
+        estado.ultima_intencion = accion
+        datos = self.acciones[accion]
+        texto = self._elegir(self.textos["intenciones"][accion]["respuestas"], **datos)
+        if not datos["campos"]:
+            estado.accion = None  # no pide datos: PSI la hace directo
+            return Respuesta(accion, confianza, texto, False)
+        return Respuesta(accion, confianza, f"{texto}\n\n{datos['campos'][0][1]}", False)
+
+    def _continuar_accion(self, estado: Estado, mensaje: str, texto: str, intencion: str, confianza: float) -> Respuesta | None:
+        """Guarda el mensaje como el dato que falta y pide el siguiente; None si es otro tema."""
+        accion = self.acciones[estado.accion]
+        if _CANCELAR_ACCION.search(texto):
+            estado.accion, estado.datos = None, {}
+            return Respuesta(estado.ultima_intencion, 1.0, self._sistema("accion_cancelada", nombre=accion["nombre"]), False)
+        otra_accion = intencion in self.acciones and intencion != estado.accion and confianza >= self.umbral_accion
+        if otra_accion or (intencion in ("reiniciar", "despedida") and confianza >= self.umbral):
+            estado.accion, estado.datos = None, {}
+            return None
+        campos = accion["campos"]
+        estado.datos[campos[len(estado.datos)][0]] = mensaje.strip()
+        # Lo decide el contexto, no el modelo: por eso la confianza es 1.
+        if len(estado.datos) < len(campos):
+            return Respuesta(estado.accion, 1.0, campos[len(estado.datos)][1], False)
+        resumen = "\n".join(f"- {campo}: {valor}" for campo, valor in estado.datos.items())
+        lista = Respuesta(estado.accion, 1.0, self._sistema("accion_lista", nombre=accion["nombre"], resumen=resumen), False)
+        estado.accion, estado.datos = None, {}
+        return lista
 
     def _reiniciar(self, estado: Estado, confianza: float) -> Respuesta:
         estado.__init__()  # vuelve a los valores iniciales

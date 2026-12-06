@@ -231,7 +231,136 @@
         "En [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial) puedes cambiarlo: son 4 dígitos, o déjalo vacío y la plataforma genera uno. Al cambiarlo, el anterior deja de servir.",
         "Consúltalo en [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial). La credencial se genera sola al crear tu cuenta; si no aparece, avisa a la Unidad de Cómputo."
       ]
+    },
+    "accion_reservar_aula": {
+      "proposito": "Pide que se haga la reservación de un aula; se piden los datos del formulario uno por uno.",
+      "fuente": "lib/encore/formularios.ts y el formulario «aulas» de PSI",
+      "respuestas": [
+        "Con gusto preparo tu {nombre} ({herramienta}).",
+        "Va, armo tu {nombre} con {herramienta}.",
+        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+      ]
+    },
+    "accion_reservar_auditorio": {
+      "proposito": "Pide que se haga la reservación de un auditorio; se piden los datos del formulario uno por uno.",
+      "fuente": "lib/encore/formularios.ts y el formulario «auditorios» de PSI",
+      "respuestas": [
+        "Con gusto preparo tu {nombre} ({herramienta}).",
+        "Va, armo tu {nombre} con {herramienta}.",
+        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+      ]
+    },
+    "accion_solicitar_computo": {
+      "proposito": "Pide que se levante una solicitud de servicio de cómputo; se piden sus datos uno por uno.",
+      "fuente": "lib/encore/formularios.ts y el formulario «computo» de PSI",
+      "respuestas": [
+        "Con gusto preparo tu {nombre} ({herramienta}).",
+        "Va, armo tu {nombre} con {herramienta}.",
+        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+      ]
+    },
+    "accion_solicitar_mantenimiento": {
+      "proposito": "Pide que se levante una solicitud de mantenimiento; se piden sus datos uno por uno.",
+      "fuente": "lib/encore/formularios.ts y el formulario «mantenimiento» de PSI",
+      "respuestas": [
+        "Con gusto preparo tu {nombre} ({herramienta}).",
+        "Va, armo tu {nombre} con {herramienta}.",
+        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+      ]
+    },
+    "accion_solicitar_estacionamiento": {
+      "proposito": "Pide que se levante la solicitud del sticker de estacionamiento; se piden los datos del vehículo uno por uno.",
+      "fuente": "lib/encore/formularios.ts y el formulario «estacionamiento» de PSI",
+      "respuestas": [
+        "Con gusto preparo tu {nombre} ({herramienta}).",
+        "Va, armo tu {nombre} con {herramienta}.",
+        "Te ayudo con tu {nombre}; la propongo con {herramienta}."
+      ]
+    },
+    "accion_abrir_pagina": {
+      "proposito": "Pide que se abra una página de PSI; no hace falta ningún dato más.",
+      "fuente": "Herramienta abrir_pagina de Encore; búsqueda de páginas de ElementoNavegacion",
+      "respuestas": [
+        "Esto lo resuelve {herramienta}: busco la página y la abro, sin preguntarte nada más.",
+        "Para esto basta {herramienta}; no hace falta otro dato.",
+        "Lo hace {herramienta} directamente: busca la página en el menú y te lleva a ella."
+      ]
+    },
+    "accion_ver_solicitudes": {
+      "proposito": "Pide ver sus propias solicitudes; no hace falta ningún dato más.",
+      "fuente": "Herramienta ver_solicitudes de Encore; app/api/agente/tramites",
+      "respuestas": [
+        "Esto lo resuelve {herramienta}, sin preguntarte nada más.",
+        "Para esto basta {herramienta}: muestra tus solicitudes con su estado.",
+        "Lo hace {herramienta} directamente; no hace falta otro dato."
+      ]
+    },
+    "accion_marcar_avisos": {
+      "proposito": "Pide marcar sus avisos como leídos; no hace falta ningún dato, solo confirmar.",
+      "fuente": "Herramienta proponer_marcar_avisos de Encore; app/(protected)/notificaciones",
+      "respuestas": [
+        "Esto lo resuelve {herramienta}: te pide confirmar y marca tus avisos como leídos.",
+        "Para esto basta {herramienta}; solo falta que lo confirmes.",
+        "Lo hace {herramienta} directamente, después de tu confirmación."
+      ]
     }
+  },
+  "acciones": {
+    "accion_reservar_aula": {
+      "herramienta": "proponer_solicitud, formulario «aulas»",
+      "nombre": "reservación de aula",
+      "campos": [
+        ["Aula", "¿Qué aula quieres?"],
+        ["Tipo de evento", "¿Qué tipo de evento es: clase, curso, seminario…?"],
+        ["Evento", "¿Cómo se llama el evento?"],
+        ["Descripción", "Descríbelo en una o dos frases."],
+        ["Periodo", "¿De qué fecha a qué fecha?"],
+        ["Horario", "¿Qué días de la semana y en qué horario?"]
+      ]
+    },
+    "accion_reservar_auditorio": {
+      "herramienta": "proponer_solicitud, formulario «auditorios»",
+      "nombre": "reservación de auditorio",
+      "campos": [
+        ["Auditorio", "¿Qué auditorio quieres?"],
+        ["Tipo de evento", "¿Qué tipo de evento es: conferencia, seminario, ceremonia…?"],
+        ["Evento", "¿Cómo se llama el evento?"],
+        ["Descripción", "Descríbelo en una o dos frases."],
+        ["Fecha y horario", "¿Qué día y de qué hora a qué hora?"]
+      ]
+    },
+    "accion_solicitar_computo": {
+      "herramienta": "proponer_solicitud, formulario «computo»",
+      "nombre": "solicitud de servicio de cómputo",
+      "campos": [
+        ["Tipo de servicio", "¿Qué tipo de servicio necesitas: equipo, programas, impresión…?"],
+        ["Descripción", "Describe el problema en una o dos frases."]
+      ]
+    },
+    "accion_solicitar_mantenimiento": {
+      "herramienta": "proponer_solicitud, formulario «mantenimiento»",
+      "nombre": "solicitud de mantenimiento",
+      "campos": [
+        ["Categoría", "¿De qué categoría es: plomería, electricidad, carpintería…?"],
+        ["Tipo de servicio", "¿Qué tipo de servicio es?"],
+        ["Descripción", "Describe el trabajo y dónde es."],
+        ["Disponible desde", "¿Desde cuándo pueden pasar?"]
+      ]
+    },
+    "accion_solicitar_estacionamiento": {
+      "herramienta": "proponer_solicitud, formulario «estacionamiento»",
+      "nombre": "solicitud de sticker de estacionamiento",
+      "campos": [
+        ["Marca", "¿Qué marca es tu vehículo?"],
+        ["Modelo", "¿Qué modelo?"],
+        ["Año", "¿De qué año?"],
+        ["Placa", "¿Cuál es la placa?"],
+        ["Color", "¿De qué color es?"]
+      ]
+    },
+    "accion_abrir_pagina": {"herramienta": "abrir_pagina", "nombre": "página", "campos": []},
+    "accion_ver_solicitudes": {"herramienta": "ver_solicitudes", "nombre": "lista de solicitudes", "campos": []},
+    "accion_marcar_avisos": {"herramienta": "proponer_marcar_avisos", "nombre": "avisos leídos", "campos": []}
   },
   "preguntas": {
     "servicio_espacio": [
@@ -291,6 +420,21 @@
       "No es ninguno de los casos que conozco. La administración de la plataforma puede revisar tu cuenta.",
       "Ya descarté lo que sé revisar. Acude a la administración de la plataforma."
     ],
+    "accion_lista": [
+      "Ya tengo todo para tu {nombre}:\n{resumen}\nEn PSI aparecería la tarjeta con estos datos para que la confirmes.",
+      "Con esto se puede proponer tu {nombre}:\n{resumen}\nNada se hace hasta que confirmes en la tarjeta.",
+      "Listo para proponer tu {nombre}:\n{resumen}\nRevisa los datos y confírmalos en la tarjeta."
+    ],
+    "accion_cancelada": [
+      "Va, dejo tu {nombre} sin hacer.",
+      "Listo, no se propone tu {nombre}.",
+      "Entendido: olvido tu {nombre}."
+    ],
+    "varias": [
+      "Me pides varias cosas a la vez; eso lo atiende Encore completo.",
+      "Son varias acciones en un mensaje: las cedo a Encore, que puede hacerlas juntas.",
+      "Para hacer varias cosas en un solo mensaje hace falta Encore completo."
+    ],
     "vacio": [
       "No escribiste nada. ¿Qué duda tienes de PSI?",
       "Escribe tu pregunta y te ayudo.",
@@ -310,6 +454,14 @@
     "estado_solicitud": "ver el estado de una solicitud",
     "cancelar_solicitud": "cancelar una solicitud",
     "notificaciones": "tus avisos",
-    "codigo_acceso": "tu código de acceso"
+    "codigo_acceso": "tu código de acceso",
+    "accion_reservar_aula": "reservar un aula por ti",
+    "accion_reservar_auditorio": "reservar un auditorio por ti",
+    "accion_solicitar_computo": "levantar tu solicitud de cómputo",
+    "accion_solicitar_mantenimiento": "levantar tu solicitud de mantenimiento",
+    "accion_solicitar_estacionamiento": "levantar tu solicitud de sticker",
+    "accion_abrir_pagina": "abrir una página",
+    "accion_ver_solicitudes": "ver tus solicitudes",
+    "accion_marcar_avisos": "marcar tus avisos como leídos"
   }
 }

@@ -1,7 +1,8 @@
 """Pruebas conversacionales: guiones que recorren el chatbot completo.
 
 Cubren lo que pide la evaluación funcional: paráfrasis, frases nuevas, una conversación
-de 3 o más turnos relacionados, preguntas ambiguas, fuera de dominio y reinicio. Cada
+de 3 o más turnos relacionados, preguntas ambiguas, fuera de dominio, reinicio y las acciones
+(herramienta elegida y datos pedidos turno a turno). Cada
 guion corre con un estado nuevo y una semilla fija, así el resultado es reproducible.
 """
 
@@ -17,7 +18,11 @@ GUIONES = {
     "Diagnóstico de inicio de sesión (tres pasos)": ["no puedo iniciar sesión", "no", "sí", "no"],
     "Saludo con contenido": ["hola, quiero apartar un aula", "gracias"],
     "Falta el servicio: el bot lo pregunta y lo recuerda": ["¿dónde veo cómo va mi solicitud?", "pantallas", "¿y si la quiero cancelar?"],
-    "Dato propio o acción (se cede a Encore)": ["¿cuántos días de licencia me quedan?", "cancela mi reservación del viernes"],
+    "Dato propio o acción sin herramienta (se cede a Encore)": ["¿cuántos días de licencia me quedan?", "cancela mi reservación del viernes"],
+    "Acción con formulario: los datos se piden uno por turno": ["levanta un reporte de cómputo porque mi impresora no imprime", "impresión", "La impresora del cubículo 12 no imprime"],
+    "Acción que se abandona y acción que se cambia por otra": ["apártame el aula 3 para el lunes", "olvídalo", "apártame el aula 3 para el lunes", "abre la página de mis avisos"],
+    "Acciones sin datos": ["muéstrame mis solicitudes", "marca todas mis notificaciones como leídas"],
+    "Varias acciones en un mensaje (se cede a Encore)": ["aparta el auditorio el viernes y marca mis avisos como leídos"],
     "Fuera de dominio": ["¿a qué hora abre la cafetería?", "¿quién ganó el partido?"],
     "Reinicio por intención": ["quiero apartar un lugar", "olvida lo anterior, empecemos de nuevo", "aula"],
 }
@@ -35,6 +40,7 @@ def escribir_conversaciones(ruta: Path, semilla: int = 7) -> None:
         lineas += [f"## {titulo}", ""]
         for mensaje, r in correr_guion(chatbot, mensajes):
             lineas.append(f"**Usuario:** {mensaje}  ")
-            lineas.append(f"**Bot** [{r.intencion}, {r.confianza:.2f}, atendido={r.atendido}]: " + r.texto.replace("\n", "  \n"))
+            varias = ", varias=True" if r.varias else ""
+            lineas.append(f"**Bot** [{r.intencion}, {r.confianza:.2f}, atendido={r.atendido}{varias}]: " + r.texto.replace("\n", "  \n"))
             lineas.append("")
     ruta.write_text("\n".join(lineas))
