@@ -71,7 +71,67 @@ def aplicar_umbral(probas: np.ndarray, clases: np.ndarray, umbral: float) -> np.
     return np.where(probas.max(axis=1) >= umbral, pred, FALLBACK)
 
 
-def ajustar_umbral(busqueda: GridSearchCV, X: list[str], y: list[str]) -> tuple[float, list[dict]]:
+def predecir_fuera_de_particion(busqueda: GridSearchCV, X: list[str], y: list[str]) -> np.ndarray:
+    """Probabilidades de cada frase de entrenamiento con un modelo que no la vio."""
+    return cross_val_predict(busqueda.best_estimator_, X, y, cv=validacion(), method="predict_proba")
+
+
+# Las intenciones que toman el camino corto. accion_o_dato_propio no: esa siempre va a Encore.
+ACCIONES = {
+    "accion_reservar_aula",
+    "accion_reservar_auditorio",
+    "accion_solicitar_computo",
+    "accion_solicitar_mantenimiento",
+    "accion_solicitar_estacionamiento",
+    "accion_abrir_pagina",
+    "accion_ver_solicitudes",
+    "accion_marcar_avisos",
+}
+# 0.90 y no 0.95: con 0.95 menos de la mitad de las acciones tomaría el camino corto. Una ruta
+# equivocada se corrige sola, porque nada se ejecuta sin «Confirmar»: cuesta un turno, no un trámite.
+PRECISION_ACCION = 0.90
+UMBRALES_ACCION = np.round(np.arange(0.20, 0.96, 0.05), 2)
+# La duda del mismo tema de cada acción. Tomar la acción ante su duda («¿cómo pido un sticker?»)
+# abre el mismo formulario que la respuesta habría enlazado, y nada se hace sin confirmar: no
+# cuenta como error de ruta. Sí cuenta tomar otra acción u otro servicio.
+DUDA_DE_ACCION = {
+    "accion_reservar_aula": "reservar_espacio",
+    "accion_reservar_auditorio": "reservar_espacio",
+    "accion_solicitar_computo": "soporte_computo",
+    "accion_solicitar_mantenimiento": "mantenimiento",
+    "accion_solicitar_estacionamiento": "estacionamiento",
+    "accion_ver_solicitudes": "estado_solicitud",
+    "accion_marcar_avisos": "notificaciones",
+}
+
+
+def ajustar_umbral_accion(probas: np.ndarray, y: list[str], minimo: float = 0.0) -> tuple[float, list[dict]]:
+    """Confianza mínima para mandar un mensaje por el camino corto de una acción.
+
+    Equivocarse de acción es caro (se arma el trámite equivocado); no tomarla es barato
+    (el mensaje sigue al asistente completo). Por eso se busca el umbral MÁS BAJO cuya
+    precisión de ruta, fuera de partición, llega a PRECISION_ACCION; si ninguno llega, el más alto.
+    Precisión de ruta: de los mensajes que tomarían una acción, cuántos eran esa acción o
+    su duda del mismo tema (DUDA_DE_ACCION). Cobertura: de las acciones reales, cuántas toman
+    el camino corto con su propia herramienta. `minimo` es el umbral general: por debajo de él
+    el diálogo ya contesta «no entendí», así que una acción nunca se toma con menos.
+    """
+    clases = np.array(sorted(set(y)))
+    pred, conf, real = clases[probas.argmax(axis=1)], probas.max(axis=1), np.array(y)
+    es_accion = np.isin(pred, list(ACCIONES))
+    total = int(np.isin(real, list(ACCIONES)).sum())
+    mismo_tema = (pred == real) | (np.array([DUDA_DE_ACCION.get(p) for p in pred]) == real)
+    curva = []
+    for u in UMBRALES_ACCION:
+        tomadas = es_accion & (conf >= u)
+        aciertos = int((tomadas & mismo_tema).sum())
+        cubiertas = int((tomadas & (pred == real)).sum())
+        curva.append({"umbral": float(u), "precision": aciertos / max(int(tomadas.sum()), 1), "cobertura": cubiertas / max(total, 1)})
+    suficientes = [p["umbral"] for p in curva if p["precision"] >= PRECISION_ACCION and p["umbral"] >= minimo]
+    return (min(suficientes) if suficientes else float(UMBRALES_ACCION[-1])), curva
+
+
+def ajustar_umbral(busqueda: GridSearchCV, probas: np.ndarray, y: list[str]) -> tuple[float, list[dict]]:
     """Umbral de confianza elegido con predicciones fuera de partición (nunca con prueba).
 
     Cada frase de entrenamiento se predice con un modelo que no la vio. Para cada umbral
@@ -82,7 +142,6 @@ def ajustar_umbral(busqueda: GridSearchCV, X: list[str], y: list[str]) -> tuple[
     estándar (la de la validación cruzada del modelo) del mejor. Gana prudencia sin perder
     más de lo que el modelo ya varía de una partición a otra.
     """
-    probas = cross_val_predict(busqueda.best_estimator_, X, y, cv=validacion(), method="predict_proba")
     clases = np.array(sorted(set(y)))
     curva = [{"umbral": float(u), "f1_macro": float(f1_score(y, aplicar_umbral(probas, clases, u), average="macro"))} for u in UMBRALES]
     mejor = max(p["f1_macro"] for p in curva)
@@ -110,10 +169,12 @@ def main() -> dict:
 
     # La elección se hace con validación cruzada, no con el conjunto de prueba.
     elegido = max(resumen, key=lambda n: resumen[n]["f1_macro_cv"])
-    umbral, curva = ajustar_umbral(busquedas[elegido], X, y)
-    config = {"modelo": elegido, "umbral": umbral, "candidatos": resumen, "curva_umbral": curva}
+    probas = predecir_fuera_de_particion(busquedas[elegido], X, y)
+    umbral, curva = ajustar_umbral(busquedas[elegido], probas, y)
+    umbral_accion, curva_accion = ajustar_umbral_accion(probas, y, minimo=umbral)
+    config = {"modelo": elegido, "umbral": umbral, "umbral_accion": umbral_accion, "candidatos": resumen, "curva_umbral": curva, "curva_umbral_accion": curva_accion}
     (MODELOS / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False))
-    print(f"Elegido: {elegido}  umbral de confianza = {umbral}")
+    print(f"Elegido: {elegido}  umbral de confianza = {umbral}  umbral de acción = {umbral_accion}")
     return config
 
 
