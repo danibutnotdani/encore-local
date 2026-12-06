@@ -1,0 +1,212 @@
+{
+  "intenciones": {
+    "saludo": {
+      "proposito": "La persona inicia la conversación.",
+      "respuestas": [
+        "¡Hola! Soy el asistente de soporte de red. Cuéntame qué falla: wifi, cable, internet lento, impresora…",
+        "Hola, ¿en qué te ayudo con tu conexión hoy?",
+        "¡Buen día! Dime qué problema tienes con la red y lo revisamos paso a paso."
+      ]
+    },
+    "despedida": {
+      "proposito": "La persona termina la conversación; se limpia el contexto.",
+      "respuestas": [
+        "¡Con gusto! Si vuelve a fallar, aquí estoy.",
+        "Hasta luego. Que tu conexión siga estable.",
+        "Gracias a ti. Si algo más falla con la red, escríbeme."
+      ]
+    },
+    "sin_internet": {
+      "proposito": "No hay internet y aún no sabemos el medio; se pregunta si es wifi o cable para seguir la ruta correcta.",
+      "respuestas": [
+        "Vamos a revisarlo.",
+        "Entiendo, te quedaste sin internet. Lo vemos juntos.",
+        "Ok, sin internet. Necesito un dato para orientarte."
+      ]
+    },
+    "wifi_no_conecta": {
+      "proposito": "El equipo ve la red inalámbrica pero no logra conectarse.",
+      "respuestas": [
+        "Si ves la red pero no conecta, prueba esto:\n1. Olvida la red en tu equipo y vuelve a conectarte.\n2. Apaga y enciende el wifi del dispositivo.\n3. Revisa que la fecha y hora del equipo sean correctas.",
+        "Cuando la red aparece pero no deja entrar, casi siempre se arregla así:\n1. Elimina la red guardada («olvidar red»).\n2. Conéctate de nuevo con tu cuenta institucional.\n3. Si usas VPN o un proxy, desactívalo un momento.",
+        "Probemos lo básico:\n1. Activa y desactiva el modo avión.\n2. Olvida la red y conéctate otra vez.\n3. Acércate al punto de acceso por si la señal es débil."
+      ]
+    },
+    "wifi_no_aparece": {
+      "proposito": "El equipo no detecta la red inalámbrica en la lista.",
+      "respuestas": [
+        "Si la red no aparece:\n1. Revisa que el wifi del equipo esté encendido y sin modo avión.\n2. Reinicia el equipo.\n3. Muévete a otra zona: puede ser cobertura del salón.",
+        "Cuando no se ve la red:\n1. Comprueba si otros dispositivos sí la ven (si nadie la ve, es el punto de acceso).\n2. Activa el adaptador inalámbrico en la configuración.\n3. Reinicia el equipo.",
+        "Hagamos esto:\n1. Desactiva y activa el wifi.\n2. Actualiza la lista de redes.\n3. Si otros equipos tampoco la ven, es un problema del área y conviene reportarlo."
+      ]
+    },
+    "internet_lento": {
+      "proposito": "Hay conexión, pero lenta o inestable.",
+      "respuestas": [
+        "La lentitud muchas veces se corrige con un reinicio.",
+        "Antes de revisar la red, descartemos tu equipo.",
+        "Ok, conexión lenta. Empecemos por lo más simple."
+      ]
+    },
+    "ip_conflicto_dhcp": {
+      "proposito": "El equipo no recibe dirección IP, la tiene duplicada o autoasignada (169.254.x.x).",
+      "respuestas": [
+        "Parece un problema de dirección IP: tu equipo no recibió una válida del DHCP.",
+        "Eso suena a conflicto de IP o a que el DHCP no te asignó dirección.",
+        "Una IP 169.254 o duplicada significa que tu equipo no obtuvo dirección de la red."
+      ]
+    },
+    "dns_falla": {
+      "proposito": "Hay conexión, pero los nombres de los sitios no se resuelven.",
+      "respuestas": [
+        "Es un problema de DNS: hay conexión, pero no se traducen los nombres.\n1. Deja el DNS en automático (sin servidores fijos).\n2. Limpia la caché: en Windows, `ipconfig /flushdns`.\n3. Reinicia el navegador.",
+        "Si abre por IP pero no por nombre, es DNS. Prueba:\n1. Quita cualquier DNS escrito a mano en la configuración de red.\n2. Ejecuta `ipconfig /flushdns` (Windows) o reinicia el equipo.\n3. Prueba otro navegador.",
+        "Eso apunta al DNS:\n1. Configura la obtención de DNS automática.\n2. Borra la caché de DNS.\n3. Desconéctate y vuelve a conectarte a la red."
+      ]
+    },
+    "ethernet_no_funciona": {
+      "proposito": "Falla la conexión por cable (cable, puerto o nodo).",
+      "respuestas": [
+        "Revisemos la conexión por cable:\n1. Desconecta y conecta el cable en ambos extremos.\n2. Mira si se encienden las luces del puerto.\n3. Prueba con otro cable o con otro nodo de la pared.",
+        "Para la red cableada:\n1. Confirma que el cable esté bien insertado (debe hacer clic).\n2. Cambia el cable por otro que sepas que funciona.\n3. Si las luces del puerto no encienden con ningún cable, el nodo puede estar dañado.",
+        "Probemos:\n1. Reconecta el cable.\n2. Prueba tu equipo en otro puerto de red.\n3. Revisa en la configuración que el adaptador Ethernet esté habilitado."
+      ]
+    },
+    "contrasena_wifi": {
+      "proposito": "Dudas sobre credenciales o acceso a la red inalámbrica; nunca se dan contraseñas por chat.",
+      "respuestas": [
+        "Por seguridad no doy contraseñas por chat. La red institucional usa tu cuenta personal; si la olvidaste o expiró, restablécela con el área de cómputo: {solicitud}.",
+        "El acceso al wifi es con tu cuenta institucional, no con una clave compartida. Si te dice «contraseña incorrecta», revisa mayúsculas y, si sigue, {solicitud}.",
+        "No puedo compartir credenciales. Si necesitas dar de alta un equipo o restablecer tu acceso, {solicitud}."
+      ]
+    },
+    "impresora_red": {
+      "proposito": "No se puede imprimir o no se encuentra la impresora de red.",
+      "respuestas": [
+        "Para la impresora de red:\n1. Verifica que la impresora esté encendida y sin errores en su pantalla.\n2. Cancela los trabajos atorados en la cola de impresión.\n3. Quita la impresora de tu equipo y vuelve a agregarla.",
+        "Revisemos la impresión:\n1. Confirma que estás conectado a la red del instituto (no a la de invitados).\n2. Borra la cola de impresión.\n3. Reinicia el servicio de impresión o tu equipo.",
+        "Probemos:\n1. Imprime una página de prueba desde la impresora para ver si está en red.\n2. Vacía la cola de impresión.\n3. Agrégala de nuevo desde la configuración de impresoras."
+      ]
+    },
+    "reiniciar": {
+      "proposito": "La persona quiere empezar de cero; se borra el contexto.",
+      "respuestas": [
+        "Listo, empecemos de nuevo. ¿Qué problema tienes con la red?",
+        "Conversación reiniciada. Cuéntame qué falla.",
+        "Borrón y cuenta nueva. ¿En qué te ayudo?"
+      ]
+    },
+    "fuera_de_dominio": {
+      "proposito": "La pregunta no es de redes; el bot admite que no es su tema.",
+      "respuestas": [
+        "Eso no es de mi tema: solo atiendo problemas de red y conectividad.",
+        "Lo siento, solo sé de wifi, cable, internet, DNS, IP e impresoras de red.",
+        "Esa pregunta está fuera de lo que sé. Puedo ayudarte con problemas de conexión."
+      ]
+    }
+  },
+  "preguntas": {
+    "tipo_conexion": [
+      "¿Te conectas por wifi o por cable?",
+      "¿Tu equipo usa wifi o cable de red?",
+      "Para orientarte: ¿es por wifi o por cable?"
+    ],
+    "detecta_redes": [
+      "¿Ves la red del instituto en la lista de redes inalámbricas?",
+      "¿Tu equipo sí muestra la red en la lista de redes disponibles?",
+      "Una pregunta: ¿la red aparece en tu lista de wifi?"
+    ],
+    "mensaje_error": [
+      "¿Te aparece algún mensaje de error al conectar? Escríbelo tal cual (o dime «no»).",
+      "Si sale un mensaje de error, cópialo aquí; si no sale nada, responde «no».",
+      "¿Qué mensaje te muestra el equipo cuando falla? Si no muestra ninguno, dime «no»."
+    ],
+    "ya_reinicio": [
+      "¿Ya reiniciaste tu equipo y te volviste a conectar?",
+      "Primero: ¿ya apagaste y encendiste tu equipo?",
+      "¿Ya probaste reiniciar el equipo?"
+    ],
+    "resuelto": [
+      "¿Con eso quedó?",
+      "Pruébalo y dime: ¿ya funciona?",
+      "¿Se resolvió?"
+    ]
+  },
+  "sistema": {
+    "fallback": [
+      "No entendí bien. ¿Me lo describes de otra forma? Por ejemplo: «no me conecta el wifi» o «el internet está lento».",
+      "No estoy seguro de qué problema es. ¿Puedes darme más detalle?",
+      "Perdón, no lo entendí. Dime qué falla: wifi, cable, internet, impresora…"
+    ],
+    "aclaracion": [
+      "No estoy seguro: ¿tu problema es {opcion_a} o {opcion_b}?",
+      "Puede ser dos cosas: {opcion_a}, o {opcion_b}. ¿Cuál se parece más?",
+      "Para no adivinar: ¿se trata de {opcion_a} o de {opcion_b}?"
+    ],
+    "escalar": [
+      "Entonces conviene que lo revise el personal de cómputo: {solicitud}. Menciona lo que ya probaste.",
+      "Ya agotamos los pasos básicos. {solicitud_mayuscula} y un técnico lo revisará.",
+      "Hasta aquí llego yo. Para que lo atiendan en persona, {solicitud}."
+    ],
+    "resuelto_si": [
+      "¡Excelente! Me alegra que quedara.",
+      "¡Bien! Si vuelve a fallar, aquí estoy.",
+      "Perfecto, problema resuelto."
+    ],
+    "resuelto_hecho": [
+      "Va. ¿Y ya funciona?",
+      "Bien. Después de eso, ¿ya tienes conexión?",
+      "Ok. ¿Quedó resuelto?"
+    ],
+    "reiniciar_primero": [
+      "Hazlo primero: muchas fallas se corrigen así. Cuando lo hagas, dime «ya».",
+      "Reinicia el equipo y vuelve a conectarte; avísame cuando esté.",
+      "Prueba reiniciar y me dices cómo te fue."
+    ],
+    "pasos_lento": [
+      "Siguientes pasos:\n1. Cierra programas que descarguen o sincronicen (nubes, actualizaciones).\n2. Si estás por wifi, acércate al punto de acceso o prueba por cable.\n3. Mide la velocidad en otra página para comparar.",
+      "Entonces:\n1. Pausa descargas y sincronizaciones.\n2. Prueba en otra zona o por cable.\n3. Revisa si a tus compañeros también les va lento (sería la red del área).",
+      "Ok:\n1. Revisa que nada esté descargando en segundo plano.\n2. Cambia de wifi a cable si puedes.\n3. Prueba con otro dispositivo para comparar."
+    ],
+    "pasos_ip": [
+      "Renovemos tu IP:\n1. En Windows abre una terminal y ejecuta `ipconfig /release` y luego `ipconfig /renew`.\n2. Si tienes una IP fija escrita a mano, cámbiala a automática.\n3. Desconéctate y vuelve a conectarte.",
+      "Prueba:\n1. Configura la IP en automático (DHCP).\n2. Ejecuta `ipconfig /renew` en Windows o apaga y enciende la red en Mac/Linux.\n3. Si el conflicto sigue, otro equipo podría tener tu misma IP fija.",
+      "Siguientes pasos:\n1. Quita cualquier IP fija.\n2. Renueva la dirección (`ipconfig /release` y `/renew`).\n3. Reconéctate a la red."
+    ],
+    "sin_error": [
+      "Sin mensaje de error, lo más probable es la señal o el registro del equipo.",
+      "Ok, sin mensaje.",
+      "Entendido, no hay mensaje."
+    ],
+    "con_error": [
+      "Gracias. Por el mensaje «{mensaje_error}», parece {descripcion}.",
+      "Con ese mensaje («{mensaje_error}») lo más probable es {descripcion}.",
+      "El texto «{mensaje_error}» indica {descripcion}."
+    ],
+    "error_anotado": [
+      "Gracias, anoté el mensaje por si hay que pasarlo a un técnico.",
+      "Ok, guardo ese mensaje para el reporte.",
+      "Anotado. Ese texto le servirá al técnico si hace falta."
+    ],
+    "vacio": [
+      "No escribiste nada. ¿Qué problema tienes con la red?",
+      "Escribe tu problema y te ayudo.",
+      "Estoy aquí: cuéntame qué falla."
+    ]
+  },
+  "descripciones": {
+    "sin_internet": "que no tienes internet",
+    "wifi_no_conecta": "que ves el wifi pero no conecta",
+    "wifi_no_aparece": "que no aparece la red wifi",
+    "internet_lento": "que el internet está lento",
+    "ip_conflicto_dhcp": "un problema de dirección IP",
+    "dns_falla": "una falla de DNS (nombres de sitios)",
+    "ethernet_no_funciona": "que falla la conexión por cable",
+    "contrasena_wifi": "un problema de contraseña o acceso a la red",
+    "impresora_red": "un problema con la impresora de red",
+    "saludo": "un saludo",
+    "despedida": "una despedida",
+    "reiniciar": "empezar de nuevo",
+    "fuera_de_dominio": "algo que no es de redes"
+  }
+}
