@@ -2,16 +2,16 @@
   "modelo_elegido": "regresion_logistica",
   "metricas_prueba": {
     "naive_bayes": {
-      "accuracy": 0.9538461538461539,
-      "precision_macro": 0.958974358974359,
-      "recall_macro": 0.9538461538461539,
-      "f1_macro": 0.9513986013986013
+      "accuracy": 0.9444444444444444,
+      "precision_macro": 0.9518518518518518,
+      "recall_macro": 0.9444444444444444,
+      "f1_macro": 0.9424523007856342
     },
     "regresion_logistica": {
-      "accuracy": 0.9538461538461539,
-      "precision_macro": 0.9615384615384616,
-      "recall_macro": 0.9538461538461539,
-      "f1_macro": 0.9549339549339548
+      "accuracy": 0.8888888888888888,
+      "precision_macro": 0.9055555555555554,
+      "recall_macro": 0.8888888888888888,
+      "f1_macro": 0.8848324514991182
     }
   },
   "errores": [
@@ -19,19 +19,61 @@
       "texto": "bueno, me despido",
       "real": "despedida",
       "predicho": "saludo",
-      "confianza": 0.932
+      "confianza": 0.766
     },
     {
       "texto": "olvida todo lo que te dije",
       "real": "reiniciar",
       "predicho": "despedida",
-      "confianza": 0.407
+      "confianza": 0.276
     },
     {
       "texto": "qué día es hoy",
       "real": "fuera_de_dominio",
       "predicho": "despedida",
+      "confianza": 0.26
+    },
+    {
+      "texto": "aparta el aula 3 para el miércoles",
+      "real": "accion_o_dato_propio",
+      "predicho": "reservar_espacio",
+      "confianza": 0.875
+    },
+    {
+      "texto": "cancela mi solicitud de pantallas",
+      "real": "accion_o_dato_propio",
+      "predicho": "cancelar_solicitud",
       "confianza": 0.529
+    },
+    {
+      "texto": "hazme la solicitud de licencia",
+      "real": "accion_o_dato_propio",
+      "predicho": "licencias_consejo",
+      "confianza": 0.819
+    },
+    {
+      "texto": "con qué correo me meto",
+      "real": "iniciar_sesion",
+      "predicho": "notificaciones",
+      "confianza": 0.244
+    },
+    {
+      "texto": "cómo veo qué salones están libres",
+      "real": "reservar_espacio",
+      "predicho": "estado_solicitud",
+      "confianza": 0.187
+    },
+    {
+      "texto": "no enciende mi pc",
+      "real": "soporte_computo",
+      "predicho": "iniciar_sesion",
+      "confianza": 0.384
+    },
+    {
+      "texto": "en qué página está mi pin para entrar",
+      "real": "codigo_acceso",
+      "predicho": "iniciar_sesion",
+      "confianza": 0.278
     }
   ]
 }

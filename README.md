@@ -1,11 +1,13 @@
-# Chatbot de soporte de red
+# Ayuda de PSI
 
-Asistente conversacional para usuarios de un instituto universitario, acotado a problemas de red y conectividad (wifi, cable, internet lento, IP/DHCP, DNS, impresoras de red). Clasifica la intención de cada mensaje con un modelo entrenado aquí mismo (TF-IDF + regresión logística), sin LLM, sin API externa y sin modelos preentrenados, y mantiene el contexto de la conversación para entender respuestas cortas como «sí», «wifi» o «ya lo hice».
+Asistente de soporte técnico para una plataforma web institucional: PSI, la Plataforma de Servicios Institucionales. Resuelve una lista cerrada de dudas de uso: cuenta pendiente, inicio de sesión, aulas y auditorios, estacionamiento, vehículos, cómputo, mantenimiento, pantallas, licencias de Consejo, estado y cancelación de solicitudes, avisos y código de acceso. Cada respuesta sale de las preguntas frecuentes, las rutas o el código de la plataforma (ver `data/DATASET.md`).
+
+Clasifica la intención de cada mensaje con un modelo entrenado aquí mismo (TF-IDF + regresión logística), sin LLM, sin API externa y sin modelos preentrenados. Mantiene el contexto para entender respuestas cortas como «aula», «sí» o «¿y cómo la cancelo?». Lo que pide datos propios o una acción en la cuenta no lo contesta: lo marca como no atendido.
 
 ## Estructura
 
 ```
-data/        train.csv (325), test.csv (65), DATASET.md
+data/        train.csv (450), test.csv (90), DATASET.md
 src/         preprocesamiento.py   normalización, stopwords, stemming y el Pipeline TF-IDF
              entrenar.py           GridSearchCV de los dos modelos, elección y umbral (solo con train)
              evaluar.py            métricas finales con test, matrices y conversaciones de ejemplo
@@ -54,11 +56,11 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/chatbot_soporte.ip
 
 ```bash
 curl -X POST localhost:8000/mensaje -H 'content-type: application/json' \
-     -d '{"conversacionId": "demo", "mensaje": "no tengo internet"}'
-# {"intencion": "sin_internet", "confianza": 0.9948, "respuesta": "…¿es por wifi o por cable?", "atendido": true}
+     -d '{"conversacionId": "demo", "mensaje": "quiero apartar un lugar"}'
+# {"intencion": "reservar_espacio", "confianza": 0.80, "respuesta": "¿Es auditorio o aula?", "atendido": true}
 ```
 
-`atendido` es `false` cuando el bot no entendió (confianza bajo el umbral) o cuando el mensaje no es de soporte de red (saludo, despedida, reinicio, fuera de dominio). El estado de cada conversación vive en memoria y expira a los 30 minutos sin mensajes. `GET /salud` responde `{"ok": true}`.
+`atendido` es `false` cuando el bot no entendió (confianza bajo el umbral) o cuando el mensaje no es una duda de uso de PSI (saludo, despedida, reinicio, fuera de dominio, o un dato propio o una acción). El estado de cada conversación vive en memoria y expira a los 30 minutos sin mensajes. `GET /salud` responde `{"ok": true}`.
 
 Con Docker (el modelo se entrena al construir la imagen):
 
@@ -67,30 +69,28 @@ docker build -t chatbot-soporte .
 docker run -p 8000:8000 chatbot-soporte
 ```
 
-Variables: `PUERTO` (8000), `ESCUCHAR` (dirección de escucha, `0.0.0.0`) y la opcional `ENLACE_SOLICITUD` (una URL), que convierte la sugerencia «abre una solicitud de soporte» en un enlace. Como el estado vive en memoria, el servicio debe correr en una sola instancia.
+Variables: `PUERTO` (8000) y `ESCUCHAR` (dirección de escucha, `0.0.0.0`). Los enlaces de las respuestas son rutas relativas de PSI. Como el estado vive en memoria, el servicio debe correr en una sola instancia.
 
 ## Resultados
 
-Conjunto de prueba (65 frases, 13 intenciones), sin umbral:
+Conjunto de prueba (90 frases, 18 intenciones), sin umbral:
 
 | Modelo | Accuracy | Precision macro | Recall macro | F1 macro | F1 macro (validación cruzada) |
 |---|---|---|---|---|---|
-| MultinomialNB (α = 0.1) | 0.954 | 0.959 | 0.954 | 0.951 | 0.755 ± 0.050 |
-| LogisticRegression (C = 30) | 0.954 | 0.962 | 0.954 | **0.955** | **0.796 ± 0.045** |
+| MultinomialNB (α = 0.05) | 0.944 | 0.952 | 0.944 | 0.942 | 0.642 ± 0.034 |
+| LogisticRegression (C = 5) | 0.889 | 0.906 | 0.889 | 0.885 | **0.695 ± 0.033** |
 
-Se eligió la regresión logística por su F1 macro en validación cruzada (la elección no usó el conjunto de prueba) y porque sus probabilidades sirven mejor para el umbral de «no sé» (0.29, ajustado también con validación cruzada). Detalle en `docs/reporte/reporte.pdf` y en el cuaderno.
+Se eligió la regresión logística por su F1 macro en validación cruzada; la elección no usó el conjunto de prueba. En prueba ganó Naive Bayes, y se reporta tal cual: con 5 frases por intención, cada frase vale 1.1 puntos de exactitud. El umbral de «no sé» (0.21) se ajustó con validación cruzada: es el más alto cuyo F1 queda a menos de una desviación estándar del mejor. Con el umbral, el modelo elegido da F1 macro 0.875 en prueba. Detalle en `docs/reporte/reporte.pdf` y en el cuaderno.
 
 ## Ejemplos de conversación
 
-Ver `docs/conversaciones.md` (paráfrasis, faltas de ortografía, contexto de varios turnos, ambigüedad, fuera de dominio y reinicio). Un fragmento:
+Ver `docs/conversaciones.md` (paráfrasis, faltas de ortografía, contexto de varios turnos, diagnóstico de inicio de sesión, saludo con contenido, acciones cedidas, fuera de dominio y reinicio). Un fragmento:
 
 ```
-Usuario: no tengo internet
-Bot:     Entiendo, te quedaste sin internet. Lo vemos juntos. ¿Te conectas por wifi o por cable?
-Usuario: wifi
-Bot:     ¿Ves la red del instituto en la lista de redes inalámbricas?
-Usuario: sí
-Bot:     Si ves la red pero no conecta, prueba esto: 1. Olvida la red… ¿Te aparece algún mensaje de error?
-Usuario: dice que la contraseña es incorrecta
-Bot:     Por el mensaje «dice que la contraseña es incorrecta», parece un problema de contraseña…
+Usuario: quiero apartar un lugar
+Bot:     Para darte el enlace correcto: ¿auditorio o aula?
+Usuario: aula
+Bot:     Para Reservación de Aulas, entra a crear la solicitud (/igef/tecnica/computo/aulas/reservar)…
+Usuario: ¿y cómo la cancelo?
+Bot:     En Reservación de Aulas: Puedes cancelar tu reservación desde «Mis reservaciones» mientras esté pendiente o aprobada…
 ```

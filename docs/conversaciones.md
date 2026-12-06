@@ -1,143 +1,111 @@
 # Conversaciones de ejemplo
 
-Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intención, confianza y si lo atendió el soporte.
+Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intención, confianza y si lo atendió la ayuda de PSI.
 
 ## Paráfrasis de una misma intención
 
-**Usuario:** mi celular ve la red pero no logra conectarse  
-**Bot** [wifi_no_conecta, 0.62, atendido=True]: Si ves la red pero no conecta, prueba esto:  
-1. Olvida la red en tu equipo y vuelve a conectarte.  
-2. Apaga y enciende el wifi del dispositivo.  
-3. Revisa que la fecha y hora del equipo sean correctas.  
-  
-Si sale un mensaje de error, cópialo aquí; si no sale nada, responde «no».
+**Usuario:** ¿dónde pido el sticker para el coche?  
+**Bot** [estacionamiento, 0.84, atendido=True]: Necesitas los datos de tu vehículo para la [solicitud](/igef/tecnica/computo/estacionamiento/solicitar); una placa, un sticker vigente. Si la pluma no te deja entrar o salir, puede que tu sticker haya quedado marcado como dentro: el servicio puede corregirlo, acércate a él.
 
 **Usuario:** /reiniciar  
-**Bot** [reiniciar, 1.00, atendido=False]: Borrón y cuenta nueva. ¿En qué te ayudo?
+**Bot** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tienes de PSI?
 
-**Usuario:** mi lap no agarra el wifi aunque sí lo veo  
-**Bot** [wifi_no_aparece, 0.39, atendido=True]: Si la red no aparece:  
-1. Revisa que el wifi del equipo esté encendido y sin modo avión.  
-2. Reinicia el equipo.  
-3. Muévete a otra zona: puede ser cobertura del salón.  
-  
-¿Se resolvió?
+**Usuario:** necesito el engomado para meter mi carro al instituto  
+**Bot** [vehiculo, 0.34, atendido=True]: Pide el vehículo entre 3 y 30 días antes de salir, por hasta 15 días, en [la solicitud](/igef/tecnica/vehiculos/apartado/solicitar). El servicio registra la entrega antes de tu salida y, al regreso, el kilometraje final y el estado del vehículo.
 
 ## Frases nuevas con faltas de ortografía
 
-**Usuario:** la impresora no inprime  
-**Bot** [impresora_red, 1.00, atendido=True]: Revisemos la impresión:  
-1. Confirma que estás conectado a la red del instituto (no a la de invitados).  
-2. Borra la cola de impresión.  
-3. Reinicia el servicio de impresión o tu equipo.  
-  
-¿Se resolvió?
+**Usuario:** kiero publicar un bideo en las pantayas  
+**Bot** [pantallas, 0.96, atendido=True]: Sube imágenes o video MP4 (hasta 100 MB por archivo) a la carpeta de tu [solicitud](/igef/tecnica/computo/pantallas/solicitar). Al terminar el periodo, el servicio la retira de las pantallas.
 
 **Usuario:** /reiniciar  
-**Bot** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué problema tienes con la red?
+**Bot** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tienes de PSI?
 
-**Usuario:** el dns no resuelbe nada  
-**Bot** [dns_falla, 0.97, atendido=True]: Es un problema de DNS: hay conexión, pero no se traducen los nombres.  
-1. Deja el DNS en automático (sin servidores fijos).  
-2. Limpia la caché: en Windows, `ipconfig /flushdns`.  
-3. Reinicia el navegador.  
+**Usuario:** se descompuso la yave del baño  
+**Bot** [mantenimiento, 0.30, atendido=True]: No estoy seguro: ¿tu duda es sobre reportar mantenimiento o sobre pedir soporte de cómputo?
+
+## Contexto de varios turnos (apartar un lugar y cancelarlo)
+
+**Usuario:** quiero apartar un lugar  
+**Bot** [reservar_espacio, 0.80, atendido=True]: Para darte el enlace correcto: ¿auditorio o aula?
+
+**Usuario:** aula  
+**Bot** [reservar_espacio, 1.00, atendido=True]: Para Reservación de Aulas, entra a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revisa el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Tu solicitud queda pendiente hasta que el servicio la aprueba; te avisamos cuando cambia de estado. Al aprobarse tu reservación, tu credencial de acceso queda habilitada para esa aula en el horario reservado.
+
+**Usuario:** ¿y cómo la cancelo?  
+**Bot** [cancelar_solicitud, 0.97, atendido=True]: En Reservación de Aulas: Puedes cancelar tu reservación desde «Mis reservaciones» mientras esté pendiente o aprobada. Hazlo desde [Mis Reservaciones de Aulas](/igef/tecnica/computo/aulas/reservaciones).
+
+**Usuario:** ¿y dónde veo si ya me la aprobaron?  
+**Bot** [estado_solicitud, 0.88, atendido=True]: Entra a [Mis Reservaciones de Aulas](/igef/tecnica/computo/aulas/reservaciones). Cada cambio de estado también te llega como aviso.
+
+## Diagnóstico de inicio de sesión (cuenta pendiente)
+
+**Usuario:** no me deja entrar  
+**Bot** [iniciar_sesion, 0.78, atendido=True]: Revisemos por qué no entras.  
   
-¿Con eso quedó?
-
-## Contexto de varios turnos (sin internet por wifi)
-
-**Usuario:** no tengo internet  
-**Bot** [sin_internet, 0.99, atendido=True]: Vamos a revisarlo.  
-  
-¿Tu equipo usa wifi o cable de red?
-
-**Usuario:** wifi  
-**Bot** [sin_internet, 1.00, atendido=True]: ¿Tu equipo sí muestra la red en la lista de redes disponibles?
+¿Ves un aviso de cuenta pendiente o el formulario «Completa tu perfil»?
 
 **Usuario:** sí  
-**Bot** [wifi_no_conecta, 1.00, atendido=True]: Si ves la red pero no conecta, prueba esto:  
-1. Olvida la red en tu equipo y vuelve a conectarte.  
-2. Apaga y enciende el wifi del dispositivo.  
-3. Revisa que la fecha y hora del equipo sean correctas.  
+**Bot** [cuenta_pendiente, 1.00, atendido=True]: Tu cuenta queda **pendiente** hasta que completas tu perfil en la ventana «¡Bienvenido! Completa tu perfil»: nombre, sobrenombre, género, teléfonos, sede, área y subárea. Al guardarlo, tu cuenta pasa a activa. Mientras esté pendiente no puedes usar el resto de la plataforma.
+
+## Diagnóstico de inicio de sesión (tres pasos)
+
+**Usuario:** no puedo iniciar sesión  
+**Bot** [iniciar_sesion, 0.94, atendido=True]: Revisemos por qué no entras.  
   
-¿Te aparece algún mensaje de error al conectar? Escríbelo tal cual (o dime «no»).
-
-**Usuario:** dice que la contraseña es incorrecta  
-**Bot** [contrasena_wifi, 0.95, atendido=True]: El texto «dice que la contraseña es incorrecta» indica un problema de contraseña o acceso a la red.  
-  
-Por seguridad no doy contraseñas por chat. La red institucional usa tu cuenta personal; si la olvidaste o expiró, restablécela con el área de cómputo: abre una solicitud de soporte con el área de cómputo.  
-  
-¿Se resolvió?
-
-**Usuario:** ya lo hice  
-**Bot** [contrasena_wifi, 1.00, atendido=True]: Va. ¿Y ya funciona?
-
-**Usuario:** no, sigue igual  
-**Bot** [contrasena_wifi, 1.00, atendido=True]: Entonces conviene que lo revise el personal de cómputo: abre una solicitud de soporte con el área de cómputo. Menciona lo que ya probaste.
-
-## Contexto con «ya lo hice» (internet lento)
-
-**Usuario:** el internet está lentísimo  
-**Bot** [internet_lento, 0.88, atendido=True]: Ok, conexión lenta. Empecemos por lo más simple.  
-  
-¿Ya probaste reiniciar el equipo?
-
-**Usuario:** ya lo hice  
-**Bot** [internet_lento, 1.00, atendido=True]: Siguientes pasos:  
-1. Cierra programas que descarguen o sincronicen (nubes, actualizaciones).  
-2. Si estás por wifi, acércate al punto de acceso o prueba por cable.  
-3. Mide la velocidad en otra página para comparar.  
-  
-¿Se resolvió?
+¿Te aparece la ventana «Completa tu perfil» o que tu cuenta está pendiente?
 
 **Usuario:** no  
-**Bot** [internet_lento, 1.00, atendido=True]: Hasta aquí llego yo. Para que lo atiendan en persona, abre una solicitud de soporte con el área de cómputo.
+**Bot** [iniciar_sesion, 1.00, atendido=True]: ¿La cuenta con la que entras es tu correo institucional?
 
-## Pregunta ambigua (dos intenciones cercanas)
-
-**Usuario:** no tengo red  
-**Bot** [sin_internet, 0.40, atendido=True]: Puede ser dos cosas: que no tienes internet, o que falla la conexión por cable. ¿Cuál se parece más?
-
-**Usuario:** por cable  
-**Bot** [ethernet_no_funciona, 1.00, atendido=True]: Revisemos la conexión por cable:  
-1. Desconecta y conecta el cable en ambos extremos.  
-2. Mira si se encienden las luces del puerto.  
-3. Prueba con otro cable o con otro nodo de la pared.  
-  
-¿Con eso quedó?
-
-## Pregunta ambigua (confianza baja, pero menciona el medio)
-
-**Usuario:** el wifi no funciona  
-**Bot** [sin_internet, 0.26, atendido=True]: Ok, sin internet. Necesito un dato para orientarte.  
-  
-¿Ves la red del instituto en la lista de redes inalámbricas?
+**Usuario:** sí  
+**Bot** [iniciar_sesion, 1.00, atendido=True]: ¿Aparece «Tu cuenta ya no tiene acceso» al intentar entrar?
 
 **Usuario:** no  
-**Bot** [wifi_no_aparece, 1.00, atendido=True]: Cuando no se ve la red:  
-1. Comprueba si otros dispositivos sí la ven (si nadie la ve, es el punto de acceso).  
-2. Activa el adaptador inalámbrico en la configuración.  
-3. Reinicia el equipo.  
-  
-¿Con eso quedó?
+**Bot** [iniciar_sesion, 1.00, atendido=True]: Con lo que sé no encuentro la causa. Pide ayuda a la administración de la plataforma.
+
+## Saludo con contenido
+
+**Usuario:** hola, quiero apartar un aula  
+**Bot** [reservar_espacio, 0.94, atendido=True]: Para Reservación de Aulas, entra a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revisa el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Tu solicitud queda pendiente hasta que el servicio la aprueba; te avisamos cuando cambia de estado. Al aprobarse tu reservación, tu credencial de acceso queda habilitada para esa aula en el horario reservado.
+
+**Usuario:** gracias  
+**Bot** [despedida, 0.98, atendido=False]: ¡Con gusto! Aquí estoy si surge otra duda.
+
+## Falta el servicio: el bot lo pregunta y lo recuerda
+
+**Usuario:** ¿dónde veo cómo va mi solicitud?  
+**Bot** [estado_solicitud, 0.94, atendido=True]: Dime el servicio (aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias) y te digo dónde.
+
+**Usuario:** pantallas  
+**Bot** [estado_solicitud, 1.00, atendido=True]: Revísala en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes); ahí ves si está pendiente, aprobada o denegada. Además te avisamos por correo y en la plataforma cuando cambia.
+
+**Usuario:** ¿y si la quiero cancelar?  
+**Bot** [cancelar_solicitud, 0.89, atendido=True]: Puedes cancelar tu publicación mientras esté pendiente; al terminar su periodo, el servicio la retira de las pantallas. Está en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes).
+
+## Dato propio o acción (se cede a Encore)
+
+**Usuario:** ¿cuántos días de licencia me quedan?  
+**Bot** [accion_o_dato_propio, 0.56, atendido=False]: Para eso hay que entrar a tu cuenta: Encore puede consultarlo o hacerlo contigo.
+
+**Usuario:** cancela mi reservación del viernes  
+**Bot** [accion_o_dato_propio, 0.47, atendido=False]: Eso necesita ver tus datos o hacer el trámite por ti, y yo solo explico cómo funciona PSI. Encore, el asistente de PSI, sí puede hacerlo.
 
 ## Fuera de dominio
 
 **Usuario:** ¿a qué hora abre la cafetería?  
-**Bot** [fuera_de_dominio, 0.93, atendido=False]: Eso no es de mi tema: solo atiendo problemas de red y conectividad.
+**Bot** [fuera_de_dominio, 0.76, atendido=False]: Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.
 
-**Usuario:** ¿me prestas un proyector?  
-**Bot** [fuera_de_dominio, 0.57, atendido=False]: Esa pregunta está fuera de lo que sé. Puedo ayudarte con problemas de conexión.
+**Usuario:** ¿quién ganó el partido?  
+**Bot** [fuera_de_dominio, 0.71, atendido=False]: Esa pregunta está fuera de lo que sé. Puedo explicarte cómo usar PSI.
 
 ## Reinicio por intención
 
-**Usuario:** no tengo internet  
-**Bot** [sin_internet, 0.99, atendido=True]: Entiendo, te quedaste sin internet. Lo vemos juntos.  
-  
-Para orientarte: ¿es por wifi o por cable?
+**Usuario:** quiero apartar un lugar  
+**Bot** [reservar_espacio, 0.80, atendido=True]: Para darte el enlace correcto: ¿auditorio o aula?
 
 **Usuario:** olvida lo anterior, empecemos de nuevo  
-**Bot** [reiniciar, 0.99, atendido=False]: Borrón y cuenta nueva. ¿En qué te ayudo?
+**Bot** [reiniciar, 0.95, atendido=False]: Borrón y cuenta nueva. ¿En qué te ayudo?
 
-**Usuario:** sí  
-**Bot** [fallback, 0.14, atendido=False]: No entendí bien. ¿Me lo describes de otra forma? Por ejemplo: «no me conecta el wifi» o «el internet está lento».
+**Usuario:** aula  
+**Bot** [reservar_espacio, 0.93, atendido=True]: Para Reservación de Aulas, entra a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revisa el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Tu solicitud queda pendiente hasta que el servicio la aprueba; te avisamos cuando cambia de estado. Al aprobarse tu reservación, tu credencial de acceso queda habilitada para esa aula en el horario reservado.

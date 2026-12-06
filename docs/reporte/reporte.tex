@@ -11,9 +11,10 @@
 \usepackage{hyperref}
 \setlist{nosep,leftmargin=1.4em}
 \setlength{\parskip}{4pt}
+\sloppy
 \graphicspath{{../figuras/}}
 
-\title{Chatbot de soporte técnico de red:\\clasificación de intenciones con TF-IDF y regresión logística}
+\title{Ayuda de PSI: asistente de soporte técnico para una plataforma institucional\\con clasificación de intenciones (TF-IDF y regresión logística)}
 \author{Proyecto final de Inteligencia Artificial}
 \date{Diciembre de 2026}
 
@@ -21,115 +22,125 @@
 \maketitle
 
 \section{Introducción y problema}
-En un instituto universitario, buena parte de las solicitudes al área de cómputo son problemas de conectividad que se repiten: el wifi no conecta, la red no aparece, el internet está lento, una IP duplicada, una falla de DNS o una impresora de red que no responde. Muchas se resuelven con pasos básicos que la persona podría seguir sola si alguien le preguntara lo correcto en el orden correcto. Este proyecto construye un asistente conversacional que identifica el problema a partir de texto libre, guía los pasos de solución y, si no bastan, sugiere abrir una solicitud de soporte.
+PSI (Plataforma de Servicios Institucionales) es la plataforma web donde el personal de un instituto universitario pide aulas y auditorios, estacionamiento, vehículos, soporte de cómputo, mantenimiento, publicaciones en pantallas y licencias de Consejo Interno. Las mismas dudas de uso se repiten: dónde se pide algo, dónde se ve cómo va, hasta cuándo se puede cancelar, por qué la cuenta dice «pendiente» o por qué no deja entrar. Todas tienen una respuesta fija, que ya está en las preguntas frecuentes, las rutas y el código de la plataforma. Este proyecto construye un asistente que reconoce la duda en texto libre, contesta con la regla y el enlace correctos y usa el contexto de la conversación para las preguntas de seguimiento.
 
 \section{Objetivo y delimitación}
-\textbf{Objetivo.} Clasificar la intención de mensajes en español de México y sostener un diálogo de varios turnos que use el contexto para resolver el problema.
+\textbf{Objetivo.} Clasificar la intención de mensajes en español de México y sostener un diálogo de varios turnos que resuelva dudas de uso de PSI.
 
-\textbf{Delimitación.}
+\textbf{Delimitación (opción B: soporte técnico).}
 \begin{itemize}
-  \item Solo redes y conectividad: 12 intenciones más \texttt{fuera\_de\_dominio}. Lo demás (hardware, correo, trámites) se reconoce como ajeno y se dice.
-  \item El clasificador se entrena desde cero con scikit-learn. No se usa ningún LLM, API externa ni modelo preentrenado.
-  \item El bot nunca da contraseñas ni datos internos; el dataset no contiene datos personales ni nombres reales de redes.
-  \item Una intención por mensaje: un mensaje con dos problemas se clasifica por el dominante.
+  \item \textbf{Lista cerrada}: 13 dudas de PSI más 5 intenciones de conversación. Lo que no es de PSI se reconoce como ajeno.
+  \item \textbf{Solo respuestas verificables}: cada respuesta sale de una fuente de la plataforma (tabla de la sección~3). Lo que no se pudo confirmar quedó fuera.
+  \item \textbf{No actúa ni consulta datos}: «cancela mi reservación del jueves» o «¿cuántos días de licencia me quedan?» van a \texttt{accion\_o\_dato\_propio}, que el bot marca como no atendida para que la plataforma la pase a su asistente con acceso a la cuenta.
+  \item El clasificador se entrena desde cero con scikit-learn, sin LLM, API externa ni modelos preentrenados. El dataset no tiene datos personales.
 \end{itemize}
 
-\section{Dataset e intenciones}
-Se redactaron 325 frases de entrenamiento (25 por intención) y, por separado, 65 de prueba (5 por intención), en CSV con columnas \texttt{texto} e \texttt{intencion}. La redacción se apoyó en un modelo generativo y cada frase se revisó a mano: se quitaron repeticiones, se ajustó el registro mexicano («no jala», «la compu») y se agregaron faltas de ortografía y frases sin acentos. Una prueba automática verifica que, ya normalizadas, no hay frases repetidas ni frases de prueba presentes en entrenamiento. El conjunto está balanceado para que las métricas macro no favorezcan ninguna clase. La procedencia y los criterios de etiquetado están en \texttt{data/DATASET.md}.
+\section{Dataset, intenciones y fuentes}
+Se redactaron 450 frases de entrenamiento (25 por intención) y, por separado, 90 de prueba (5 por intención), en CSV con columnas \texttt{texto} e \texttt{intencion}. La redacción se apoyó en un modelo generativo y cada frase se revisó a mano. Se buscó el registro mexicano («mi carro», «apártame») y se agregaron faltas de ortografía. También se incluyeron a propósito pares fronterizos: «¿cómo cancelo mi reservación?» (duda) frente a «cancela mi reservación del jueves» (acción). Una prueba automática verifica que, ya normalizadas, no hay frases repetidas ni frases de prueba en entrenamiento. Los criterios de etiquetado están en \texttt{data/DATASET.md}.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
-Intención & Propósito y acción \\ \midrule
-\texttt{saludo}, \texttt{despedida} & Abrir y cerrar; la despedida borra el contexto. \\
-\texttt{sin\_internet} & Síntoma sin medio: pregunta wifi o cable y, si es wifi, si ve la red. \\
-\texttt{wifi\_no\_conecta} & Ve la red y no conecta: pasos y pide el mensaje de error. \\
-\texttt{wifi\_no\_aparece} & No detecta la red: pasos de adaptador y cobertura. \\
-\texttt{internet\_lento} & Pregunta si ya reinició; después, pasos de diagnóstico. \\
-\texttt{ip\_conflicto\_dhcp} & Sin IP, IP duplicada o 169.254: reinicio y renovación de IP. \\
-\texttt{dns\_falla} & Abre por IP y no por nombre: DNS automático y limpiar caché. \\
-\texttt{ethernet\_no\_funciona} & Cable, puerto y nodo. \\
-\texttt{contrasena\_wifi} & Acceso a la red; nunca da contraseñas, indica cómo pedir acceso. \\
-\texttt{impresora\_red} & Impresora y cola de impresión. \\
-\texttt{reiniciar} & Empezar de cero: borra el estado. \\
-\texttt{fuera\_de\_dominio} & Admite que no es su tema. \\ \bottomrule
+Intención & Respuesta y fuente \\ \midrule
+\texttt{cuenta\_pendiente} & Completar el perfil (sede, área, subárea) activa la cuenta. \emph{Código del perfil, ventana «Completa tu perfil», tutorial.} \\
+\texttt{iniciar\_sesion} & Diagnóstico en 3 pasos: ¿pendiente?, ¿correo institucional?, ¿«Tu cuenta ya no tiene acceso»? \emph{Mensajes del inicio de sesión.} \\
+\texttt{reservar\_espacio} & Pregunta aula o auditorio; da calendario y enlace. \emph{Preguntas frecuentes 1--7, rutas.} \\
+\texttt{estacionamiento} & Sticker por placa y plumas. \emph{Preguntas frecuentes 19--22.} \\
+\texttt{vehiculo} & De 3 a 30 días antes, máximo 15 días, licencia de manejo. \emph{P. F. 23--26.} \\
+\texttt{soporte\_computo}, \texttt{mantenimiento}, \texttt{pantallas} & Enlace y ciclo de cada solicitud; pantallas: imagen o MP4 de hasta 100 MB. \emph{P. F. 11--18.} \\
+\texttt{licencias\_consejo} & 45 días por año; se devuelven si cancela antes del inicio. \emph{P. F. 32--43.} \\
+\texttt{estado\_solicitud}, \texttt{cancelar\_solicitud} & Página «Mis …» y regla de cancelación \emph{del servicio del contexto}. \emph{P. F. de cada servicio.} \\
+\texttt{notificaciones}, \texttt{codigo\_acceso} & Página de avisos (push, marcar leídos); «Mi Código de Acceso» (4 dígitos, uno para todas las puertas). \emph{Páginas de la plataforma.} \\
+\midrule
+\texttt{saludo}, \texttt{despedida}, \texttt{reiniciar}, \texttt{fuera\_de\_dominio}, \texttt{accion\_o\_dato\_propio} & Conversación; no atendidas. \\ \bottomrule
 \end{tabularx}
 \end{center}
 
 \section{Procesamiento de texto}
-Todo el procesamiento vive dentro de un único \texttt{Pipeline} de scikit-learn, guardado con \texttt{joblib}. Así el chatbot recibe texto crudo y no puede preprocesar distinto que en el entrenamiento.
+Todo el procesamiento vive en un único \texttt{Pipeline} de scikit-learn guardado con \texttt{joblib}: el chatbot recibe texto crudo y no puede preprocesar distinto que en el entrenamiento.
 \begin{enumerate}
-  \item \textbf{Normalización}: minúsculas y eliminación de acentos con \texttt{unicodedata} (descomposición NFD y descarte de marcas combinantes), conservando la ñ.
-  \item \textbf{Limpieza con expresiones regulares}: se quitan signos, pero se conservan dígitos, puntos internos y guiones bajos para no romper \texttt{169.254.3.7} ni \texttt{dns\_probe\_finished\_nxdomain}, que son pistas fuertes.
-  \item \textbf{Tokenización y stopwords}: lista de palabras vacías en español basada en la de NLTK, \emph{sin} negaciones ni «sin», «nada» o «ya», porque en soporte «no conecta» y «sin internet» son justamente el síntoma.
-  \item \textbf{Stemming} con \texttt{SnowballStemmer('spanish')} de NLTK: «conecta», «conectarme» y «conectar» comparten la raíz \texttt{conect}, así que lo aprendido de una forma vale para las otras.
-  \item \textbf{Representación}: unión de dos TF-IDF con \texttt{sublinear\_tf}: raíces en n-gramas (1,2) (936 rasgos; el bigrama \texttt{no conect} separa «no conecta» de «conecta») y caracteres (3,5) dentro de palabra (4\,318 rasgos), que toleran faltas de ortografía: «contraseña», «contrasena» e «inprime» comparten casi todos sus trigramas con la forma correcta.
+  \item \textbf{Normalización}: minúsculas y acentos fuera con \texttt{unicodedata} (NFD y descarte de marcas combinantes), conservando la ñ.
+  \item \textbf{Limpieza con expresiones regulares}: se quitan signos; se conservan letras y dígitos («aula 3»).
+  \item \textbf{Tokenización y stopwords}: lista en español basada en la de NLTK, \emph{sin} «no», «sin», «nada» ni «ya»: «no me deja entrar» y «me deja entrar» no deben verse iguales.
+  \item \textbf{Stemming} con \texttt{SnowballStemmer('spanish')}: «cancelo», «cancelar» y «cancelación» comparten la raíz \texttt{cancel}.
+  \item \textbf{Representación}: unión de dos TF-IDF con \texttt{sublinear\_tf}. El primero toma raíces en n-gramas (1,2) (1\,239 rasgos; el bigrama \texttt{no dej} separa «no me deja» de «me deja»). El segundo toma caracteres (3,5) dentro de palabra (5\,398 rasgos), que toleran faltas: «pantayas» y «pantallas» comparten \texttt{pan}, \texttt{ant}, \texttt{nta}.
 \end{enumerate}
-\textbf{Por qué generaliza.} El modelo no memoriza frases completas: asigna pesos a raíces, pares de raíces y fragmentos de palabra que se repiten entre ejemplos de una misma intención. Una frase nueva como «el dns no resuelbe nada» activa \texttt{dns}, la raíz \texttt{resuelb} no existe, pero sus trigramas \texttt{res}, \texttt{esu}, \texttt{sue} sí aparecen en «resuelven», y el bot la clasifica como \texttt{dns\_falla} con 0.97 de confianza.
+\textbf{Por qué generaliza.} El modelo no memoriza frases: pondera raíces, pares de raíces y fragmentos de palabra comunes a una intención. «kiero publicar un bideo en las pantayas» no está en el dataset y se clasifica como \texttt{pantallas} con 0.96.
 
 \section{Algoritmos y entrenamiento}
-Se compararon dos clasificadores con el \emph{mismo} protocolo: mismos rasgos, misma validación y misma métrica.
+Dos clasificadores con el \emph{mismo} protocolo (rasgos, validación y métrica):
 \begin{itemize}
-  \item \textbf{Línea base}: \texttt{MultinomialNB}, búsqueda de $\alpha \in \{0.01,0.05,0.1,0.3,0.5,1\}$.
-  \item \textbf{Modelo fuerte}: \texttt{LogisticRegression} (lbfgs, multinomial), búsqueda de $C \in \{0.5,1,5,10,30,100\}$.
+  \item \textbf{Línea base}: \texttt{MultinomialNB}, $\alpha \in \{0.01,0.05,0.1,0.3,0.5,1\}$.
+  \item \textbf{Modelo fuerte}: \texttt{LogisticRegression} (lbfgs), $C \in \{0.5,1,5,10,30,100\}$.
 \end{itemize}
-La búsqueda usó \texttt{GridSearchCV} con \texttt{StratifiedKFold} de 5 particiones (semilla 42) y F1 macro como métrica, \emph{solo} sobre el conjunto de entrenamiento. Con validación cruzada también se eligió el modelo y se ajustó el umbral de confianza del \emph{fallback}: cada frase de entrenamiento se predijo con un modelo que no la vio (\texttt{cross\_val\_predict}), lo que quedaba por debajo de cada umbral candidato (0.05 a 0.60) se contó como \texttt{fuera\_de\_dominio}, y se eligió el umbral con mejor F1 macro (en empate, el más bajo). Resultado: \textbf{0.29}. El conjunto de prueba se abrió una sola vez, al final, con todo ya fijado.
+\texttt{GridSearchCV} con \texttt{StratifiedKFold} de 5 particiones (semilla 42) y F1 macro, \emph{solo} sobre entrenamiento. Con validación cruzada también se eligió el modelo y se ajustó el umbral del \emph{fallback}. Cada frase de entrenamiento se predijo con un modelo que no la vio (\texttt{cross\_val\_predict}), y lo que quedó bajo cada umbral candidato (0.05 a 0.60) se contó como \texttt{fuera\_de\_dominio}. Con 18 clases la curva es plana al inicio y su máximo (0.698) está en el umbral mínimo, que nunca diría «no sé». Por eso se tomó el \textbf{umbral más alto cuyo F1 queda a menos de una desviación estándar} de validación (0.033) del mejor: \textbf{0.21} (F1 0.669). El conjunto de prueba se abrió una sola vez, con todo fijado.
 
 \section{Resultados y comparación}
 \begin{center}\small
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Modelo & F1 macro CV & Accuracy & Precision m. & Recall m. & F1 macro \\ \midrule
-MultinomialNB ($\alpha=0.1$) & $0.755 \pm 0.050$ & 0.954 & 0.959 & 0.954 & 0.951 \\
-LogisticRegression ($C=30$) & $\mathbf{0.796 \pm 0.045}$ & 0.954 & 0.962 & 0.954 & \textbf{0.955} \\ \bottomrule
+MultinomialNB ($\alpha=0.05$) & $0.642 \pm 0.034$ & 0.944 & 0.952 & 0.944 & 0.942 \\
+LogisticRegression ($C=5$) & $\mathbf{0.695 \pm 0.033}$ & 0.889 & 0.906 & 0.889 & 0.885 \\ \bottomrule
 \end{tabular}
 \end{center}
-Las cuatro columnas de la derecha son sobre el conjunto de prueba (65 frases). Cada modelo falla 3 de 65.
+Las cuatro columnas de la derecha son sobre prueba (90 frases), sin umbral. Con el umbral de 0.21, la regresión logística da F1 macro 0.875.
 
 \begin{center}
 \includegraphics[width=0.49\linewidth]{matriz_naive_bayes.png}\hfill
 \includegraphics[width=0.49\linewidth]{matriz_regresion_logistica.png}
 \end{center}
 
-\textbf{Elección: regresión logística.} (1) Fue mejor en validación cruzada, que es donde se decide; la prueba solo lo confirma. (2) Naive Bayes supone rasgos independientes, pero aquí la misma evidencia aparece varias veces (la raíz y sus fragmentos de caracteres), así que la cuenta de más y da probabilidades extremas: en prueba su confianza media en aciertos es 0.98 y nunca baja de 0.50, por lo que un umbral de «no sé» casi nunca se activa. La regresión logística ajusta los pesos en conjunto, tolera rasgos correlacionados y da probabilidades más útiles para el umbral (confianza media de 0.90 en aciertos y 0.62 en errores). (3) Con 65 frases, una frase mueve la exactitud 1.5 puntos: la diferencia en prueba no es concluyente por sí sola, y por eso la decisión no se apoya en ella.
-
-La prueba salió mejor que la validación cruzada (0.95 contra 0.80). Las causas probables: en cada partición de validación el modelo entrena con solo 20 frases por intención, y el conjunto de prueba, aunque escrito aparte, tiene frases más directas que los casos fronterizos agregados a propósito en entrenamiento. La cifra de validación es la estimación más prudente.
+\textbf{Elección: regresión logística}, aunque Naive Bayes ganó en prueba (5 errores contra 10).
+\begin{enumerate}
+  \item La decisión se toma en validación cruzada, con 450 frases y 5 particiones, donde la regresión logística supera a Naive Bayes por más de una desviación. La prueba se usa para medir, no para elegir: cambiar de modelo al ver la prueba sería ajustarse a ella. Además, con 5 frases por intención, una sola frase mueve la exactitud 1.1 puntos.
+  \item El diálogo depende de la confianza, y la de Naive Bayes no sirve para eso. Este modelo supone rasgos independientes, pero aquí la misma evidencia aparece varias veces (la raíz y sus fragmentos), así que la cuenta de más. En prueba su confianza media es 0.96 en aciertos y \emph{0.92 en errores}: el umbral nunca atraparía sus errores. La de la regresión logística es 0.72 en aciertos y 0.46 en errores, así que el umbral y la aclaración sí funcionan.
+\end{enumerate}
+La validación (0.70) queda muy debajo de la prueba (0.89). En entrenamiento abundan los pares fronterizos duda/acción, y en cada partición el modelo ve solo 20 frases por intención. La cifra de validación es la estimación prudente.
 
 \section{Diseño conversacional}
-Cada turno sigue el flujo \emph{recibir $\rightarrow$ procesar $\rightarrow$ clasificar $\rightarrow$ consultar contexto $\rightarrow$ decidir $\rightarrow$ mostrar $\rightarrow$ actualizar estado}. El estado de la conversación es una máquina de estados con \emph{slots}: \texttt{tipo\_conexion} (wifi o ethernet), \texttt{detecta\_redes}, \texttt{mensaje\_error} y \texttt{pregunta\_pendiente} (más \texttt{candidatos} para las aclaraciones).
+Cada turno sigue el flujo \emph{recibir $\rightarrow$ procesar $\rightarrow$ clasificar $\rightarrow$ consultar contexto $\rightarrow$ decidir $\rightarrow$ mostrar $\rightarrow$ actualizar estado}. El estado es una máquina de estados con tres \emph{slots}:
 \begin{itemize}
-  \item \textbf{Respuestas cortas por contexto.} Si hay una pregunta pendiente, el mensaje se interpreta primero como su respuesta. «sí» responde a «¿ves la red?»; «wifi» responde a «¿wifi o cable?»; «ya lo hice» significa «sí» ante «¿ya reiniciaste?», pero ante «¿ya funciona?» no dice si funcionó y el bot vuelve a preguntar. Un mensaje largo que no encaja es un tema nuevo: la pregunta se descarta y se clasifica normal.
-  \item \textbf{Slots desde cualquier mensaje.} «no tengo internet en el wifi» ya llena \texttt{tipo\_conexion} y el bot no lo pregunta.
-  \item \textbf{El mensaje de error se reclasifica} con el mismo modelo: «contraseña incorrecta» lleva a \texttt{contrasena\_wifi}.
-  \item \textbf{Cuándo pide aclaración}: (a) si las dos intenciones más probables son de red, ambas superan el umbral y están a menos de 0.10, pregunta cuál de las dos es; (b) si la confianza es baja pero el mensaje menciona el medio («el wifi no funciona»), sigue la ruta de \texttt{sin\_internet}, que pregunta el dato faltante.
-  \item \textbf{Cuándo admite que no sabe}: si la confianza máxima es menor que el umbral (0.29) y no hay ninguna pista, responde que no entendió y da ejemplos. Si la intención es \texttt{fuera\_de\_dominio}, dice que no es su tema.
-  \item \textbf{Reinicio} por comando (\texttt{/reiniciar}, botón en Streamlit) o por intención («empecemos de nuevo»): el estado vuelve al inicial. La despedida y un problema resuelto también lo limpian.
-  \item \textbf{Respuestas}: \texttt{respuestas.json} guarda al menos tres variantes por intención, pregunta y mensaje de sistema, con plantillas (\texttt{\{solicitud\}}, \texttt{\{opcion\_a\}}, \texttt{\{mensaje\_error\}}); se elige una al azar. Si los pasos no resuelven, se sugiere abrir una solicitud de soporte.
+  \item \texttt{servicio}: se llena con cualquier mensaje que lo nombre y se conserva;
+  \item \texttt{pregunta\_pendiente}: lo que el bot preguntó en el turno anterior;
+  \item \texttt{paso}: en qué paso va el diagnóstico de inicio de sesión.
 \end{itemize}
-Hay tres interfaces sobre el mismo \texttt{dialogo.py}: Streamlit (\texttt{st.chat\_input}, botón «Reiniciar conversación» y panel con el contexto), consola y un servicio HTTP mínimo (biblioteca estándar) con estado por conversación en memoria que expira a los 30 minutos.
+\begin{itemize}
+  \item \textbf{Saludo con contenido.} Un saludo inicial se quita antes de clasificar si deja al menos dos palabras: «hola, quiero apartar un aula» se clasifica como \texttt{reservar\_espacio}, no como saludo.
+  \item \textbf{Respuestas cortas por contexto.} Con una pregunta pendiente, el mensaje se interpreta primero como su respuesta: «aula» contesta «¿auditorio o aula?» y «sí» contesta «¿te sale que tu cuenta está pendiente?». Si no encaja, es un tema nuevo y la pregunta se descarta.
+  \item \textbf{Slot reutilizado.} Tras hablar de aulas, «¿y cómo la cancelo?» responde con la regla y la página de aulas. Si falta el servicio, lo pregunta.
+  \item \textbf{Diagnóstico por pasos.} Cuando no puede entrar, el bot pregunta en orden (\texttt{paso} 1 a 3). La primera respuesta afirmativa lleva a la causa: cuenta pendiente, correo no institucional o cuenta sin acceso. Si las tres son negativas, remite a la administración.
+  \item \textbf{Aclaración}: si las dos intenciones más probables son de PSI, superan el umbral y distan menos de 0.10, pregunta cuál es. Si la confianza es baja pero el mensaje nombra un servicio, pregunta si quiere pedirlo, ver su estado o cancelarlo.
+  \item \textbf{Admite que no sabe} bajo el umbral (0.21) y sin pistas; en \texttt{fuera\_de\_dominio} dice que no es su tema.
+  \item \textbf{Reinicio} por comando (\texttt{/reiniciar}, botón en Streamlit) o por intención; la despedida también limpia el estado.
+  \item \textbf{Respuestas}: \texttt{respuestas.json} guarda tres variantes por intención, pregunta y mensaje de sistema. Son plantillas que se llenan con los datos del servicio (\texttt{\{crear\}}, \texttt{\{mis\}}, \texttt{\{cancelar\}}) y se elige una al azar.
+\end{itemize}
+Hay tres interfaces sobre el mismo \texttt{dialogo.py}: Streamlit (\texttt{st.chat\_input}, botón «Reiniciar conversación» y panel de contexto), consola y un servicio HTTP con estado por conversación en memoria (expira a los 30 minutos). PSI lo consulta antes de su asistente: si \texttt{atendido} es verdadero, muestra la respuesta con la etiqueta «Ayuda de PSI».
 
 \section{Pruebas funcionales y análisis de errores}
-Las pruebas conversacionales están en \texttt{docs/conversaciones.md} (generadas con semilla fija) y se verifican en \texttt{tests/} con pytest (20 pruebas).
+Los guiones están en \texttt{docs/conversaciones.md} (semilla fija) y se verifican con pytest (27 pruebas).
 \begin{itemize}
-  \item \textbf{Paráfrasis}: «mi celular ve la red pero no logra conectarse» $\rightarrow$ \texttt{wifi\_no\_conecta} (0.62).
-  \item \textbf{Frases nuevas con faltas}: «la impresora no inprime» $\rightarrow$ \texttt{impresora\_red} (1.00); «el dns no resuelbe nada» $\rightarrow$ \texttt{dns\_falla} (0.97).
-  \item \textbf{Seis turnos relacionados}: «no tengo internet» $\rightarrow$ «wifi» $\rightarrow$ «sí» $\rightarrow$ «dice que la contraseña es incorrecta» $\rightarrow$ «ya lo hice» $\rightarrow$ «no, sigue igual»: pregunta el medio, pregunta si ve la red, da los pasos de wifi, reclasifica el error como contraseña, vuelve a preguntar si funcionó y termina sugiriendo la solicitud de soporte.
-  \item \textbf{Ambigüedad}: «no tengo red» (0.40 \texttt{sin\_internet} contra 0.34 \texttt{ethernet}) $\rightarrow$ pregunta cuál; «por cable» $\rightarrow$ \texttt{ethernet\_no\_funciona}.
-  \item \textbf{Fuera de dominio}: «¿a qué hora abre la cafetería?» $\rightarrow$ admite que no es su tema.
-  \item \textbf{Reinicio}: tras «empecemos de nuevo», un «sí» ya no tiene contexto y cae en el fallback.
+  \item \textbf{Tres turnos con contexto}: «quiero apartar un lugar» $\rightarrow$ «¿auditorio o aula?»; «aula» $\rightarrow$ calendario y enlace de aulas; «¿y cómo la cancelo?» $\rightarrow$ regla y página de aulas; «¿y dónde veo si ya me la aprobaron?» $\rightarrow$ «Mis Reservaciones de Aulas».
+  \item \textbf{Diagnóstico}: «no me deja entrar» $\rightarrow$ «¿te sale que tu cuenta está pendiente?»; «sí» $\rightarrow$ completar el perfil.
+  \item \textbf{Faltas}: «kiero publicar un bideo en las pantayas» $\rightarrow$ \texttt{pantallas} (0.96).
+  \item \textbf{Ambigüedad}: «se descompuso la yave del baño» $\rightarrow$ pregunta si es mantenimiento o cómputo.
+  \item \textbf{Acción cedida}: «¿cuántos días de licencia me quedan?» $\rightarrow$ \texttt{accion\_o\_dato\_propio}, no atendida.
+  \item \textbf{Fuera de dominio}: «¿a qué hora abre la cafetería?» $\rightarrow$ no es su tema.
 \end{itemize}
 
-\textbf{Errores del modelo elegido en prueba.}
+\textbf{Errores del modelo elegido en prueba (10 de 90).}
 \begin{enumerate}
-  \item «bueno, me despido» $\rightarrow$ \texttt{saludo} (0.93). La raíz \texttt{desp} no existe en entrenamiento; solo queda \texttt{buen}, presente en «buen día» y «buenas tardes», casi todos saludos. Es un error con confianza alta que el umbral no atrapa: hace falta vocabulario de despedida formal.
-  \item «olvida todo lo que te dije» $\rightarrow$ \texttt{despedida} (0.41 contra 0.32 de \texttt{reiniciar}). \texttt{olvid} está en «olvida lo anterior» (reiniciar), pero \texttt{tod} aparece en «eso es todo por hoy» y «fue todo, saludos». Es un caso fronterizo con la respuesta correcta en segundo lugar.
-  \item «qué día es hoy» $\rightarrow$ \texttt{despedida} (0.53). \texttt{dia} y \texttt{hoy} solo aparecen en despedidas («que tengas buen día», «eso es todo por hoy»). Es el límite de un clasificador cerrado: lo que no se parece a nada se parece un poco a algo.
+  \item \textbf{Acción tomada por duda (3 casos).} «aparta el aula 3 para el miércoles» $\rightarrow$ \texttt{reservar\_espacio} (0.88); «hazme la solicitud de licencia» $\rightarrow$ \texttt{licencias\_consejo} (0.82); «cancela mi solicitud de pantallas» $\rightarrow$ \texttt{cancelar\_solicitud} (0.53, la correcta segunda con 0.25). La diferencia está en el modo del verbo (imperativo contra pregunta), y el stemming la borra: \texttt{apart} y \texttt{cancel} son iguales en ambos casos. La respuesta sigue siendo verdadera (explica cómo hacerlo), pero no cede la acción.
+  \item \textbf{«no enciende mi pc» $\rightarrow$ \texttt{iniciar\_sesion} (0.38).} Ni \texttt{enciend} ni \texttt{pc} están en entrenamiento; solo queda \texttt{no}, que domina en «no me deja entrar». La negación, conservada a propósito, aquí arrastra al modelo.
+  \item \textbf{«en qué página está mi pin para entrar» $\rightarrow$ \texttt{iniciar\_sesion} (0.28).} \texttt{pin} está en \texttt{codigo\_acceso}, pero \texttt{entrar} pesa más; la correcta quedó tercera.
+  \item \textbf{«bueno, me despido» $\rightarrow$ \texttt{saludo} (0.77).} \texttt{desp} no existe en entrenamiento y \texttt{buen} está casi solo en saludos.
+  \item \textbf{«qué día es hoy» $\rightarrow$ \texttt{despedida} (0.26 contra 0.25 de \texttt{fuera\_de\_dominio}).} Un empate justo sobre el umbral.
 \end{enumerate}
-\textbf{Errores conversacionales observados.} «mi lap no agarra el wifi aunque sí lo veo» se clasifica como \texttt{wifi\_no\_aparece} (0.39): el modelo no capta que «aunque sí lo veo» invierte el sentido, porque los bigramas no llegan a esa distancia. «tengo problemas de conexión» cae en \texttt{reiniciar} por «otro problema distinto» del entrenamiento. Y «hola, el wifi no funciona» se clasifica como saludo: con una sola etiqueta por mensaje, gana la parte más reconocible.
+\textbf{Error conversacional observado.} «necesito el engomado para meter mi carro al instituto» se clasifica como \texttt{vehiculo} (0.34) en lugar de \texttt{estacionamiento} (0.23): «engomado» no está en el dataset y «carro» aparece más en vehículos.
 
 \section{Conclusiones y limitaciones}
-Un modelo clásico, entrenado con 325 frases, alcanza un F1 macro de 0.955 en prueba y 0.80 en validación cruzada, y el diálogo con estado compensa buena parte de sus límites: las respuestas cortas, que el clasificador no puede entender solas, se resuelven por contexto, y la incertidumbre se maneja con aclaraciones y un umbral ajustado sin tocar el conjunto de prueba. El proyecto es reproducible: datos, entrenamiento, evaluación y diálogo están separados y versiones fijas en \texttt{requirements.txt}.
+Un modelo clásico entrenado con 450 frases alcanza F1 macro 0.885 en prueba (0.695 en validación) sobre 18 intenciones. El diálogo con estado cubre lo que el clasificador no puede solo: respuestas cortas, seguimiento del mismo servicio y un diagnóstico por pasos. Las respuestas son verdaderas porque salen de las fuentes de la plataforma, no del modelo. Para ponerlo en producción hay que \emph{ceder} lo que no sabe: las acciones y los datos propios se marcan como no atendidos.
 
-\textbf{Limitaciones.} (1) El dataset es pequeño y redactado, no tomado de conversaciones reales; el vocabulario fuera de él (como «me despido») falla aunque sea obvio para una persona. (2) Una sola intención por mensaje. (3) Los n-gramas no captan negaciones o contrastes lejanos («aunque sí lo veo»). (4) \texttt{fuera\_de\_dominio} es una clase abierta difícil de cubrir con 25 ejemplos. (5) El margen de aclaración (0.10) se fijó a mano. Como trabajo futuro: recolectar mensajes reales anonimizados, ampliar fuera de dominio y despedidas, y probar rasgos que capten mejor la negación.
+\textbf{Limitaciones.} (1) El dataset es redactado, no tomado de conversaciones reales. (2) El stemming borra el modo del verbo, que es justo lo que separa una duda de una acción: hace falta un rasgo de imperativo o más ejemplos fronterizos. (3) Una sola intención por mensaje. (4) \texttt{fuera\_de\_dominio} es una clase abierta. (5) El margen de aclaración (0.10) se fijó a mano. (6) Si cambia una regla o una ruta de PSI, hay que actualizar \texttt{respuestas.json}; no se sincroniza con la plataforma.
 
 \end{document}
