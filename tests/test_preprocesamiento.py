@@ -19,7 +19,7 @@ def test_stemming_agrupa_variantes():
     assert raices("cancelo")[0] == raices("cancelar")[0] == raices(normalizar("cancelación"))[0]
 
 
-def test_el_pipeline_guardado_preprocesa_por_dentro(chatbot):
+def test_el_pipeline_guardado_preprocesa_por_dentro(encore):
     # El modelo cargado con joblib trae el preprocesamiento: entra texto crudo, sale la intención.
-    modelo = chatbot.modelo
+    modelo = encore.modelo
     assert modelo.predict(["¿¿CÓMO RESERVO UN AULA??"])[0] == modelo.predict(["como reservo un aula"])[0]

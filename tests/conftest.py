@@ -4,12 +4,12 @@ from src.entrenar import MODELOS
 
 
 @pytest.fixture(scope="session")
-def chatbot():
+def encore():
     # Las pruebas del diálogo usan el modelo real; si aún no se entrenó, se entrena aquí.
     if not (MODELOS / "config.json").exists():
         from src.entrenar import main
 
         main()
-    from src.dialogo import Chatbot
+    from src.dialogo import Encore
 
-    return Chatbot.cargar(semilla=1)
+    return Encore.cargar(semilla=1)

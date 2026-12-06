@@ -1,5 +1,5 @@
-# El servicio HTTP del chatbot (app/servidor.py). El modelo se entrena al construir la
-# imagen, con los mismos datos y semilla, así la imagen no depende de archivos binarios.
+# Encore local como servicio HTTP (app/servidor.py), imagen psi-encore-local. El modelo se entrena
+# al construir la imagen, con los mismos datos y semilla, así la imagen no depende de archivos binarios.
 FROM python:3.12-slim
 
 WORKDIR /app
@@ -12,8 +12,8 @@ COPY app/__init__.py app/servidor.py app/
 RUN python -m src.entrenar
 
 # Sin privilegios: el servicio solo lee el modelo.
-RUN useradd --no-create-home soporte
-USER soporte
+RUN useradd --no-create-home encore
+USER encore
 
 ENV PUERTO=8000
 EXPOSE 8000

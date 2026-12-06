@@ -71,7 +71,7 @@ def main() -> dict:
     salida = {"modelo_elegido": config["modelo"], "metricas_prueba": resultados, "ruta_acciones_prueba": ruta_acciones, "errores": errores}
     (DOCS / "resultados.json").write_text(json.dumps(salida, indent=2, ensure_ascii=False))
 
-    # Las pruebas conversacionales usan el chatbot completo (modelo + umbral + estado).
+    # Las pruebas conversacionales usan Encore local completo (modelo + umbral + estado).
     from src.pruebas_conversacionales import escribir_conversaciones
 
     escribir_conversaciones(DOCS / "conversaciones.md")

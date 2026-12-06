@@ -2,7 +2,7 @@
 
 Todo el texto pasa por las mismas funciones en entrenamiento y en inferencia porque
 viven DENTRO del Pipeline de scikit-learn: joblib guarda el Pipeline completo y, al
-cargarlo, el chatbot no puede preprocesar de otra manera por accidente.
+cargarlo, Encore no puede preprocesar de otra manera por accidente.
 """
 
 import re

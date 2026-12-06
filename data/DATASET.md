@@ -1,4 +1,4 @@
-# Dataset de intenciones: ayuda de uso de PSI
+# Dataset de intenciones de Encore local
 
 ## Alcance
 
@@ -81,7 +81,7 @@ Una sola etiqueta por frase. Criterios para los casos dudosos:
 
 - Si la frase pide una de las ocho acciones (crear una reservación o solicitud de esos cinco servicios, abrir una página, ver la lista de sus solicitudes, marcar sus avisos), es esa `accion_*`.
 - Si pide que el bot **haga** otra cosa o **consulte** un dato de la persona (mis días, mi folio, mi técnico, cambiar o cancelar algo que ya pidió), es `accion_o_dato_propio`, aunque nombre un servicio.
-- Si pide varias acciones en un mensaje, se etiqueta por la primera; el diálogo las detecta aparte (ver `Chatbot.contar_acciones`).
+- Si pide varias acciones en un mensaje, se etiqueta por la primera; el diálogo las detecta aparte (ver `Encore.contar_acciones`).
 - Si pregunta **cómo** se hace o **dónde** se ve, es la intención del tema: el servicio, el estado o la cancelación.
 - Si nombra el servicio y pregunta cómo pedirlo, gana la intención del servicio, no `estado_solicitud`.
 - Cualquier cosa de la institución que PSI no gestiona (horarios de la cafetería, trámites escolares, el clima) es `fuera_de_dominio`.

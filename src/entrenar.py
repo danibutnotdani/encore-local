@@ -77,7 +77,7 @@ def predecir_fuera_de_particion(busqueda: GridSearchCV, X: list[str], y: list[st
     return cross_val_predict(busqueda.best_estimator_, X, y, cv=validacion(), method="predict_proba")
 
 
-# Las intenciones que toman el camino corto. accion_o_dato_propio no: esa siempre va a Encore.
+# Las intenciones que toman el camino corto. accion_o_dato_propio no: esa siempre va al agente completo.
 ACCIONES = {
     "accion_reservar_aula",
     "accion_reservar_auditorio",

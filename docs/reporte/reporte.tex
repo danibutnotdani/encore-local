@@ -14,7 +14,7 @@
 \sloppy
 \graphicspath{{../figuras/}}
 
-\title{Ayuda de PSI: asistente de soporte técnico para una plataforma institucional\\con clasificación de intenciones (TF-IDF y regresión logística)}
+\title{Encore: el asistente de PSI con un clasificador de intenciones\\{\large Asistente de soporte técnico para una plataforma institucional (TF-IDF y regresión logística)}}
 \author{Proyecto final de Inteligencia Artificial}
 \date{Diciembre de 2026}
 
@@ -24,7 +24,7 @@
 \section{Introducción y problema}
 PSI (Plataforma de Servicios Institucionales) es la plataforma web donde el personal de un instituto universitario pide aulas y auditorios, estacionamiento, vehículos, soporte de cómputo, mantenimiento, publicaciones en pantallas y licencias de Consejo Interno. Las mismas dudas de uso se repiten: dónde se pide algo, dónde se ve cómo va, hasta cuándo se puede cancelar, por qué la cuenta dice «pendiente» o por qué no deja entrar. Todas tienen una respuesta fija, que ya está en las preguntas frecuentes, las rutas y el código de la plataforma. Este proyecto construye un asistente que reconoce la duda en texto libre, contesta con la regla y el enlace correctos y usa el contexto de la conversación para las preguntas de seguimiento.
 
-La plataforma ya tiene un asistente con un modelo de lenguaje grande que hace trámites. Cada uno de sus turnos cuesta miles de \emph{tokens}, aunque la petición sea tan simple como «muéstrame mis solicitudes». Por eso el clasificador también reconoce ocho \textbf{acciones} frecuentes y elige la herramienta de la plataforma que las hace. Así esas peticiones se atienden sin el modelo grande o con una llamada mínima.
+La plataforma ya tiene un asistente, Encore, con un agente sobre un modelo de lenguaje grande que hace trámites. Este proyecto es su parte local, sin modelo de lenguaje. Cada turno del agente cuesta miles de \emph{tokens}, aunque la petición sea tan simple como «muéstrame mis solicitudes». Por eso el clasificador también reconoce ocho \textbf{acciones} frecuentes y elige la herramienta de la plataforma que las hace. Así esas peticiones se atienden sin el modelo grande o con una llamada mínima.
 
 \section{Objetivo y delimitación}
 \textbf{Objetivo.} Clasificar la intención de mensajes en español de México y sostener un diálogo de varios turnos que resuelva dudas de uso de PSI.
@@ -62,7 +62,7 @@ Intención & Respuesta y fuente \\ \midrule
 \end{center}
 
 \section{Procesamiento de texto}
-Todo el procesamiento vive en un único \texttt{Pipeline} de scikit-learn guardado con \texttt{joblib}: el chatbot recibe texto crudo y no puede preprocesar distinto que en el entrenamiento.
+Todo el procesamiento vive en un único \texttt{Pipeline} de scikit-learn guardado con \texttt{joblib}: Encore local recibe texto crudo y no puede preprocesar distinto que en el entrenamiento.
 \begin{enumerate}
   \item \textbf{Normalización}: minúsculas y acentos fuera con \texttt{unicodedata} (NFD y descarte de marcas combinantes), conservando la ñ.
   \item \textbf{Limpieza con expresiones regulares}: se quitan signos; se conservan letras y dígitos («aula 3»).
@@ -126,7 +126,7 @@ Cada turno sigue el flujo \emph{recibir $\rightarrow$ procesar $\rightarrow$ cla
   \item \textbf{Reinicio} por comando (\texttt{/reiniciar}, botón en Streamlit) o por intención; la despedida también limpia el estado.
   \item \textbf{Respuestas}: \texttt{respuestas.json} guarda tres variantes por intención, pregunta y mensaje de sistema. Son plantillas que se llenan con los datos del servicio (\texttt{\{crear\}}, \texttt{\{mis\}}, \texttt{\{cancelar\}}) y se elige una al azar.
 \end{itemize}
-Hay tres interfaces sobre el mismo \texttt{dialogo.py}: Streamlit (\texttt{st.chat\_input}, botón «Reiniciar conversación» y panel de contexto), consola y un servicio HTTP con estado por conversación en memoria (expira a los 30 minutos). PSI lo consulta antes de su asistente. Si \texttt{atendido} es verdadero, muestra la respuesta. Si llega una acción segura, PSI la hace por su cuenta: abre la página, lista las solicitudes o, para un formulario, pide los argumentos a una llamada mínima del modelo con esa sola herramienta. Lo demás pasa al asistente completo. El servicio HTTP no guarda los datos de una acción entre mensajes, porque PSI lleva su propio borrador.
+Hay tres interfaces sobre el mismo \texttt{dialogo.py}: Streamlit (\texttt{st.chat\_input}, botón «Reiniciar conversación» y panel de contexto), consola y un servicio HTTP con estado por conversación en memoria (expira a los 30 minutos), que en producción corre como el servicio \texttt{psi\_encore-local} del stack de PSI. PSI lo consulta antes que al agente completo de Encore. Si \texttt{atendido} es verdadero, muestra la respuesta. Si llega una acción segura, PSI la hace por su cuenta: abre la página, lista las solicitudes o, para un formulario, pide los argumentos a una llamada mínima del modelo con esa sola herramienta. Lo demás pasa al agente completo. El servicio HTTP no guarda los datos de una acción entre mensajes, porque PSI lleva su propio borrador.
 
 \section{Pruebas funcionales y análisis de errores}
 Los guiones están en \texttt{docs/conversaciones.md} (semilla fija) y se verifican con pytest (34 pruebas).

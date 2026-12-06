@@ -74,7 +74,7 @@
       "proposito": "La persona inicia la conversación.",
       "fuente": "",
       "respuestas": [
-        "¡Hola! Soy la ayuda de PSI. Pregúnteme cómo funciona un servicio: aulas, auditorios, estacionamiento, vehículos, cómputo, mantenimiento, pantallas, licencias…",
+        "¡Hola! Soy Encore, el asistente de PSI. Pregúnteme cómo funciona un servicio: aulas, auditorios, estacionamiento, vehículos, cómputo, mantenimiento, pantallas, licencias…",
         "Hola, ¿qué duda tiene sobre PSI?",
         "¡Buen día! Dígame qué quiere hacer en la plataforma y le explico cómo."
       ]
@@ -110,9 +110,9 @@
       "proposito": "Pide ver sus propios datos o que se haga una acción por la persona; el clasificador no puede, así que lo cede (atendido = false).",
       "fuente": "",
       "respuestas": [
-        "Eso necesita ver sus datos o hacer el trámite por usted, y yo solo explico cómo funciona PSI. Encore, el asistente de PSI, sí puede hacerlo.",
-        "No puedo consultar sus solicitudes ni actuar por usted. Pídaselo a Encore, o revise «Mis solicitudes» del servicio.",
-        "Para eso hay que entrar a su cuenta: Encore puede consultarlo o hacerlo con usted."
+        "Eso necesita ver sus datos o hacer el trámite por usted, y aquí solo explico cómo funciona PSI. Pídamelo desde el panel de Encore en la plataforma y lo hacemos juntos.",
+        "Desde aquí no puedo consultar sus solicitudes ni actuar por usted. Pídamelo en el panel de Encore de PSI, o revise «Mis solicitudes» del servicio.",
+        "Para eso hay que entrar a su cuenta: desde el panel de Encore en PSI puedo consultarlo o hacerlo con usted."
       ]
     },
     "cuenta_pendiente": {
@@ -431,9 +431,9 @@
       "Entendido: olvido su {nombre}."
     ],
     "varias": [
-      "Me pide varias cosas a la vez; eso lo atiende Encore completo.",
-      "Son varias acciones en un mensaje: las cedo a Encore, que puede hacerlas juntas.",
-      "Para hacer varias cosas en un solo mensaje hace falta Encore completo."
+      "Me pide varias cosas a la vez; eso lo atiende el agente completo de Encore.",
+      "Son varias acciones en un mensaje: las cedo al agente completo de Encore, que puede hacerlas juntas.",
+      "Para hacer varias cosas en un solo mensaje hace falta el agente completo de Encore."
     ],
     "vacio": [
       "No escribió nada. ¿Qué duda tiene de PSI?",

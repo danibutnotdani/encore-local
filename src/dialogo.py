@@ -1,6 +1,6 @@
 """Gestor de diálogo: clasificador + contexto de varios turnos + respuestas.
 
-Flujo de cada turno (Chatbot.responder):
+Flujo de cada turno (Encore.responder):
   recibir -> procesar -> clasificar -> consultar contexto -> decidir -> mostrar -> actualizar estado
 
 El contexto es una máquina de estados sencilla con tres slots:
@@ -13,7 +13,7 @@ solos no le digan nada al clasificador.
 Las intenciones de acción («apártame el aula 3 el lunes») no se contestan con texto: se elige
 la herramienta de PSI que la hace y se piden sus datos uno por turno (slots `accion` y `datos`).
 Una acción solo se toma con confianza ≥ umbral_accion; por debajo, o si el mensaje pide varias
-acciones a la vez, se cede a Encore completo.
+acciones a la vez, se cede al agente completo de Encore.
 """
 
 import json
@@ -30,7 +30,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 # Las intenciones que son dudas de uso de PSI y que el bot sabe contestar. Saludo,
 # despedida, reinicio, fuera de dominio y acciones o datos propios no lo son: PSI las
-# deja pasar a Encore (atendido = False).
+# deja pasar al agente completo (atendido = False).
 DOMINIO_PSI = {
     "cuenta_pendiente",
     "iniciar_sesion",
@@ -154,7 +154,9 @@ def quitar_saludo(texto: str) -> str:
     return resto if len(resto.split()) >= 2 else texto
 
 
-class Chatbot:
+class Encore:
+    """Encore local: el clasificador de intenciones con su diálogo, sin modelo de lenguaje."""
+
     def __init__(self, modelo, umbral: float, respuestas: dict, semilla: int | None = None, umbral_accion: float = 1.0):
         self.modelo = modelo
         self.umbral = umbral
@@ -164,7 +166,7 @@ class Chatbot:
         self.azar = random.Random(semilla)
 
     @classmethod
-    def cargar(cls, semilla: int | None = None) -> "Chatbot":
+    def cargar(cls, semilla: int | None = None) -> "Encore":
         config = json.loads((RAIZ / "models" / "config.json").read_text())
         modelo = joblib.load(RAIZ / "models" / f"{config['modelo']}.joblib")
         respuestas = json.loads((RAIZ / "src" / "respuestas.json").read_text())
@@ -251,7 +253,7 @@ class Chatbot:
             return self._reiniciar(estado, confianza)
         if intencion in self.acciones:
             if confianza < self.umbral_accion:
-                # Acción dudosa: no se arriesga una herramienta equivocada; la decide Encore.
+                # Acción dudosa: no se arriesga una herramienta equivocada; la decide el agente completo.
                 return self._atender(estado, "accion_o_dato_propio", confianza)
             return self._empezar_accion(estado, intencion, confianza)
         return self._atender(estado, intencion, confianza)

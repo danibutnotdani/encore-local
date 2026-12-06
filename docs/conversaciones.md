@@ -1,110 +1,110 @@
 # Conversaciones de ejemplo
 
-Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intención, confianza y si lo atendió la ayuda de PSI.
+Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intención, confianza y si lo atendió Encore local sin el agente completo.
 
 ## Paráfrasis de una misma intención
 
 **Usuario:** ¿dónde pido el sticker para el coche?  
-**Bot** [estacionamiento, 0.92, atendido=True]: Necesita los datos de su vehículo para la [solicitud](/igef/tecnica/computo/estacionamiento/solicitar); una placa, un sticker vigente. Si la pluma no le deja entrar o salir, puede que su sticker haya quedado marcado como dentro: el servicio puede corregirlo, acérquese a él.
+**Encore** [estacionamiento, 0.92, atendido=True]: Necesita los datos de su vehículo para la [solicitud](/igef/tecnica/computo/estacionamiento/solicitar); una placa, un sticker vigente. Si la pluma no le deja entrar o salir, puede que su sticker haya quedado marcado como dentro: el servicio puede corregirlo, acérquese a él.
 
 **Usuario:** /reiniciar  
-**Bot** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
+**Encore** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
 
 **Usuario:** necesito el engomado para meter mi carro al instituto  
-**Bot** [accion_solicitar_estacionamiento, 0.80, atendido=False]: Claro, armo su solicitud de sticker de estacionamiento con proponer_solicitud, formulario «estacionamiento».  
+**Encore** [accion_solicitar_estacionamiento, 0.80, atendido=False]: Claro, armo su solicitud de sticker de estacionamiento con proponer_solicitud, formulario «estacionamiento».  
   
 ¿Qué marca es su vehículo?
 
 ## Frases nuevas con faltas de ortografía
 
 **Usuario:** kiero publicar un bideo en las pantayas  
-**Bot** [pantallas, 1.00, atendido=True]: Suba imágenes o video MP4 (hasta 100 MB por archivo) a la carpeta de su [solicitud](/igef/tecnica/computo/pantallas/solicitar). Al terminar el periodo, el servicio la retira de las pantallas.
+**Encore** [pantallas, 1.00, atendido=True]: Suba imágenes o video MP4 (hasta 100 MB por archivo) a la carpeta de su [solicitud](/igef/tecnica/computo/pantallas/solicitar). Al terminar el periodo, el servicio la retira de las pantallas.
 
 **Usuario:** /reiniciar  
-**Bot** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
+**Encore** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
 
 **Usuario:** se descompuso la yave del baño  
-**Bot** [soporte_computo, 0.53, atendido=True]: Pida apoyo en [Crear Solicitud de Servicio de Cómputo](/igef/tecnica/computo/servicio/solicitud). El servicio asigna a una o más personas técnicas y le avisa; al terminar, la finalizan con una nota de lo que se hizo.
+**Encore** [soporte_computo, 0.53, atendido=True]: Pida apoyo en [Crear Solicitud de Servicio de Cómputo](/igef/tecnica/computo/servicio/solicitud). El servicio asigna a una o más personas técnicas y le avisa; al terminar, la finalizan con una nota de lo que se hizo.
 
 ## Contexto de varios turnos (apartar un lugar y cancelarlo)
 
 **Usuario:** quiero apartar un lugar  
-**Bot** [reservar_espacio, 0.98, atendido=True]: Para darle el enlace correcto: ¿auditorio o aula?
+**Encore** [reservar_espacio, 0.98, atendido=True]: Para darle el enlace correcto: ¿auditorio o aula?
 
 **Usuario:** aula  
-**Bot** [reservar_espacio, 1.00, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
+**Encore** [reservar_espacio, 1.00, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
 
 **Usuario:** ¿y cómo la cancelo?  
-**Bot** [cancelar_solicitud, 1.00, atendido=True]: En Reservación de Aulas: Puede cancelar su reservación desde «Mis reservaciones» mientras esté pendiente o aprobada. Hágalo desde [Mis Reservaciones de Aulas](/igef/tecnica/computo/aulas/reservaciones).
+**Encore** [cancelar_solicitud, 1.00, atendido=True]: En Reservación de Aulas: Puede cancelar su reservación desde «Mis reservaciones» mientras esté pendiente o aprobada. Hágalo desde [Mis Reservaciones de Aulas](/igef/tecnica/computo/aulas/reservaciones).
 
 **Usuario:** ¿y dónde veo si ya me la aprobaron?  
-**Bot** [estado_solicitud, 0.99, atendido=True]: Entre a [Mis Reservaciones de Aulas](/igef/tecnica/computo/aulas/reservaciones). Cada cambio de estado también le llega como aviso.
+**Encore** [estado_solicitud, 0.99, atendido=True]: Entre a [Mis Reservaciones de Aulas](/igef/tecnica/computo/aulas/reservaciones). Cada cambio de estado también le llega como aviso.
 
 ## Diagnóstico de inicio de sesión (cuenta pendiente)
 
 **Usuario:** no me deja entrar  
-**Bot** [iniciar_sesion, 0.95, atendido=True]: Revisemos por qué no puede entrar.  
+**Encore** [iniciar_sesion, 0.95, atendido=True]: Revisemos por qué no puede entrar.  
   
 ¿Ve un aviso de cuenta pendiente o el formulario «Completa tu perfil»?
 
 **Usuario:** sí  
-**Bot** [cuenta_pendiente, 1.00, atendido=True]: Su cuenta queda **pendiente** hasta que completa su perfil en la ventana «¡Bienvenido! Completa tu perfil»: nombre, sobrenombre, género, teléfonos, sede, área y subárea. Al guardarlo, su cuenta pasa a activa. Mientras esté pendiente no puede usar el resto de la plataforma.
+**Encore** [cuenta_pendiente, 1.00, atendido=True]: Su cuenta queda **pendiente** hasta que completa su perfil en la ventana «¡Bienvenido! Completa tu perfil»: nombre, sobrenombre, género, teléfonos, sede, área y subárea. Al guardarlo, su cuenta pasa a activa. Mientras esté pendiente no puede usar el resto de la plataforma.
 
 ## Diagnóstico de inicio de sesión (tres pasos)
 
 **Usuario:** no puedo iniciar sesión  
-**Bot** [iniciar_sesion, 1.00, atendido=True]: Revisemos por qué no puede entrar.  
+**Encore** [iniciar_sesion, 1.00, atendido=True]: Revisemos por qué no puede entrar.  
   
 ¿Le aparece la ventana «Completa tu perfil» o que su cuenta está pendiente?
 
 **Usuario:** no  
-**Bot** [iniciar_sesion, 1.00, atendido=True]: ¿La cuenta con la que entra es su correo institucional?
+**Encore** [iniciar_sesion, 1.00, atendido=True]: ¿La cuenta con la que entra es su correo institucional?
 
 **Usuario:** sí  
-**Bot** [iniciar_sesion, 1.00, atendido=True]: ¿Aparece «Tu cuenta ya no tiene acceso» al intentar entrar?
+**Encore** [iniciar_sesion, 1.00, atendido=True]: ¿Aparece «Tu cuenta ya no tiene acceso» al intentar entrar?
 
 **Usuario:** no  
-**Bot** [iniciar_sesion, 1.00, atendido=True]: Con lo que sé no encuentro la causa. Pida ayuda a la administración de la plataforma.
+**Encore** [iniciar_sesion, 1.00, atendido=True]: Con lo que sé no encuentro la causa. Pida ayuda a la administración de la plataforma.
 
 ## Saludo con contenido
 
 **Usuario:** hola, quiero apartar un aula  
-**Bot** [reservar_espacio, 0.82, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
+**Encore** [reservar_espacio, 0.82, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
 
 **Usuario:** gracias  
-**Bot** [despedida, 1.00, atendido=False]: ¡Con gusto! Aquí estoy si surge otra duda.
+**Encore** [despedida, 1.00, atendido=False]: ¡Con gusto! Aquí estoy si surge otra duda.
 
-## Falta el servicio: el bot lo pregunta y lo recuerda
+## Falta el servicio: Encore lo pregunta y lo recuerda
 
 **Usuario:** ¿dónde veo cómo va mi solicitud?  
-**Bot** [estado_solicitud, 1.00, atendido=True]: Dígame el servicio (aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias) y le digo dónde.
+**Encore** [estado_solicitud, 1.00, atendido=True]: Dígame el servicio (aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias) y le digo dónde.
 
 **Usuario:** pantallas  
-**Bot** [estado_solicitud, 1.00, atendido=True]: Revísela en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes); ahí ve si está pendiente, aprobada o denegada. Además le avisamos por correo y en la plataforma cuando cambia.
+**Encore** [estado_solicitud, 1.00, atendido=True]: Revísela en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes); ahí ve si está pendiente, aprobada o denegada. Además le avisamos por correo y en la plataforma cuando cambia.
 
 **Usuario:** ¿y si la quiero cancelar?  
-**Bot** [cancelar_solicitud, 0.99, atendido=True]: Puede cancelar su publicación mientras esté pendiente; al terminar su periodo, el servicio la retira de las pantallas. Está en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes).
+**Encore** [cancelar_solicitud, 0.99, atendido=True]: Puede cancelar su publicación mientras esté pendiente; al terminar su periodo, el servicio la retira de las pantallas. Está en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes).
 
-## Dato propio o acción sin herramienta (se cede a Encore)
+## Dato propio o acción sin herramienta (se cede al agente completo)
 
 **Usuario:** ¿cuántos días de licencia me quedan?  
-**Bot** [accion_o_dato_propio, 0.96, atendido=False]: Para eso hay que entrar a su cuenta: Encore puede consultarlo o hacerlo con usted.
+**Encore** [accion_o_dato_propio, 0.96, atendido=False]: Para eso hay que entrar a su cuenta: desde el panel de Encore en PSI puedo consultarlo o hacerlo con usted.
 
 **Usuario:** cancela mi reservación del viernes  
-**Bot** [accion_o_dato_propio, 0.77, atendido=False]: Eso necesita ver sus datos o hacer el trámite por usted, y yo solo explico cómo funciona PSI. Encore, el asistente de PSI, sí puede hacerlo.
+**Encore** [accion_o_dato_propio, 0.77, atendido=False]: Eso necesita ver sus datos o hacer el trámite por usted, y aquí solo explico cómo funciona PSI. Pídamelo desde el panel de Encore en la plataforma y lo hacemos juntos.
 
 ## Acción con formulario: los datos se piden uno por turno
 
 **Usuario:** levanta un reporte de cómputo porque mi impresora no imprime  
-**Bot** [accion_solicitar_computo, 0.99, atendido=False]: Con gusto preparo su solicitud de servicio de cómputo (proponer_solicitud, formulario «computo»).  
+**Encore** [accion_solicitar_computo, 0.99, atendido=False]: Con gusto preparo su solicitud de servicio de cómputo (proponer_solicitud, formulario «computo»).  
   
 ¿Qué tipo de servicio necesita: equipo, programas, impresión…?
 
 **Usuario:** impresión  
-**Bot** [accion_solicitar_computo, 1.00, atendido=False]: Describa el problema en una o dos frases.
+**Encore** [accion_solicitar_computo, 1.00, atendido=False]: Describa el problema en una o dos frases.
 
 **Usuario:** La impresora del cubículo 12 no imprime  
-**Bot** [accion_solicitar_computo, 1.00, atendido=False]: Listo para proponer su solicitud de servicio de cómputo:  
+**Encore** [accion_solicitar_computo, 1.00, atendido=False]: Listo para proponer su solicitud de servicio de cómputo:  
 - Tipo de servicio: impresión  
 - Descripción: La impresora del cubículo 12 no imprime  
 Revise los datos y confírmelos en la tarjeta.
@@ -112,49 +112,55 @@ Revise los datos y confírmelos en la tarjeta.
 ## Acción que se abandona y acción que se cambia por otra
 
 **Usuario:** apártame el aula 3 para el lunes  
-**Bot** [accion_reservar_aula, 0.98, atendido=False]: Le ayudo con su reservación de aula; la propongo con proponer_solicitud, formulario «aulas».  
+**Encore** [accion_reservar_aula, 0.98, atendido=False]: Le ayudo con su reservación de aula; la propongo con proponer_solicitud, formulario «aulas».  
   
 ¿Qué aula quiere?
 
 **Usuario:** olvídalo  
-**Bot** [accion_reservar_aula, 1.00, atendido=False]: Entendido: olvido su reservación de aula.
+**Encore** [accion_reservar_aula, 1.00, atendido=False]: Entendido: olvido su reservación de aula.
 
 **Usuario:** apártame el aula 3 para el lunes  
-**Bot** [accion_reservar_aula, 0.98, atendido=False]: Con gusto preparo su reservación de aula (proponer_solicitud, formulario «aulas»).  
+**Encore** [accion_reservar_aula, 0.98, atendido=False]: Con gusto preparo su reservación de aula (proponer_solicitud, formulario «aulas»).  
   
 ¿Qué aula quiere?
 
 **Usuario:** abre la página de mis avisos  
-**Bot** [accion_abrir_pagina, 1.00, atendido=False]: Lo hace abrir_pagina directamente: busca la página en el menú y le lleva a ella.
+**Encore** [accion_abrir_pagina, 1.00, atendido=False]: Lo hace abrir_pagina directamente: busca la página en el menú y le lleva a ella.
 
 ## Acciones sin datos
 
 **Usuario:** muéstrame mis solicitudes  
-**Bot** [accion_ver_solicitudes, 1.00, atendido=False]: Lo hace ver_solicitudes directamente; no hace falta otro dato.
+**Encore** [accion_ver_solicitudes, 1.00, atendido=False]: Lo hace ver_solicitudes directamente; no hace falta otro dato.
 
 **Usuario:** marca todas mis notificaciones como leídas  
-**Bot** [accion_marcar_avisos, 1.00, atendido=False]: Para esto basta proponer_marcar_avisos; solo falta que lo confirme.
+**Encore** [accion_marcar_avisos, 1.00, atendido=False]: Para esto basta proponer_marcar_avisos; solo falta que lo confirme.
 
-## Varias acciones en un mensaje (se cede a Encore)
+## Varias acciones en un mensaje (se cede al agente completo)
 
 **Usuario:** aparta el auditorio el viernes y marca mis avisos como leídos  
-**Bot** [accion_marcar_avisos, 0.51, atendido=False, varias=True]: Me pide varias cosas a la vez; eso lo atiende Encore completo.
+**Encore** [accion_marcar_avisos, 0.51, atendido=False, varias=True]: Me pide varias cosas a la vez; eso lo atiende el agente completo de Encore.
+
+**Usuario:** /reiniciar  
+**Encore** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
+
+**Usuario:** aparta el aula, ábreme avisos  
+**Encore** [accion_reservar_aula, 0.54, atendido=False, varias=True]: Me pide varias cosas a la vez; eso lo atiende el agente completo de Encore.
 
 ## Fuera de dominio
 
 **Usuario:** ¿a qué hora abre la cafetería?  
-**Bot** [fuera_de_dominio, 0.96, atendido=False]: Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.
+**Encore** [fuera_de_dominio, 0.96, atendido=False]: Esa pregunta está fuera de lo que sé. Puedo explicarle cómo usar PSI.
 
 **Usuario:** ¿quién ganó el partido?  
-**Bot** [fuera_de_dominio, 0.97, atendido=False]: Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.
+**Encore** [fuera_de_dominio, 0.97, atendido=False]: Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.
 
 ## Reinicio por intención
 
 **Usuario:** quiero apartar un lugar  
-**Bot** [reservar_espacio, 0.98, atendido=True]: Para darle el enlace correcto: ¿auditorio o aula?
+**Encore** [reservar_espacio, 0.98, atendido=True]: ¿Es auditorio o aula?
 
 **Usuario:** olvida lo anterior, empecemos de nuevo  
-**Bot** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
+**Encore** [reiniciar, 1.00, atendido=False]: Conversación reiniciada. Cuénteme.
 
 **Usuario:** aula  
-**Bot** [reservar_espacio, 0.62, atendido=True]: Se pide en [Reservación de Aulas](/igef/tecnica/computo/aulas/reservar). Mire primero el [calendario](/igef/tecnica/computo/aulas/calendario) para elegir un horario libre. Queda pendiente hasta que el servicio la aprueba. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
+**Encore** [reservar_espacio, 0.62, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.

@@ -1,4 +1,4 @@
-"""Interfaz web del chatbot con Streamlit.
+"""Interfaz web de Encore local con Streamlit.
 
 Uso:  streamlit run app/streamlit_app.py
 """
@@ -11,13 +11,13 @@ import streamlit as st
 # Streamlit ejecuta este archivo como script: agregamos la raíz para importar src.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.dialogo import Chatbot, Estado  # noqa: E402
+from src.dialogo import Encore, Estado  # noqa: E402
 
 
 @st.cache_resource
-def cargar_chatbot() -> Chatbot:
+def cargar_encore() -> Encore:
     # Se carga una vez por proceso; el estado de cada persona va en su sesión.
-    return Chatbot.cargar()
+    return Encore.cargar()
 
 
 def reiniciar() -> None:
@@ -25,9 +25,9 @@ def reiniciar() -> None:
     st.session_state.historial = []
 
 
-st.set_page_config(page_title="Ayuda de PSI")
-st.title("Ayuda de PSI")
-st.caption("Clasificador de intenciones con TF-IDF y regresión logística. Resuelve dudas sobre el uso de la plataforma y, si pides una acción, elige la herramienta de PSI y te pide sus datos.")
+st.set_page_config(page_title="Encore: el asistente de PSI")
+st.title("Encore: el asistente de PSI con un clasificador de intenciones")
+st.caption("Asistente de soporte técnico de la plataforma, con TF-IDF y regresión logística. Resuelve dudas sobre el uso de PSI y, si pide una acción, elige la herramienta de PSI y le pide sus datos.")
 
 if "estado" not in st.session_state:
     reiniciar()
@@ -53,8 +53,8 @@ for rol, texto, detalle in st.session_state.historial:
         if detalle:
             st.caption(detalle)
 
-if mensaje := st.chat_input("Escribe tu duda sobre PSI…"):
-    r = cargar_chatbot().responder(st.session_state.estado, mensaje)
+if mensaje := st.chat_input("Escriba su duda sobre PSI…"):
+    r = cargar_encore().responder(st.session_state.estado, mensaje)
     detalle = f"{r.intencion} · confianza {r.confianza:.2f}" + (" · varias acciones" if r.varias else "")
     st.session_state.historial += [("user", mensaje, None), ("assistant", r.texto, detalle)]
     st.rerun()  # vuelve a dibujar con el historial y el contexto ya actualizados

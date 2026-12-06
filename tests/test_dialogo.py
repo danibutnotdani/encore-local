@@ -24,153 +24,153 @@ def test_detectar_servicio():
     assert detectar_servicio("como estas") is None
 
 
-def test_saludo_con_contenido_se_clasifica_por_el_contenido(chatbot):
-    r = chatbot.responder(Estado(), "hola, quiero apartar un aula")
+def test_saludo_con_contenido_se_clasifica_por_el_contenido(encore):
+    r = encore.responder(Estado(), "hola, quiero apartar un aula")
     assert r.intencion == "reservar_espacio" and r.atendido
     assert "/igef/tecnica/computo/aulas/reservar" in r.texto
 
 
-def test_apartar_un_lugar_pregunta_y_recuerda_el_servicio(chatbot):
+def test_apartar_un_lugar_pregunta_y_recuerda_el_servicio(encore):
     estado = Estado()
-    chatbot.responder(estado, "quiero apartar un lugar")
+    encore.responder(estado, "quiero apartar un lugar")
     assert estado.pregunta_pendiente == "servicio_espacio"
-    r = chatbot.responder(estado, "aula")
+    r = encore.responder(estado, "aula")
     assert "/igef/tecnica/computo/aulas/reservar" in r.texto and estado.servicio == "aula"
-    r = chatbot.responder(estado, "¿y cómo la cancelo?")
+    r = encore.responder(estado, "¿y cómo la cancelo?")
     assert r.intencion == "cancelar_solicitud"
     assert "/igef/tecnica/computo/aulas/reservaciones" in r.texto  # usa el slot servicio
 
 
-def test_estado_sin_servicio_lo_pregunta(chatbot):
+def test_estado_sin_servicio_lo_pregunta(encore):
     estado = Estado()
-    chatbot.responder(estado, "¿dónde veo cómo va mi solicitud?")
+    encore.responder(estado, "¿dónde veo cómo va mi solicitud?")
     assert estado.pregunta_pendiente == "servicio"
-    r = chatbot.responder(estado, "pantallas")
+    r = encore.responder(estado, "pantallas")
     assert r.intencion == "estado_solicitud" and "/pantallas/solicitudes" in r.texto
 
 
-def test_diagnostico_de_sesion_cuenta_pendiente(chatbot):
+def test_diagnostico_de_sesion_cuenta_pendiente(encore):
     estado = Estado()
-    chatbot.responder(estado, "no me deja entrar")
+    encore.responder(estado, "no me deja entrar")
     assert estado.paso == 1 and estado.pregunta_pendiente == "sesion_pendiente"
-    r = chatbot.responder(estado, "sí")
+    r = encore.responder(estado, "sí")
     assert r.intencion == "cuenta_pendiente" and "perfil" in r.texto
 
 
-def test_diagnostico_de_sesion_recorre_los_pasos(chatbot):
+def test_diagnostico_de_sesion_recorre_los_pasos(encore):
     estado = Estado()
-    chatbot.responder(estado, "no puedo iniciar sesión")
-    chatbot.responder(estado, "no")
+    encore.responder(estado, "no puedo iniciar sesión")
+    encore.responder(estado, "no")
     assert estado.paso == 2 and estado.pregunta_pendiente == "sesion_correo"
-    r = chatbot.responder(estado, "no")
+    r = encore.responder(estado, "no")
     assert "correo institucional" in r.texto and estado.paso == 0
-    chatbot.responder(estado, "no puedo iniciar sesión")
-    chatbot.responder(estado, "no")
-    chatbot.responder(estado, "sí")
+    encore.responder(estado, "no puedo iniciar sesión")
+    encore.responder(estado, "no")
+    encore.responder(estado, "sí")
     assert estado.paso == 3
-    r = chatbot.responder(estado, "sí")
+    r = encore.responder(estado, "sí")
     assert "administración" in r.texto and estado.pregunta_pendiente is None
 
 
-def test_tema_con_servicio_conocido(chatbot):
+def test_tema_con_servicio_conocido(encore):
     estado = Estado(servicio="vehiculo", pregunta_pendiente="tema")
-    r = chatbot.responder(estado, "cancelarlo")
+    r = encore.responder(estado, "cancelarlo")
     assert r.intencion == "cancelar_solicitud" and "/vehiculos/apartado/solicitudes" in r.texto
 
 
-def test_dato_propio_o_accion_se_cede(chatbot):
+def test_dato_propio_o_accion_se_cede(encore):
     for mensaje in ("¿cuántos días de licencia me quedan?", "cancela mi reservación del viernes"):
-        r = chatbot.responder(Estado(), mensaje)
+        r = encore.responder(Estado(), mensaje)
         assert r.intencion == "accion_o_dato_propio" and not r.atendido, mensaje
 
 
-def test_accion_pide_sus_datos_uno_por_turno(chatbot):
+def test_accion_pide_sus_datos_uno_por_turno(encore):
     estado = Estado()
-    r = chatbot.responder(estado, "levanta un reporte de cómputo porque mi impresora no imprime")
+    r = encore.responder(estado, "levanta un reporte de cómputo porque mi impresora no imprime")
     assert r.intencion == "accion_solicitar_computo" and not r.atendido
     assert "proponer_solicitud" in r.texto and "tipo de servicio" in r.texto
-    chatbot.responder(estado, "impresión")
+    encore.responder(estado, "impresión")
     assert estado.datos == {"Tipo de servicio": "impresión"}
-    r = chatbot.responder(estado, "La impresora del cubículo 12 no imprime")
+    r = encore.responder(estado, "La impresora del cubículo 12 no imprime")
     assert "- Descripción: La impresora del cubículo 12 no imprime" in r.texto
     assert estado.accion is None and estado.datos == {}
 
 
-def test_accion_sin_datos_no_pregunta(chatbot):
+def test_accion_sin_datos_no_pregunta(encore):
     estado = Estado()
-    r = chatbot.responder(estado, "muéstrame mis solicitudes")
+    r = encore.responder(estado, "muéstrame mis solicitudes")
     assert r.intencion == "accion_ver_solicitudes" and "ver_solicitudes" in r.texto
     assert estado.accion is None
 
 
-def test_accion_se_abandona_o_se_cambia(chatbot):
+def test_accion_se_abandona_o_se_cambia(encore):
     estado = Estado()
-    chatbot.responder(estado, "apártame el aula 3 para el lunes")
-    r = chatbot.responder(estado, "olvídalo")
+    encore.responder(estado, "apártame el aula 3 para el lunes")
+    r = encore.responder(estado, "olvídalo")
     assert estado.accion is None and "reservación de aula" in r.texto
-    chatbot.responder(estado, "apártame el aula 3 para el lunes")
-    r = chatbot.responder(estado, "abre la página de mis avisos")
+    encore.responder(estado, "apártame el aula 3 para el lunes")
+    r = encore.responder(estado, "abre la página de mis avisos")
     assert r.intencion == "accion_abrir_pagina" and estado.datos == {}
 
 
-def test_varias_acciones_se_ceden(chatbot):
+def test_varias_acciones_se_ceden(encore):
     for mensaje in (
         "aparta el auditorio el viernes y marca mis avisos como leídos",
         "muéstrame mis solicitudes, ábreme la página de avisos",
         "aparta el aula, ábreme avisos",
         "reserva el aula 3. Luego marca mis avisos como leídos",
     ):
-        r = chatbot.responder(Estado(), mensaje)
+        r = encore.responder(Estado(), mensaje)
         assert r.varias and not r.atendido, mensaje
     for mensaje in ("muéstrame mis solicitudes", "aparta el aula y dime cómo se reserva", "apártame el aula de 10.30 a 12"):
-        assert not chatbot.responder(Estado(), mensaje).varias, mensaje
+        assert not encore.responder(Estado(), mensaje).varias, mensaje
 
 
-def test_habla_de_usted_como_encore(chatbot):
+def test_habla_de_usted_como_encore(encore):
     # Lo citado entre «» es texto literal de las pantallas de PSI, que sí tutean.
-    texto = re.sub(r"«[^»]*»", "", json.dumps(chatbot.textos, ensure_ascii=False).lower())
+    texto = re.sub(r"«[^»]*»", "", json.dumps(encore.textos, ensure_ascii=False).lower())
     palabras = set(re.findall(r"[a-záéíóúñ]+", texto))
     assert not palabras & {"tu", "tus", "ti", "te", "tienes", "puedes", "quieres", "necesitas", "dime", "revisa", "cuéntame", "escríbeme"}
 
 
-def test_accion_dudosa_se_cede_como_dato_propio(chatbot):
-    chatbot.umbral_accion, original = 1.01, chatbot.umbral_accion
+def test_accion_dudosa_se_cede_como_dato_propio(encore):
+    encore.umbral_accion, original = 1.01, encore.umbral_accion
     try:
-        r = chatbot.responder(Estado(), "apártame el aula 3 para el lunes")
+        r = encore.responder(Estado(), "apártame el aula 3 para el lunes")
     finally:
-        chatbot.umbral_accion = original
+        encore.umbral_accion = original
     assert r.intencion == "accion_o_dato_propio" and not r.atendido
 
 
-def test_tema_nuevo_cancela_la_pregunta(chatbot):
+def test_tema_nuevo_cancela_la_pregunta(encore):
     estado = Estado()
-    chatbot.responder(estado, "quiero apartar un lugar")
-    r = chatbot.responder(estado, "quiero publicar un video en las pantallas")
+    encore.responder(estado, "quiero apartar un lugar")
+    r = encore.responder(estado, "quiero publicar un video en las pantallas")
     assert r.intencion == "pantallas" and estado.pregunta_pendiente is None
 
 
-def test_reinicio_por_comando_y_por_intencion(chatbot):
+def test_reinicio_por_comando_y_por_intencion(encore):
     estado = Estado()
-    chatbot.responder(estado, "quiero apartar un lugar")
-    chatbot.responder(estado, "/reiniciar")
+    encore.responder(estado, "quiero apartar un lugar")
+    encore.responder(estado, "/reiniciar")
     assert estado == Estado()
-    chatbot.responder(estado, "quiero apartar un lugar")
-    r = chatbot.responder(estado, "olvida lo anterior, empecemos de nuevo")
+    encore.responder(estado, "quiero apartar un lugar")
+    r = encore.responder(estado, "olvida lo anterior, empecemos de nuevo")
     assert r.intencion == "reiniciar" and estado == Estado()
 
 
-def test_fuera_de_dominio_y_fallback_no_son_atendidos(chatbot):
-    assert not chatbot.responder(Estado(), "¿a qué hora abre la cafetería?").atendido
-    r = chatbot.responder(Estado(), "xq zzz")
+def test_fuera_de_dominio_y_fallback_no_son_atendidos(encore):
+    assert not encore.responder(Estado(), "¿a qué hora abre la cafetería?").atendido
+    r = encore.responder(Estado(), "xq zzz")
     assert r.intencion == "fallback" and not r.atendido
 
 
-def test_cada_intencion_tiene_tres_variantes(chatbot):
-    for nombre, intencion in chatbot.textos["intenciones"].items():
+def test_cada_intencion_tiene_tres_variantes(encore):
+    for nombre, intencion in encore.textos["intenciones"].items():
         assert len(intencion["respuestas"]) >= 3, nombre
-    for nombre, variantes in {**chatbot.textos["preguntas"], **chatbot.textos["sistema"]}.items():
+    for nombre, variantes in {**encore.textos["preguntas"], **encore.textos["sistema"]}.items():
         assert len(variantes) >= 3, nombre
 
 
-def test_nunca_dice_rechazar(chatbot):
-    assert "rechaz" not in json.dumps(chatbot.textos, ensure_ascii=False).lower()
+def test_nunca_dice_rechazar(encore):
+    assert "rechaz" not in json.dumps(encore.textos, ensure_ascii=False).lower()

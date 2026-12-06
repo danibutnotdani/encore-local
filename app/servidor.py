@@ -1,4 +1,4 @@
-"""Servicio HTTP mínimo que expone el mismo diálogo (src/dialogo.py) a otros sistemas.
+"""Encore local como servicio HTTP mínimo: el mismo diálogo (src/dialogo.py) para PSI.
 
 POST /mensaje   {"conversacionId": "...", "mensaje": "..."}
              -> {"intencion": "...", "confianza": 0.93, "respuesta": "...", "atendido": true, "varias": false}
@@ -24,14 +24,14 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from src.dialogo import Chatbot, Estado
+from src.dialogo import Encore, Estado
 
 EXPIRACION_S = 30 * 60
 MAX_CONVERSACIONES = 10_000
 MAX_MENSAJE = 2000
 MAX_CUERPO = 16_384
 
-chatbot = Chatbot.cargar()
+encore = Encore.cargar()
 conversaciones: dict[str, tuple[Estado, float]] = {}
 candado = threading.Lock()
 
@@ -59,7 +59,7 @@ def atender(cuerpo: dict) -> tuple[int, dict]:
     # clasificador tarda milisegundos, así que serializar no es un cuello de botella.
     with candado:
         estado = obtener_estado(conversacion_id)
-        r = chatbot.responder(estado, mensaje)
+        r = encore.responder(estado, mensaje)
         # Los datos de una acción los lleva quien llama (PSI guarda su borrador): aquí cada
         # mensaje se clasifica de nuevo, para que «el lunes» no se tome por el dato de una
         # acción que PSI ya cerró o abandonó.
@@ -107,7 +107,7 @@ def main() -> None:
     puerto = int(os.environ.get("PUERTO", "8000"))
     # Con la red del anfitrión conviene escuchar solo en una IP interna, no en todas.
     direccion = os.environ.get("ESCUCHAR", "0.0.0.0")
-    print(f"Ayuda de PSI escuchando en {direccion}:{puerto}", flush=True)
+    print(f"Encore local escuchando en {direccion}:{puerto}", flush=True)
     ThreadingHTTPServer((direccion, puerto), Manejador).serve_forever()
 
 
