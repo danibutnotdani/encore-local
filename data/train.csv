@@ -12,10 +12,9 @@ holi,saludo
 "hola, ¿me pueden apoyar?",saludo
 qué onda,saludo
 buenas,saludo
-hola soporte,saludo
+hola asistente,saludo
 ¿hola? ¿estás ahí?,saludo
 muy buenos días tenga usted,saludo
-hola asistente,saludo
 "buenas, una consulta",saludo
 ¿cómo estás?,saludo
 "hola que tal, buenas tardes",saludo
@@ -24,6 +23,7 @@ saludos cordiales,saludo
 "hola, ¿quién me atiende?",saludo
 "buenas tardes, joven",saludo
 holaa,saludo
+tengo una duda,saludo
 adiós,despedida
 "gracias, hasta luego",despedida
 nos vemos,despedida
@@ -34,12 +34,12 @@ hasta mañana,despedida
 chao,despedida
 "me voy, gracias por la ayuda",despedida
 eso es todo por hoy,despedida
-"ya se resolvió, mil gracias",despedida
+"ya entendí, mil gracias",despedida
 gracias por tu tiempo,despedida
 hasta pronto,despedida
 que tengas buen día,despedida
 ok gracias bye,despedida
-"perfecto, ya funciona, gracias",despedida
+"perfecto, gracias",despedida
 me retiro,despedida
 cuídate,despedida
 "gracias, ya no necesito nada más",despedida
@@ -49,231 +49,6 @@ cuídate,despedida
 nos vemos luego,despedida
 hasta la próxima,despedida
 "gracias, ya está",despedida
-no tengo internet,sin_internet
-se cayó el internet,sin_internet
-no hay internet en mi oficina,sin_internet
-el internet no funciona,sin_internet
-no me abre ninguna página,sin_internet
-estoy conectado pero sin acceso a internet,sin_internet
-dice conectado sin internet,sin_internet
-no carga nada en el navegador,sin_internet
-desde la mañana no tengo conexión a internet,sin_internet
-se fue la red en todo el piso,sin_internet
-mi computadora no tiene internet,sin_internet
-no puedo navegar,sin_internet
-no sale a internet la compu,sin_internet
-me aparece sin conexión,sin_internet
-el ícono de red tiene un signo de admiración amarillo,sin_internet
-no puedo entrar a ningún sitio,sin_internet
-se quedó sin internet el laboratorio,sin_internet
-no tengo acceso a la red,sin_internet
-"mi laptop dice sin internet, protegida",sin_internet
-no jala el internet,sin_internet
-el internet está caído,sin_internet
-no puedo conectarme a internet,sin_internet
-perdí la conexión a internet,sin_internet
-ya reinicié el módem y sigo sin internet,sin_internet
-no hay servicio de internet en el edificio,sin_internet
-veo la red inalámbrica pero no me deja conectarme,wifi_no_conecta
-el wifi no conecta,wifi_no_conecta
-intento conectarme al wifi y falla,wifi_no_conecta
-me sale que no se puede conectar a esta red,wifi_no_conecta
-la red wifi aparece pero no conecta,wifi_no_conecta
-mi celular no se conecta al wifi,wifi_no_conecta
-se queda conectando y nunca entra al wifi,wifi_no_conecta
-la laptop no se conecta a la red inalámbrica,wifi_no_conecta
-el wifi me rechaza,wifi_no_conecta
-no puedo enlazarme a la red inalámbrica,wifi_no_conecta
-selecciono la red y después de un rato dice que no se pudo conectar,wifi_no_conecta
-el wifi se desconecta a cada rato,wifi_no_conecta
-cada cinco minutos se me cae el wifi,wifi_no_conecta
-la tableta no logra conectarse al wifi,wifi_no_conecta
-mi teléfono no entra a la red inalámbrica,wifi_no_conecta
-no conecta la wireless,wifi_no_conecta
-el wi-fi no me deja entrar,wifi_no_conecta
-dice error al conectar con la red inalámbrica,wifi_no_conecta
-intenté conectarme a la red del instituto y no pude,wifi_no_conecta
-el wifi no me acepta,wifi_no_conecta
-no me conecta el wifi en el salón,wifi_no_conecta
-el internet inalámbrico no conecta en mi compu,wifi_no_conecta
-mi mac no se une a la red wifi,wifi_no_conecta
-no logro conectar a la wifi,wifi_no_conecta
-se queda pensando al conectar al wifi,wifi_no_conecta
-no aparece la red wifi,wifi_no_aparece
-no veo la red del instituto en la lista,wifi_no_aparece
-mi laptop no detecta ninguna red inalámbrica,wifi_no_aparece
-no encuentra redes wifi,wifi_no_aparece
-la red no sale en la lista de redes disponibles,wifi_no_aparece
-no me aparece ninguna red,wifi_no_aparece
-desapareció la red inalámbrica,wifi_no_aparece
-el celular no ve el wifi,wifi_no_aparece
-no detecta el wifi,wifi_no_aparece
-en la lista de redes no está la del instituto,wifi_no_aparece
-no hay redes disponibles,wifi_no_aparece
-mi computadora no muestra redes inalámbricas,wifi_no_aparece
-la red wifi no se ve en mi salón,wifi_no_aparece
-busco la red y no la encuentro,wifi_no_aparece
-el wifi no sale,wifi_no_aparece
-no se detecta ninguna señal inalámbrica,wifi_no_aparece
-mi tableta no encuentra la red,wifi_no_aparece
-dejó de aparecer la red en mi oficina,wifi_no_aparece
-no figura la red wifi en las opciones,wifi_no_aparece
-no me salen las redes,wifi_no_aparece
-el adaptador inalámbrico no ve nada,wifi_no_aparece
-la red del edificio no aparece,wifi_no_aparece
-no aparece el nombre de la red,wifi_no_aparece
-solo veo redes de otros lugares pero no la nuestra,wifi_no_aparece
-no hay señal wifi en el aula,wifi_no_aparece
-el internet está muy lento,internet_lento
-la conexión va lentísima,internet_lento
-las páginas tardan mucho en cargar,internet_lento
-el internet está lento,internet_lento
-los videos se traban,internet_lento
-la red anda bien lenta hoy,internet_lento
-se tarda años en abrir el correo,internet_lento
-la descarga va muy despacio,internet_lento
-el wifi está lento,internet_lento
-las videollamadas se cortan y se pixelean,internet_lento
-el internet va a pasos de tortuga,internet_lento
-tarda demasiado en cargar cualquier sitio,internet_lento
-la conexión está muy pesada,internet_lento
-la velocidad de internet es muy baja,internet_lento
-el zoom se congela todo el tiempo,internet_lento
-subir archivos tarda muchísimo,internet_lento
-el internet anda lento en la tarde,internet_lento
-está lentísima la red,internet_lento
-las páginas cargan a medias,internet_lento
-el internet va lento desde ayer,internet_lento
-se traba la conexión a cada rato,internet_lento
-tengo muy poca velocidad,internet_lento
-la red está saturada,internet_lento
-el ping está altísimo,internet_lento
-mi conexión es muy lenta,internet_lento
-me sale conflicto de dirección ip,ip_conflicto_dhcp
-windows detectó un conflicto de ip,ip_conflicto_dhcp
-mi computadora no obtiene dirección ip,ip_conflicto_dhcp
-tengo una ip que empieza con 169.254,ip_conflicto_dhcp
-no me asigna ip el dhcp,ip_conflicto_dhcp
-dice que otra computadora tiene mi misma ip,ip_conflicto_dhcp
-la ip está duplicada en la red,ip_conflicto_dhcp
-se queda en obteniendo dirección ip,ip_conflicto_dhcp
-no recibo ip automática,ip_conflicto_dhcp
-el dhcp no responde,ip_conflicto_dhcp
-mi equipo tiene ip autoasignada,ip_conflicto_dhcp
-aparece dirección ip no válida,ip_conflicto_dhcp
-me dio una ip rara,ip_conflicto_dhcp
-la tarjeta de red no tiene ip,ip_conflicto_dhcp
-hay un conflicto de direcciones en la red,ip_conflicto_dhcp
-no se configura la ip automáticamente,ip_conflicto_dhcp
-ipconfig muestra 0.0.0.0,ip_conflicto_dhcp
-tengo puesta una ip fija y no funciona,ip_conflicto_dhcp
-no me da dirección el servidor dhcp,ip_conflicto_dhcp
-error de configuración ip,ip_conflicto_dhcp
-dos equipos con la misma dirección ip,ip_conflicto_dhcp
-cómo renuevo mi ip,ip_conflicto_dhcp
-la ip que me tocó no sirve,ip_conflicto_dhcp
-mi ip cambió y ya no conecto,ip_conflicto_dhcp
-no tengo una configuración ip válida,ip_conflicto_dhcp
-no se pudo encontrar la dirección dns del servidor,dns_falla
-error dns_probe_finished_nxdomain,dns_falla
-el servidor dns no responde,dns_falla
-abre con la ip pero no con el nombre,dns_falla
-las páginas no resuelven,dns_falla
-el navegador dice que no encuentra el host,dns_falla
-falla la resolución de nombres,dns_falla
-me sale err_name_not_resolved,dns_falla
-el dns no funciona,dns_falla
-ping a la ip responde pero a google no,dns_falla
-no se resuelven los dominios,dns_falla
-dice servidor dns no disponible,dns_falla
-"la página dice que no se encuentra el sitio, pero sí hay conexión",dns_falla
-puedo hacer ping pero no abrir páginas por nombre,dns_falla
-nslookup no responde,dns_falla
-el dns está fallando,dns_falla
-error de dns en el navegador,dns_falla
-no resuelve nombres de dominio,dns_falla
-quiero cambiar los dns,dns_falla
-qué dns debo poner,dns_falla
-sale no se puede acceder a este sitio por dns,dns_falla
-dns_probe_possible,dns_falla
-los nombres de los sitios no se traducen a ip,dns_falla
-me falla el dns del instituto,dns_falla
-mi equipo no encuentra los servidores dns,dns_falla
-el cable de red no funciona,ethernet_no_funciona
-conecté el cable y no hay internet,ethernet_no_funciona
-el puerto de red de la pared no sirve,ethernet_no_funciona
-dice cable de red desconectado,ethernet_no_funciona
-no prenden los foquitos del puerto ethernet,ethernet_no_funciona
-la conexión por cable no jala,ethernet_no_funciona
-el nodo de mi oficina no funciona,ethernet_no_funciona
-mi computadora no reconoce el cable ethernet,ethernet_no_funciona
-conexión alámbrica sin acceso,ethernet_no_funciona
-el ethernet no funciona,ethernet_no_funciona
-el cable está conectado pero dice red no identificada,ethernet_no_funciona
-la toma de red está dañada,ethernet_no_funciona
-el cable de red está roto,ethernet_no_funciona
-no funciona la red cableada,ethernet_no_funciona
-la computadora de escritorio no tiene red por cable,ethernet_no_funciona
-desconecté el cable y ya no conecta,ethernet_no_funciona
-el puerto rj45 está flojo,ethernet_no_funciona
-la red por cable no responde,ethernet_no_funciona
-el switch no da conexión,ethernet_no_funciona
-conecto el cable y no pasa nada,ethernet_no_funciona
-la luz del puerto de red no enciende,ethernet_no_funciona
-el ethernet dice sin conexión,ethernet_no_funciona
-el nodo de red está muerto,ethernet_no_funciona
-no tengo red alámbrica,ethernet_no_funciona
-mi pc no agarra el cable de red,ethernet_no_funciona
-cuál es la contraseña del wifi,contrasena_wifi
-me puedes dar la clave de la red,contrasena_wifi
-olvidé la contraseña del wifi,contrasena_wifi
-dice contraseña incorrecta al conectarme,contrasena_wifi
-qué usuario y contraseña uso para el wifi,contrasena_wifi
-cómo obtengo acceso a la red inalámbrica,contrasena_wifi
-necesito la clave del internet,contrasena_wifi
-me pide usuario y contraseña la red,contrasena_wifi
-mi contraseña de red ya no sirve,contrasena_wifi
-cambié mi contraseña y ya no entra al wifi,contrasena_wifi
-cómo me registro en la red wifi,contrasena_wifi
-la red pide credenciales,contrasena_wifi
-quiero la contraseña de la red,contrasena_wifi
-me rechaza la clave,contrasena_wifi
-cuál es el password del wifi,contrasena_wifi
-no sé con qué cuenta entrar a la red,contrasena_wifi
-cómo doy de alta mi celular en la red,contrasena_wifi
-dónde consigo mi acceso a la red inalámbrica,contrasena_wifi
-me piden un certificado al conectarme,contrasena_wifi
-la contraseña del internet no funciona,contrasena_wifi
-necesito restablecer mi contraseña de red,contrasena_wifi
-me puedes pasar el pass de la red,contrasena_wifi
-expiró mi contraseña de la red,contrasena_wifi
-qué credenciales necesito para el wifi,contrasena_wifi
-autenticación fallida en la red inalámbrica,contrasena_wifi
-no puedo imprimir,impresora_red
-la impresora de red no aparece,impresora_red
-mi computadora no encuentra la impresora,impresora_red
-mando a imprimir y no sale nada,impresora_red
-la impresora dice sin conexión,impresora_red
-cómo agrego la impresora compartida,impresora_red
-la impresora no está en la red,impresora_red
-los documentos se quedan en la cola de impresión,impresora_red
-no detecta la impresora del piso,impresora_red
-la multifuncional no responde en la red,impresora_red
-quiero instalar la impresora de la oficina,impresora_red
-error al imprimir,impresora_red
-la impresora no responde,impresora_red
-cómo me conecto a la impresora,impresora_red
-no imprime desde la laptop,impresora_red
-la impresora aparece desconectada,impresora_red
-no encuentro la impresora en la lista,impresora_red
-se atoró la cola de impresión,impresora_red
-el escáner de red no envía,impresora_red
-la impresora del pasillo no imprime,impresora_red
-falla la impresión en red,impresora_red
-necesito la ip de la impresora,impresora_red
-la copiadora no recibe trabajos,impresora_red
-no sale mi impresión,impresora_red
-la impresora sale como error,impresora_red
 reiniciar,reiniciar
 empecemos de nuevo,reiniciar
 borra todo y empieza otra vez,reiniciar
@@ -281,7 +56,7 @@ reinicia la conversación,reiniciar
 quiero empezar desde cero,reiniciar
 olvida lo anterior,reiniciar
 nueva conversación,reiniciar
-tengo otro problema distinto,reiniciar
+tengo otra pregunta distinta,reiniciar
 volver a empezar,reiniciar
 resetea el chat,reiniciar
 comenzar de nuevo,reiniciar
@@ -295,32 +70,382 @@ borrar historial,reiniciar
 regresa al inicio,reiniciar
 mejor empecemos otra vez,reiniciar
 "deja eso, es otra cosa",reiniciar
-cancelar,reiniciar
 volvamos al principio,reiniciar
 reset,reiniciar
 inicia de nuevo la plática,reiniciar
-cuál es el horario de la biblioteca,fuera_de_dominio
-quiero reservar un auditorio,fuera_de_dominio
-cuánto cuesta la inscripción,fuera_de_dominio
-me recomiendas una película,fuera_de_dominio
+cambiemos de tema,reiniciar
 cómo está el clima hoy,fuera_de_dominio
-dónde está la cafetería,fuera_de_dominio
+me recomiendas una película,fuera_de_dominio
 quién ganó el partido,fuera_de_dominio
-necesito una constancia de estudios,fuera_de_dominio
-mi computadora no prende,fuera_de_dominio
-la pantalla de mi laptop está rota,fuera_de_dominio
-cómo instalo office,fuera_de_dominio
 cuéntame un chiste,fuera_de_dominio
 qué hora es,fuera_de_dominio
-quiero solicitar vacaciones,fuera_de_dominio
-cómo saco mi credencial,fuera_de_dominio
-el proyector del salón no enciende,fuera_de_dominio
-cuándo son las inscripciones,fuera_de_dominio
-cómo hago una tabla en excel,fuera_de_dominio
-dónde dejo mi coche en el estacionamiento,fuera_de_dominio
-quiero pedir un vehículo oficial,fuera_de_dominio
-se me olvidó la contraseña del correo,fuera_de_dominio
-mi mouse no funciona,fuera_de_dominio
 cuál es la capital de francia,fuera_de_dominio
 recomiéndame un restaurante cerca,fuera_de_dominio
-cómo cambio mi foto de perfil,fuera_de_dominio
+cómo hago una tabla en excel,fuera_de_dominio
+cuánto cuesta la colegiatura,fuera_de_dominio
+cuál es el horario de la biblioteca,fuera_de_dominio
+dónde está la cafetería,fuera_de_dominio
+cómo se calcula una derivada,fuera_de_dominio
+qué es un sismo,fuera_de_dominio
+cuándo es el próximo eclipse,fuera_de_dominio
+escribe un poema,fuera_de_dominio
+traduce esto al inglés,fuera_de_dominio
+quién es el rector,fuera_de_dominio
+cómo llego al metro más cercano,fuera_de_dominio
+cuál es tu color favorito,fuera_de_dominio
+cómo cocino arroz,fuera_de_dominio
+cuándo son las vacaciones de invierno,fuera_de_dominio
+qué libro me recomiendas,fuera_de_dominio
+cómo instalo python en mi computadora,fuera_de_dominio
+cuánto es 25 por 4,fuera_de_dominio
+me ayudas con mi tarea de física,fuera_de_dominio
+crea una solicitud de aula para mañana a las diez,accion_o_dato_propio
+¿por qué me denegaron la licencia?,accion_o_dato_propio
+cuántos días de licencia me quedan,accion_o_dato_propio
+cancela mi reservación del jueves,accion_o_dato_propio
+qué solicitudes tengo pendientes,accion_o_dato_propio
+apártame un vehículo para el lunes,accion_o_dato_propio
+¿ya aprobaron mi sticker?,accion_o_dato_propio
+reserva el auditorio para mi seminario del viernes,accion_o_dato_propio
+dime cuál es mi código de acceso,accion_o_dato_propio
+¿quién tiene asignada mi solicitud de cómputo?,accion_o_dato_propio
+pide mantenimiento para mi cubículo por favor,accion_o_dato_propio
+¿por qué denegaron mi reservación?,accion_o_dato_propio
+cambia la fecha de mi solicitud,accion_o_dato_propio
+¿qué aulas están libres el martes a las cuatro?,accion_o_dato_propio
+manda mi solicitud de pantallas,accion_o_dato_propio
+¿cuándo me toca entregar el vehículo?,accion_o_dato_propio
+dame el folio de mi mantenimiento,accion_o_dato_propio
+¿mi licencia ya está aprobada?,accion_o_dato_propio
+llena la solicitud de comisión por mí,accion_o_dato_propio
+¿tengo avisos sin leer?,accion_o_dato_propio
+quiero que canceles la solicitud que hice ayer,accion_o_dato_propio
+¿qué técnico va a venir a mi oficina?,accion_o_dato_propio
+agrégame a la lista del estacionamiento,accion_o_dato_propio
+¿cuántas reservaciones tengo este mes?,accion_o_dato_propio
+muéstrame mis solicitudes de consejo,accion_o_dato_propio
+me sale que mi cuenta está pendiente,cuenta_pendiente
+me pide completar mi perfil,cuenta_pendiente
+qué hago con la ventana de completa tu perfil,cuenta_pendiente
+mi cuenta dice pendiente,cuenta_pendiente
+acabo de entrar por primera vez y me pide datos,cuenta_pendiente
+no sé qué área elegir en mi perfil,cuenta_pendiente
+cómo activo mi cuenta,cuenta_pendiente
+no puedo usar nada porque mi cuenta no está activa,cuenta_pendiente
+me pide sede y área al entrar,cuenta_pendiente
+mi sede no tiene áreas para elegir,cuenta_pendiente
+cómo completo mi perfil,cuenta_pendiente
+para qué me piden mi teléfono al registrarme,cuenta_pendiente
+quién activa las cuentas nuevas,cuenta_pendiente
+mi perfil está incompleto,cuenta_pendiente
+"soy nuevo, ¿qué hago para que me activen?",cuenta_pendiente
+me aparece bienvenido completa tu perfil,cuenta_pendiente
+no me deja avanzar del formulario de perfil,cuenta_pendiente
+cuenta en estado pendiente,cuenta_pendiente
+cómo dejo de estar pendiente,cuenta_pendiente
+tengo que llenar mis datos para entrar,cuenta_pendiente
+mi usuario aún no está activado,cuenta_pendiente
+qué significa que mi cuenta esté pendiente,cuenta_pendiente
+me sale un formulario con nombre y sobrenombre,cuenta_pendiente
+no aparece mi área en la lista del perfil,cuenta_pendiente
+completé mi perfil y sigo sin poder entrar a nada,cuenta_pendiente
+no puedo iniciar sesión,iniciar_sesion
+no me deja entrar a la plataforma,iniciar_sesion
+cómo entro a psi,iniciar_sesion
+no puedo acceder con mi correo,iniciar_sesion
+me dice que solo se pueden crear cuentas con correo institucional,iniciar_sesion
+intento entrar con google y no pasa,iniciar_sesion
+me sale tu cuenta ya no tiene acceso,iniciar_sesion
+olvidé cómo entrar,iniciar_sesion
+no carga después de elegir mi cuenta de google,iniciar_sesion
+cómo inicio sesión,iniciar_sesion
+puedo entrar con mi gmail personal,iniciar_sesion
+el login no funciona,iniciar_sesion
+me regresa a la pantalla de entrada,iniciar_sesion
+no tengo cuenta en la plataforma,iniciar_sesion
+cómo me registro en psi,iniciar_sesion
+error al iniciar sesión,iniciar_sesion
+me saca de la sesión,iniciar_sesion
+cómo cierro sesión,iniciar_sesion
+no reconoce mi usuario,iniciar_sesion
+qué correo uso para entrar,iniciar_sesion
+entrada denegada,iniciar_sesion
+no logro ingresar al sistema,iniciar_sesion
+me pide contraseña y no la sé,iniciar_sesion
+no puedo loguearme,iniciar_sesion
+la página de inicio de sesión no me deja pasar,iniciar_sesion
+quiero apartar un lugar,reservar_espacio
+cómo reservo un auditorio,reservar_espacio
+necesito un aula para dar clase,reservar_espacio
+cómo aparto un salón,reservar_espacio
+quiero reservar el auditorio para un evento,reservar_espacio
+dónde veo si el aula está libre,reservar_espacio
+cómo sé si el auditorio está disponible,reservar_espacio
+necesito un espacio para una reunión,reservar_espacio
+cuándo queda reservada el aula,reservar_espacio
+quién me apoya el día de mi evento en el auditorio,reservar_espacio
+cómo entro a un aula con chapa electrónica,reservar_espacio
+hay calendario de aulas,reservar_espacio
+quiero hacer una reservación,reservar_espacio
+dónde pido un salón para un curso,reservar_espacio
+cómo solicito el auditorio,reservar_espacio
+necesito un lugar para un seminario,reservar_espacio
+apartar sala,reservar_espacio
+reservación de aulas,reservar_espacio
+quiero ocupar un aula la próxima semana,reservar_espacio
+se puede reservar un auditorio,reservar_espacio
+cómo pido un espacio en el instituto,reservar_espacio
+mi credencial abre el aula que reservé,reservar_espacio
+dónde está el calendario de auditorios,reservar_espacio
+pasos para reservar un aula,reservar_espacio
+necesito sala para una defensa de tesis,reservar_espacio
+cómo saco el sticker del estacionamiento,estacionamiento
+quiero una tarjeta de estacionamiento,estacionamiento
+qué necesito para el sticker,estacionamiento
+la pluma no me deja salir,estacionamiento
+la pluma no abre para entrar,estacionamiento
+cuándo puedo meter mi coche,estacionamiento
+cómo pido acceso al estacionamiento,estacionamiento
+puedo tener dos stickers para la misma placa,estacionamiento
+mi sticker quedó marcado como dentro,estacionamiento
+solicitud de sticker,estacionamiento
+quiero registrar mi carro para el estacionamiento,estacionamiento
+cambié de auto y necesito otro sticker,estacionamiento
+cómo obtengo el pase del estacionamiento,estacionamiento
+la barrera del estacionamiento no se levanta,estacionamiento
+dónde tramito la tarjeta del estacionamiento,estacionamiento
+necesito permiso para estacionarme,estacionamiento
+cuánto tarda el sticker,estacionamiento
+el lector del estacionamiento no me reconoce,estacionamiento
+qué datos del vehículo piden para el sticker,estacionamiento
+quiero dar de alta mi placa,estacionamiento
+estacionamiento del instituto,estacionamiento
+no me abre la pluma con mi tarjeta,estacionamiento
+cómo funciona el acceso de autos,estacionamiento
+pedir sticker para mi moto,estacionamiento
+me pueden dar acceso vehicular,estacionamiento
+quiero pedir un vehículo oficial,vehiculo
+cómo aparto una camioneta,vehiculo
+necesito un carro del instituto para trabajo de campo,vehiculo
+con cuánta anticipación pido un vehículo,vehiculo
+qué necesito para apartar un vehículo,vehiculo
+cuántos días puedo tener el vehículo,vehiculo
+cómo es la entrega del vehículo,vehiculo
+qué pasa cuando devuelvo la camioneta,vehiculo
+necesito licencia para pedir un vehículo,vehiculo
+apartado de vehículo,vehiculo
+cómo pido transporte para salir a campo,vehiculo
+qué vehículos hay disponibles,vehiculo
+me van a recordar mi apartado,vehiculo
+quiero un auto para ir a una estación,vehiculo
+cómo reservo una camioneta oficial,vehiculo
+qué grupo de vehículos me toca,vehiculo
+puedo pedir el vehículo para mañana,vehiculo
+préstamo de vehículos,vehiculo
+quién me entrega las llaves del vehículo,vehiculo
+registran el kilometraje al regresar,vehiculo
+pedir unidad para salida de campo,vehiculo
+solicitar coche institucional,vehiculo
+hasta cuántos días antes aparto el carro,vehiculo
+qué licencia de manejo necesito,vehiculo
+necesito vehículo por dos semanas,vehiculo
+mi computadora no prende,soporte_computo
+necesito soporte técnico,soporte_computo
+cómo pido que revisen mi computadora,soporte_computo
+la impresora no imprime,soporte_computo
+quiero que instalen un programa en mi equipo,soporte_computo
+solicitud de servicio de cómputo,soporte_computo
+mi laptop está muy lenta,soporte_computo
+necesito ayuda con mi equipo,soporte_computo
+qué pasa después de pedir soporte,soporte_computo
+puedo pedir soporte para mi jefe,soporte_computo
+se descompuso mi monitor,soporte_computo
+no tengo internet en mi computadora,soporte_computo
+quiero respaldar mi información,soporte_computo
+mi equipo tiene virus,soporte_computo
+cómo reporto una falla de cómputo,soporte_computo
+necesito un técnico,soporte_computo
+la unidad de cómputo me puede ayudar,soporte_computo
+mi teclado no funciona,soporte_computo
+configurar mi correo en la computadora,soporte_computo
+se borró un archivo importante,soporte_computo
+dónde pido apoyo informático,soporte_computo
+el proyector de mi sala no conecta con la laptop,soporte_computo
+quién atiende las fallas de computadoras,soporte_computo
+pedir revisión de equipo,soporte_computo
+instalar office,soporte_computo
+hay una fuga de agua en el baño,mantenimiento
+se fundió un foco en mi oficina,mantenimiento
+la puerta de mi cubículo no cierra,mantenimiento
+cómo reporto algo descompuesto en el edificio,mantenimiento
+necesito un plomero,mantenimiento
+el aire acondicionado no enfría,mantenimiento
+solicitud de mantenimiento,mantenimiento
+hay que pintar el laboratorio,mantenimiento
+se rompió una ventana,mantenimiento
+qué pasa después de pedir mantenimiento,mantenimiento
+cómo pido que arreglen un contacto eléctrico,mantenimiento
+la chapa de la puerta está rota,mantenimiento
+gotea el techo,mantenimiento
+reportar daño en las instalaciones,mantenimiento
+necesito un electricista,mantenimiento
+mi solicitud de mantenimiento tiene folio,mantenimiento
+se tapó el lavabo,mantenimiento
+la silla del aula está rota,mantenimiento
+hay que cambiar una cerradura,mantenimiento
+unidad de infraestructura,mantenimiento
+reparar el piso del pasillo,mantenimiento
+el baño no tiene agua,mantenimiento
+puedo subir fotos del daño,mantenimiento
+cómo pido una reparación,mantenimiento
+se cayó el plafón,mantenimiento
+cómo publico algo en las pantallas,pantallas
+qué archivos acepta pantallas,pantallas
+puedo subir un video a las pantallas,pantallas
+qué tamaño máximo tiene el video,pantallas
+cuándo se publica mi anuncio,pantallas
+quiero anunciar un evento en las pantallas del instituto,pantallas
+cómo se retira una publicación de pantallas,pantallas
+formato de video para pantallas,pantallas
+mi video pesa 200 megas,pantallas
+publicación en pantallas,pantallas
+dónde subo la imagen para la pantalla,pantallas
+puedo poner un cartel en las pantallas,pantallas
+el video tiene que ser mp4,pantallas
+cómo difundo mi conferencia en las pantallas,pantallas
+por cuánto tiempo sale mi anuncio,pantallas
+solicitar pantalla,pantallas
+quiero que pasen mi video en la televisión del pasillo,pantallas
+qué necesita el servicio para aprobar mi publicación,pantallas
+se puede publicar un gif,pantallas
+mi periodo de publicación ya terminó,pantallas
+pantallas informativas,pantallas
+anuncio en monitores,pantallas
+límite de 100 mb,pantallas
+publicar póster digital,pantallas
+cómo mando mi material para las pantallas,pantallas
+cuántos días de licencia tengo al año,licencias_consejo
+cómo pido una licencia con goce de sueldo,licencias_consejo
+qué es una comisión menor,licencias_consejo
+cómo solicito una comisión,licencias_consejo
+hasta cuándo puedo cancelar mi licencia,licencias_consejo
+por qué no puedo pedir otro trámite de consejo,licencias_consejo
+me devuelven los días si cancelo la licencia,licencias_consejo
+qué pasa si hay que corregir mi solicitud de licencia,licencias_consejo
+consejo interno,licencias_consejo
+solicitud de licencia,licencias_consejo
+cuándo se descuentan los días de licencia,licencias_consejo
+cómo pido recursos con cargo a proyecto,licencias_consejo
+trabajo de campo nacional,licencias_consejo
+cómo hago una convocatoria de viaje,licencias_consejo
+qué documentos subo después de mi comisión,licencias_consejo
+licencia para ir a un congreso,licencias_consejo
+45 días de licencia,licencias_consejo
+trámites de consejo interno,licencias_consejo
+cómo solicito trabajo de campo internacional,licencias_consejo
+contrato por servicios profesionales,licencias_consejo
+qué documentos previos subo para la licencia,licencias_consejo
+cuántas licencias puedo pedir,licencias_consejo
+permiso para salir del país por trabajo,licencias_consejo
+cómo se calcula el monto de servicios profesionales,licencias_consejo
+mi solicitud de consejo no se finaliza,licencias_consejo
+cómo sé en qué va mi solicitud,estado_solicitud
+dónde veo el estado de mis solicitudes,estado_solicitud
+dónde consulto mis reservaciones,estado_solicitud
+cómo sé si ya me aprobaron,estado_solicitud
+dónde reviso mis trámites,estado_solicitud
+cómo veo el avance de mi solicitud,estado_solicitud
+mis solicitudes,estado_solicitud
+dónde está la lista de lo que he pedido,estado_solicitud
+cómo me entero cuando cambia mi solicitud,estado_solicitud
+seguimiento de solicitud,estado_solicitud
+cómo consulto mis pedidos,estado_solicitud
+dónde aparecen mis reservaciones,estado_solicitud
+en qué parte veo si me la aprobaron,estado_solicitud
+cómo reviso el estatus,estado_solicitud
+dónde veo mis solicitudes anteriores,estado_solicitud
+cómo sigo mi trámite,estado_solicitud
+quiero ver el estado,estado_solicitud
+dónde checo si ya la autorizaron,estado_solicitud
+cómo sé si quedó aprobada,estado_solicitud
+dónde están mis solicitudes de vehículo,estado_solicitud
+cómo veo mi historial de solicitudes,estado_solicitud
+consultar estado de trámite,estado_solicitud
+cómo sé si fue denegada,estado_solicitud
+dónde veo lo que solicité,estado_solicitud
+avance de mi trámite,estado_solicitud
+cómo cancelo una solicitud,cancelar_solicitud
+puedo cancelar mi reservación,cancelar_solicitud
+y cómo la cancelo,cancelar_solicitud
+hasta cuándo puedo cancelar,cancelar_solicitud
+quiero cancelar lo que pedí,cancelar_solicitud
+cómo anulo mi trámite,cancelar_solicitud
+ya no necesito el aula cómo la cancelo,cancelar_solicitud
+se puede cancelar una solicitud aprobada,cancelar_solicitud
+cómo retiro mi solicitud,cancelar_solicitud
+cancelar reservación,cancelar_solicitud
+dónde está el botón de cancelar,cancelar_solicitud
+me equivoqué en la solicitud y quiero cancelarla,cancelar_solicitud
+cómo doy de baja mi apartado,cancelar_solicitud
+cancelar apartado,cancelar_solicitud
+cómo elimino mi solicitud,cancelar_solicitud
+ya no voy a usar el auditorio,cancelar_solicitud
+puedo cancelar después de que la aprueben,cancelar_solicitud
+desistir de mi solicitud,cancelar_solicitud
+cómo quito una reservación,cancelar_solicitud
+cancelar mi trámite,cancelar_solicitud
+hay fecha límite para cancelar,cancelar_solicitud
+cómo deshago la solicitud,cancelar_solicitud
+ya no la ocupo cómo la quito,cancelar_solicitud
+cancelación de solicitud,cancelar_solicitud
+puedo cancelar el sticker,cancelar_solicitud
+no me llegan los correos de psi,notificaciones
+dónde veo mis avisos,notificaciones
+no me llegan las notificaciones,notificaciones
+cómo activo los avisos push,notificaciones
+dónde están mis notificaciones,notificaciones
+no recibí el aviso de mi solicitud,notificaciones
+cómo marco mis avisos como leídos,notificaciones
+quiero recibir avisos en el navegador,notificaciones
+me avisan cuando cambia mi solicitud,notificaciones
+la campanita tiene avisos,notificaciones
+notificaciones del sistema,notificaciones
+no me notificó nada,notificaciones
+cómo apago las notificaciones push,notificaciones
+dónde quedan los correos que me mandaron,notificaciones
+no me aparece la notificación en el celular,notificaciones
+cómo me entero de los avisos,notificaciones
+qué es la campana de arriba,notificaciones
+quiero ver avisos anteriores,notificaciones
+los avisos no aparecen,notificaciones
+no tengo correo de aprobación,notificaciones
+recibo avisos por correo,notificaciones
+activar notificaciones,notificaciones
+tengo muchos avisos sin leer,notificaciones
+dónde reviso los mensajes de la plataforma,notificaciones
+no me avisaron de mi reservación,notificaciones
+cuál es mi código para las puertas,codigo_acceso
+cómo cambio mi código de acceso,codigo_acceso
+dónde veo mi código del lector,codigo_acceso
+el lector biométrico no me deja pasar,codigo_acceso
+no tengo credencial de acceso,codigo_acceso
+mi código de acceso,codigo_acceso
+cuántos dígitos tiene el código,codigo_acceso
+olvidé mi código de la puerta,codigo_acceso
+cómo registro mi rostro en el lector,codigo_acceso
+el código sirve para todas las puertas,codigo_acceso
+cambié mi código y el anterior ya no abre,codigo_acceso
+acceso por dispositivos biométricos,codigo_acceso
+cuál es mi número de usuario del checador,codigo_acceso
+quiero un código nuevo para la puerta,codigo_acceso
+la chapa biométrica no me reconoce,codigo_acceso
+dónde consulto mi pin de acceso,codigo_acceso
+puedo elegir mi propio código,codigo_acceso
+no me aparece credencial en control de acceso,codigo_acceso
+cómo abro con código,codigo_acceso
+cambiar pin de la puerta,codigo_acceso
+la puerta del laboratorio no acepta mi código,codigo_acceso
+dónde está mi clave de acceso,codigo_acceso
+entrar con rostro o con código,codigo_acceso
+genera un código para mí automáticamente,codigo_acceso
+me cambiaron de oficina y mi código no abre,codigo_acceso
