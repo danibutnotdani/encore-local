@@ -1,65 +1,101 @@
-from src.dialogo import Estado, respuesta_corta
+import json
+
+from src.dialogo import Estado, detectar_servicio, quitar_saludo, respuesta_corta
 
 
 def test_respuestas_cortas():
     assert respuesta_corta("si") == "si"
-    assert respuesta_corta("ya funciona") == "si"
-    assert respuesta_corta("ya lo hice") == "hecho"
-    assert respuesta_corta("ya lo hice pero sigue igual") == "no"
-    assert respuesta_corta("no me conecta el wifi de la oficina para nada") is None
+    assert respuesta_corta("ya") == "si"
+    assert respuesta_corta("no, todavia no") == "no"
+    assert respuesta_corta("no me deja entrar a la plataforma con mi cuenta nueva") is None
 
 
-def test_contexto_de_tres_turnos_wifi(chatbot):
+def test_quitar_saludo_solo_si_queda_contenido():
+    assert quitar_saludo("hola quiero apartar un aula") == "quiero apartar un aula"
+    assert quitar_saludo("buenas tardes como pido un vehiculo") == "como pido un vehiculo"
+    assert quitar_saludo("hola") == "hola"
+
+
+def test_detectar_servicio():
+    assert detectar_servicio("quiero el auditorio") == "auditorio"
+    assert detectar_servicio("un salon para mi clase") == "aula"
+    assert detectar_servicio("la pluma no abre") == "estacionamiento"
+    assert detectar_servicio("como estas") is None
+
+
+def test_saludo_con_contenido_se_clasifica_por_el_contenido(chatbot):
+    r = chatbot.responder(Estado(), "hola, quiero apartar un aula")
+    assert r.intencion == "reservar_espacio" and r.atendido
+    assert "/igef/tecnica/computo/aulas/reservar" in r.texto
+
+
+def test_apartar_un_lugar_pregunta_y_recuerda_el_servicio(chatbot):
     estado = Estado()
-    assert chatbot.responder(estado, "no tengo internet").intencion == "sin_internet"
-    assert estado.pregunta_pendiente == "tipo_conexion"
-    chatbot.responder(estado, "wifi")
-    assert estado.tipo_conexion == "wifi" and estado.pregunta_pendiente == "detecta_redes"
+    chatbot.responder(estado, "quiero apartar un lugar")
+    assert estado.pregunta_pendiente == "servicio_espacio"
+    r = chatbot.responder(estado, "aula")
+    assert "/igef/tecnica/computo/aulas/reservar" in r.texto and estado.servicio == "aula"
+    r = chatbot.responder(estado, "¿y cómo la cancelo?")
+    assert r.intencion == "cancelar_solicitud"
+    assert "/igef/tecnica/computo/aulas/reservaciones" in r.texto  # usa el slot servicio
+
+
+def test_estado_sin_servicio_lo_pregunta(chatbot):
+    estado = Estado()
+    chatbot.responder(estado, "¿dónde veo cómo va mi solicitud?")
+    assert estado.pregunta_pendiente == "servicio"
+    r = chatbot.responder(estado, "pantallas")
+    assert r.intencion == "estado_solicitud" and "/pantallas/solicitudes" in r.texto
+
+
+def test_diagnostico_de_sesion_cuenta_pendiente(chatbot):
+    estado = Estado()
+    chatbot.responder(estado, "no me deja entrar")
+    assert estado.paso == 1 and estado.pregunta_pendiente == "sesion_pendiente"
+    r = chatbot.responder(estado, "sí")
+    assert r.intencion == "cuenta_pendiente" and "perfil" in r.texto
+
+
+def test_diagnostico_de_sesion_recorre_los_pasos(chatbot):
+    estado = Estado()
+    chatbot.responder(estado, "no puedo iniciar sesión")
+    chatbot.responder(estado, "no")
+    assert estado.paso == 2 and estado.pregunta_pendiente == "sesion_correo"
     r = chatbot.responder(estado, "no")
-    assert r.intencion == "wifi_no_aparece" and estado.detecta_redes is False
-    assert estado.pregunta_pendiente == "resuelto"
+    assert "correo institucional" in r.texto and estado.paso == 0
+    chatbot.responder(estado, "no puedo iniciar sesión")
+    chatbot.responder(estado, "no")
+    chatbot.responder(estado, "sí")
+    assert estado.paso == 3
+    r = chatbot.responder(estado, "sí")
+    assert "administración" in r.texto and estado.pregunta_pendiente is None
 
 
-def test_ya_lo_hice_depende_de_la_pregunta(chatbot):
-    estado = Estado()
-    chatbot.responder(estado, "el internet está lentísimo")
-    assert estado.pregunta_pendiente == "ya_reinicio"
-    chatbot.responder(estado, "ya lo hice")  # aquí «ya lo hice» = sí reinicié
-    assert estado.pregunta_pendiente == "resuelto"
-    chatbot.responder(estado, "ya lo hice")  # aquí no dice si funcionó: se vuelve a preguntar
-    assert estado.pregunta_pendiente == "resuelto"
-    r = chatbot.responder(estado, "no, sigue igual")
-    assert "solicitud" in r.texto and r.atendido
+def test_tema_con_servicio_conocido(chatbot):
+    estado = Estado(servicio="vehiculo", pregunta_pendiente="tema")
+    r = chatbot.responder(estado, "cancelarlo")
+    assert r.intencion == "cancelar_solicitud" and "/vehiculos/apartado/solicitudes" in r.texto
 
 
-def test_mensaje_de_error_reclasifica(chatbot):
-    estado = Estado()
-    chatbot.responder(estado, "veo la red pero no me deja conectarme")
-    assert estado.pregunta_pendiente == "mensaje_error"
-    r = chatbot.responder(estado, "dice que la contraseña es incorrecta")
-    assert r.intencion == "contrasena_wifi" and estado.mensaje_error
+def test_dato_propio_o_accion_se_cede(chatbot):
+    for mensaje in ("¿cuántos días de licencia me quedan?", "cancela mi reservación del viernes"):
+        r = chatbot.responder(Estado(), mensaje)
+        assert r.intencion == "accion_o_dato_propio" and not r.atendido, mensaje
 
 
 def test_tema_nuevo_cancela_la_pregunta(chatbot):
     estado = Estado()
-    chatbot.responder(estado, "no tengo internet")
-    r = chatbot.responder(estado, "la impresora del pasillo no imprime")
-    assert r.intencion == "impresora_red"
-
-
-def test_ambiguedad_pide_aclaracion(chatbot):
-    estado = Estado()
-    chatbot.responder(estado, "no tengo red")
-    assert estado.pregunta_pendiente == "aclaracion" and len(estado.candidatos) == 2
-    assert chatbot.responder(estado, "por cable").intencion == "ethernet_no_funciona"
+    chatbot.responder(estado, "quiero apartar un lugar")
+    r = chatbot.responder(estado, "quiero publicar un video en las pantallas")
+    assert r.intencion == "pantallas" and estado.pregunta_pendiente is None
 
 
 def test_reinicio_por_comando_y_por_intencion(chatbot):
     estado = Estado()
-    chatbot.responder(estado, "no tengo internet")
+    chatbot.responder(estado, "quiero apartar un lugar")
     chatbot.responder(estado, "/reiniciar")
     assert estado == Estado()
-    chatbot.responder(estado, "no tengo internet")
+    chatbot.responder(estado, "quiero apartar un lugar")
     r = chatbot.responder(estado, "olvida lo anterior, empecemos de nuevo")
     assert r.intencion == "reiniciar" and estado == Estado()
 
@@ -75,3 +111,7 @@ def test_cada_intencion_tiene_tres_variantes(chatbot):
         assert len(intencion["respuestas"]) >= 3, nombre
     for nombre, variantes in {**chatbot.textos["preguntas"], **chatbot.textos["sistema"]}.items():
         assert len(variantes) >= 3, nombre
+
+
+def test_nunca_dice_rechazar(chatbot):
+    assert "rechaz" not in json.dumps(chatbot.textos, ensure_ascii=False).lower()
