@@ -1,0 +1,37 @@
+{
+  "modelo_elegido": "regresion_logistica",
+  "metricas_prueba": {
+    "naive_bayes": {
+      "accuracy": 0.9538461538461539,
+      "precision_macro": 0.958974358974359,
+      "recall_macro": 0.9538461538461539,
+      "f1_macro": 0.9513986013986013
+    },
+    "regresion_logistica": {
+      "accuracy": 0.9538461538461539,
+      "precision_macro": 0.9615384615384616,
+      "recall_macro": 0.9538461538461539,
+      "f1_macro": 0.9549339549339548
+    }
+  },
+  "errores": [
+    {
+      "texto": "bueno, me despido",
+      "real": "despedida",
+      "predicho": "saludo",
+      "confianza": 0.932
+    },
+    {
+      "texto": "olvida todo lo que te dije",
+      "real": "reiniciar",
+      "predicho": "despedida",
+      "confianza": 0.407
+    },
+    {
+      "texto": "qué día es hoy",
+      "real": "fuera_de_dominio",
+      "predicho": "despedida",
+      "confianza": 0.529
+    }
+  ]
+}
