@@ -2,78 +2,113 @@
   "modelo_elegido": "regresion_logistica",
   "metricas_prueba": {
     "naive_bayes": {
-      "accuracy": 0.9444444444444444,
-      "precision_macro": 0.9518518518518518,
-      "recall_macro": 0.9444444444444444,
-      "f1_macro": 0.9424523007856342
+      "accuracy": 0.8923076923076924,
+      "precision_macro": 0.9126373626373626,
+      "recall_macro": 0.8923076923076925,
+      "f1_macro": 0.8851370851370852
     },
     "regresion_logistica": {
-      "accuracy": 0.8888888888888888,
-      "precision_macro": 0.9055555555555554,
-      "recall_macro": 0.8888888888888888,
-      "f1_macro": 0.8848324514991182
+      "accuracy": 0.8846153846153846,
+      "precision_macro": 0.8942307692307694,
+      "recall_macro": 0.8846153846153846,
+      "f1_macro": 0.8793983793983795
     }
+  },
+  "ruta_acciones_prueba": {
+    "umbral": 0.45,
+    "precision": 0.9302325581395349,
+    "cobertura": 0.95
   },
   "errores": [
     {
       "texto": "bueno, me despido",
       "real": "despedida",
       "predicho": "saludo",
-      "confianza": 0.766
-    },
-    {
-      "texto": "olvida todo lo que te dije",
-      "real": "reiniciar",
-      "predicho": "despedida",
-      "confianza": 0.276
+      "confianza": 0.968
     },
     {
       "texto": "qué día es hoy",
       "real": "fuera_de_dominio",
       "predicho": "despedida",
-      "confianza": 0.26
+      "confianza": 0.48
     },
     {
-      "texto": "aparta el aula 3 para el miércoles",
+      "texto": "cambia el aula de mi reservación del jueves",
       "real": "accion_o_dato_propio",
-      "predicho": "reservar_espacio",
-      "confianza": 0.875
+      "predicho": "accion_reservar_aula",
+      "confianza": 0.507
     },
     {
-      "texto": "cancela mi solicitud de pantallas",
+      "texto": "¿cuántas solicitudes de cómputo tengo abiertas?",
       "real": "accion_o_dato_propio",
-      "predicho": "cancelar_solicitud",
-      "confianza": 0.529
+      "predicho": "accion_ver_solicitudes",
+      "confianza": 0.812
     },
     {
       "texto": "hazme la solicitud de licencia",
       "real": "accion_o_dato_propio",
       "predicho": "licencias_consejo",
-      "confianza": 0.819
+      "confianza": 0.919
     },
     {
       "texto": "con qué correo me meto",
       "real": "iniciar_sesion",
       "predicho": "notificaciones",
-      "confianza": 0.244
+      "confianza": 0.481
+    },
+    {
+      "texto": "necesito el auditorio para una conferencia",
+      "real": "reservar_espacio",
+      "predicho": "accion_reservar_auditorio",
+      "confianza": 0.905
     },
     {
       "texto": "cómo veo qué salones están libres",
       "real": "reservar_espacio",
       "predicho": "estado_solicitud",
-      "confianza": 0.187
+      "confianza": 0.292
+    },
+    {
+      "texto": "qué piden para prestarme un carro",
+      "real": "vehiculo",
+      "predicho": "accion_solicitar_estacionamiento",
+      "confianza": 0.488
     },
     {
       "texto": "no enciende mi pc",
       "real": "soporte_computo",
-      "predicho": "iniciar_sesion",
-      "confianza": 0.384
+      "predicho": "accion_solicitar_computo",
+      "confianza": 0.437
+    },
+    {
+      "texto": "cómo reporto un foco fundido",
+      "real": "mantenimiento",
+      "predicho": "accion_solicitar_mantenimiento",
+      "confianza": 0.793
+    },
+    {
+      "texto": "qué significa la campana",
+      "real": "notificaciones",
+      "predicho": "accion_marcar_avisos",
+      "confianza": 0.265
     },
     {
       "texto": "en qué página está mi pin para entrar",
       "real": "codigo_acceso",
       "predicho": "iniciar_sesion",
-      "confianza": 0.278
+      "confianza": 0.335
+    },
+    {
+      "texto": "solicita que revisen mi computadora, hace ruidos raros",
+      "real": "accion_solicitar_computo",
+      "predicho": "soporte_computo",
+      "confianza": 0.34
+    },
+    {
+      "texto": "abre el calendario de reservaciones de aulas",
+      "real": "accion_abrir_pagina",
+      "predicho": "reservar_espacio",
+      "confianza": 0.65
     }
   ]
 }

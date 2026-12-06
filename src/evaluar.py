@@ -16,7 +16,7 @@ matplotlib.use("Agg")  # sin ventana: solo se guardan los PNG
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, classification_report, precision_recall_fscore_support
 
-from src.entrenar import CANDIDATOS, MODELOS, RAIZ, cargar
+from src.entrenar import CANDIDATOS, MODELOS, RAIZ, ajustar_umbral_accion, cargar
 
 DOCS = RAIZ / "docs"
 FIGURAS = DOCS / "figuras"
@@ -49,6 +49,9 @@ def main() -> dict:
         print(f"\n=== {nombre} ===")
         print(classification_report(y, pred, zero_division=0))
         if nombre == config["modelo"]:
+            # La ruta de acciones con el umbral ya fijado en entrenamiento: aquí solo se mide.
+            _, curva = ajustar_umbral_accion(modelo.predict_proba(X), y)
+            ruta_acciones = next(p for p in curva if p["umbral"] == config["umbral_accion"])
             probas = modelo.predict_proba(X).max(axis=1)
             errores = [
                 {"texto": t, "real": r, "predicho": p, "confianza": round(float(c), 3)}
@@ -63,7 +66,9 @@ def main() -> dict:
     for e in errores:
         print(f"  «{e['texto']}»  real={e['real']}  predicho={e['predicho']}  confianza={e['confianza']}")
 
-    salida = {"modelo_elegido": config["modelo"], "metricas_prueba": resultados, "errores": errores}
+    print(f"\nRuta de acciones (umbral {config['umbral_accion']}): precisión {ruta_acciones['precision']:.3f}, cobertura {ruta_acciones['cobertura']:.3f}")
+
+    salida = {"modelo_elegido": config["modelo"], "metricas_prueba": resultados, "ruta_acciones_prueba": ruta_acciones, "errores": errores}
     (DOCS / "resultados.json").write_text(json.dumps(salida, indent=2, ensure_ascii=False))
 
     # Las pruebas conversacionales usan el chatbot completo (modelo + umbral + estado).
