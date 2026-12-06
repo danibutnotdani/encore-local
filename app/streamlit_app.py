@@ -25,9 +25,9 @@ def reiniciar() -> None:
     st.session_state.historial = []
 
 
-st.set_page_config(page_title="Soporte de red")
-st.title("Asistente de soporte de red")
-st.caption("Clasificador de intenciones con TF-IDF y regresión logística. Solo atiende problemas de red y conectividad.")
+st.set_page_config(page_title="Ayuda de PSI")
+st.title("Ayuda de PSI")
+st.caption("Clasificador de intenciones con TF-IDF y regresión logística. Solo resuelve dudas sobre el uso de la plataforma.")
 
 if "estado" not in st.session_state:
     reiniciar()
@@ -38,10 +38,9 @@ with st.sidebar:
     st.subheader("Contexto")
     st.write(
         {
-            "tipo_conexion": estado.tipo_conexion,
-            "detecta_redes": estado.detecta_redes,
-            "mensaje_error": estado.mensaje_error,
+            "servicio": estado.servicio,
             "pregunta_pendiente": estado.pregunta_pendiente,
+            "paso": estado.paso,
             "turnos": estado.turnos,
         }
     )
@@ -52,7 +51,7 @@ for rol, texto, detalle in st.session_state.historial:
         if detalle:
             st.caption(detalle)
 
-if mensaje := st.chat_input("Describe tu problema de red…"):
+if mensaje := st.chat_input("Escribe tu duda sobre PSI…"):
     r = cargar_chatbot().responder(st.session_state.estado, mensaje)
     detalle = f"{r.intencion} · confianza {r.confianza:.2f}"
     st.session_state.historial += [("user", mensaje, None), ("assistant", r.texto, detalle)]

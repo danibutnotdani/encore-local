@@ -10,14 +10,16 @@ from pathlib import Path
 from src.dialogo import Chatbot, Estado
 
 GUIONES = {
-    "Paráfrasis de una misma intención": ["mi celular ve la red pero no logra conectarse", "/reiniciar", "mi lap no agarra el wifi aunque sí lo veo"],
-    "Frases nuevas con faltas de ortografía": ["la impresora no inprime", "/reiniciar", "el dns no resuelbe nada"],
-    "Contexto de varios turnos (sin internet por wifi)": ["no tengo internet", "wifi", "sí", "dice que la contraseña es incorrecta", "ya lo hice", "no, sigue igual"],
-    "Contexto con «ya lo hice» (internet lento)": ["el internet está lentísimo", "ya lo hice", "no"],
-    "Pregunta ambigua (dos intenciones cercanas)": ["no tengo red", "por cable"],
-    "Pregunta ambigua (confianza baja, pero menciona el medio)": ["el wifi no funciona", "no"],
-    "Fuera de dominio": ["¿a qué hora abre la cafetería?", "¿me prestas un proyector?"],
-    "Reinicio por intención": ["no tengo internet", "olvida lo anterior, empecemos de nuevo", "sí"],
+    "Paráfrasis de una misma intención": ["¿dónde pido el sticker para el coche?", "/reiniciar", "necesito el engomado para meter mi carro al instituto"],
+    "Frases nuevas con faltas de ortografía": ["kiero publicar un bideo en las pantayas", "/reiniciar", "se descompuso la yave del baño"],
+    "Contexto de varios turnos (apartar un lugar y cancelarlo)": ["quiero apartar un lugar", "aula", "¿y cómo la cancelo?", "¿y dónde veo si ya me la aprobaron?"],
+    "Diagnóstico de inicio de sesión (cuenta pendiente)": ["no me deja entrar", "sí"],
+    "Diagnóstico de inicio de sesión (tres pasos)": ["no puedo iniciar sesión", "no", "sí", "no"],
+    "Saludo con contenido": ["hola, quiero apartar un aula", "gracias"],
+    "Falta el servicio: el bot lo pregunta y lo recuerda": ["¿dónde veo cómo va mi solicitud?", "pantallas", "¿y si la quiero cancelar?"],
+    "Dato propio o acción (se cede a Encore)": ["¿cuántos días de licencia me quedan?", "cancela mi reservación del viernes"],
+    "Fuera de dominio": ["¿a qué hora abre la cafetería?", "¿quién ganó el partido?"],
+    "Reinicio por intención": ["quiero apartar un lugar", "olvida lo anterior, empecemos de nuevo", "aula"],
 }
 
 
@@ -28,7 +30,7 @@ def correr_guion(chatbot: Chatbot, mensajes: list[str]) -> list[tuple[str, objec
 
 def escribir_conversaciones(ruta: Path, semilla: int = 7) -> None:
     chatbot = Chatbot.cargar(semilla=semilla)
-    lineas = ["# Conversaciones de ejemplo", "", "Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intención, confianza y si lo atendió el soporte.", ""]
+    lineas = ["# Conversaciones de ejemplo", "", "Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intención, confianza y si lo atendió la ayuda de PSI.", ""]
     for titulo, mensajes in GUIONES.items():
         lineas += [f"## {titulo}", ""]
         for mensaje, r in correr_guion(chatbot, mensajes):

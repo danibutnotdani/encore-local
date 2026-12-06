@@ -3,17 +3,18 @@
 Flujo de cada turno (Chatbot.responder):
   recibir -> procesar -> clasificar -> consultar contexto -> decidir -> mostrar -> actualizar estado
 
-El contexto es una máquina de estados sencilla: el bot recuerda unos "slots"
-(tipo_conexion, detecta_redes, mensaje_error) y, sobre todo, la pregunta que dejó
-pendiente. Así una respuesta corta como «sí», «wifi» o «ya lo hice» se interpreta según
-lo que se preguntó, aunque por sí sola no diga nada al clasificador.
+El contexto es una máquina de estados sencilla con tres slots:
+- servicio: de qué servicio de PSI se habla (aula, auditorio, estacionamiento...);
+- pregunta_pendiente: lo que el bot preguntó en el turno anterior;
+- paso: en qué paso va el diagnóstico de "no puedo entrar".
+Así «aula», «sí» o «¿y cómo la cancelo?» se entienden por lo que ya se dijo, aunque por sí
+solos no le digan nada al clasificador.
 """
 
 import json
-import os
 import random
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import joblib
@@ -22,23 +23,41 @@ from src.preprocesamiento import normalizar
 
 RAIZ = Path(__file__).resolve().parent.parent
 
-# Las intenciones que son soporte de red. Saludo, despedida, reinicio y fuera de dominio
-# no lo son: PSI las deja pasar a su asistente general (atendido = False).
-DOMINIO_RED = {
-    "sin_internet",
-    "wifi_no_conecta",
-    "wifi_no_aparece",
-    "internet_lento",
-    "ip_conflicto_dhcp",
-    "dns_falla",
-    "ethernet_no_funciona",
-    "contrasena_wifi",
-    "impresora_red",
+# Las intenciones que son dudas de uso de PSI y que el bot sabe contestar. Saludo,
+# despedida, reinicio, fuera de dominio y acciones o datos propios no lo son: PSI las
+# deja pasar a Encore (atendido = False).
+DOMINIO_PSI = {
+    "cuenta_pendiente",
+    "iniciar_sesion",
+    "reservar_espacio",
+    "estacionamiento",
+    "vehiculo",
+    "soporte_computo",
+    "mantenimiento",
+    "pantallas",
+    "licencias_consejo",
+    "estado_solicitud",
+    "cancelar_solicitud",
+    "notificaciones",
+    "codigo_acceso",
 }
 
+# La intención de cada servicio, y al revés: el servicio que fija cada intención.
+INTENCION_DE_SERVICIO = {
+    "aula": "reservar_espacio",
+    "auditorio": "reservar_espacio",
+    "estacionamiento": "estacionamiento",
+    "vehiculo": "vehiculo",
+    "computo": "soporte_computo",
+    "mantenimiento": "mantenimiento",
+    "pantallas": "pantallas",
+    "licencias": "licencias_consejo",
+}
+SERVICIO_DE_INTENCION = {i: s for s, i in INTENCION_DE_SERVICIO.items() if i != "reservar_espacio"}
+
 # Si las dos intenciones más probables están a menos de esta distancia, no adivinamos:
-# preguntamos cuál de las dos es. Valor fijo, elegido a mano; el umbral de "no sé" sí se
-# ajusta con validación cruzada (src/entrenar.py).
+# preguntamos cuál es. Valor fijo, elegido a mano; el umbral de "no sé" sí se ajusta con
+# validación cruzada (src/entrenar.py).
 MARGEN_ACLARACION = 0.10
 
 # Una respuesta corta se interpreta por contexto; un mensaje largo es un tema nuevo.
@@ -46,24 +65,34 @@ PALABRAS_RESPUESTA_CORTA = 6
 
 COMANDO_REINICIO = {"/reiniciar", "/reset"}
 
-_NEGATIVA = re.compile(r"^(no|nop|nel|nada|tampoco|negativo|ninguno|aun no|todavia no)\b|sigue igual|no funciona|no sirv|igual que antes")
-_AFIRMATIVA = re.compile(r"^(si|sip|claro|correcto|afirmativo|asi es|simon|ok|exacto|ya funciona|ya quedo|ya jala|funciona)\b")
-_HECHO = re.compile(r"^(ya|listo|hecho)\b")
-_WIFI = re.compile(r"\b(wifi|wi fi|inalambric\w*|wireless|wlan)\b")
-_CABLE = re.compile(r"\b(cable|ethernet|alambric\w*|cablead\w*|nodo|rj45)\b")
-_PRIMERA = re.compile(r"^(1|la primera|primera|el primero|primero|la 1)$")
-_SEGUNDA = re.compile(r"^(2|la segunda|segunda|el segundo|segundo|la 2)$")
+# Palabras que delatan el servicio (sobre texto ya normalizado: sin acentos).
+_SERVICIOS = [
+    ("auditorio", re.compile(r"\bauditori")),
+    ("aula", re.compile(r"\b(aula|salon)")),
+    ("estacionamiento", re.compile(r"\b(estacionami|sticker|pluma|placa)")),
+    ("vehiculo", re.compile(r"\b(vehicul|camioneta)")),
+    ("computo", re.compile(r"\b(computo|computadora|laptop|impresora)")),
+    ("mantenimiento", re.compile(r"\b(mantenimiento|fuga|plomer|electricist)")),
+    ("pantallas", re.compile(r"\bpantalla")),
+    ("licencias", re.compile(r"\b(licencia|comision|consejo)")),
+]
+_NEGATIVA = re.compile(r"^(no|nop|nel|nada|tampoco|negativo|ninguno|aun no|todavia no)\b")
+_AFIRMATIVA = re.compile(r"^(si|sip|claro|correcto|afirmativo|asi es|simon|ok|exacto|ya)\b")
+# Un saludo al principio («hola, quiero apartar un aula») no debe tapar lo que sigue.
+_SALUDO = re.compile(r"^((hola+|holi|hey|oye|saludos|que tal|buen dia|buenos dias|buenas( (tardes|noches))?)\b\s*)+")
+_TEMA_CANCELAR = re.compile(r"\b(cancel|anul|quit|baja)")
+_TEMA_ESTADO = re.compile(r"\b(estado|como va|ver|veo|consult|aprob|seguimiento)")
+_TEMA_PEDIR = re.compile(r"\b(pedir|pido|solicit|reserv|apart|sacar|tramit|como)")
 
 
 @dataclass
 class Estado:
     """Lo que el bot recuerda de una conversación."""
 
-    tipo_conexion: str | None = None  # "wifi" o "ethernet"
-    detecta_redes: bool | None = None  # ¿el equipo ve la red inalámbrica?
-    mensaje_error: str | None = None  # el texto de error que reportó la persona
+    servicio: str | None = None  # el servicio de PSI del que se habla
     pregunta_pendiente: str | None = None  # qué preguntó el bot en el turno anterior
-    candidatos: list[str] = field(default_factory=list)  # las opciones de una aclaración
+    paso: int = 0  # en qué paso va el diagnóstico de inicio de sesión (0 = ninguno)
+    intencion_pendiente: str | None = None  # la intención que espera el dato pedido
     ultima_intencion: str | None = None
     turnos: int = 0
 
@@ -73,29 +102,31 @@ class Respuesta:
     intencion: str
     confianza: float
     texto: str
-    atendido: bool  # True si fue soporte de red; False si fue fallback o no es de redes
+    atendido: bool  # True si fue una duda de PSI que el bot contestó
 
 
 def respuesta_corta(texto: str) -> str | None:
-    """'si', 'no' o 'hecho' si el texto (normalizado) es una respuesta corta; si no, None."""
+    """'si' o 'no' si el texto (normalizado) es una respuesta corta; si no, None."""
     if len(texto.split()) > PALABRAS_RESPUESTA_CORTA:
         return None
-    # El orden importa: «ya lo hice pero sigue igual» es un no, y «ya funciona» es un sí.
     if _NEGATIVA.search(texto):
         return "no"
     if _AFIRMATIVA.search(texto):
         return "si"
-    if _HECHO.search(texto):
-        return "hecho"
     return None
 
 
-def tipo_conexion(texto: str) -> str | None:
-    if _WIFI.search(texto):
-        return "wifi"
-    if _CABLE.search(texto):
-        return "ethernet"
+def detectar_servicio(texto: str) -> str | None:
+    for servicio, patron in _SERVICIOS:
+        if patron.search(texto):
+            return servicio
     return None
+
+
+def quitar_saludo(texto: str) -> str:
+    """El texto sin el saludo inicial, si después del saludo queda una frase con contenido."""
+    resto = _SALUDO.sub("", texto).strip()
+    return resto if len(resto.split()) >= 2 else texto
 
 
 class Chatbot:
@@ -104,9 +135,6 @@ class Chatbot:
         self.umbral = umbral
         self.textos = respuestas
         self.azar = random.Random(semilla)
-        url = os.environ.get("ENLACE_SOLICITUD")
-        # En PSI la variable trae la ruta real de la solicitud de cómputo; fuera de PSI, texto genérico.
-        self.solicitud = f"abre una [solicitud de soporte]({url})" if url else "abre una solicitud de soporte con el área de cómputo"
 
     @classmethod
     def cargar(cls, semilla: int | None = None) -> "Chatbot":
@@ -118,19 +146,19 @@ class Chatbot:
     # --- utilidades de texto ------------------------------------------------------
 
     def _elegir(self, lista: list[str], **valores) -> str:
-        """Una variante al azar, con sus huecos llenos ({solicitud}, {opcion_a}...)."""
-        valores = {"solicitud": self.solicitud, "solicitud_mayuscula": self.solicitud[0].upper() + self.solicitud[1:], **valores}
+        """Una variante al azar, con sus huecos llenos ({crear}, {mis}, {opcion_a}...)."""
         return self.azar.choice(lista).format(**valores)
 
-    def _di(self, intencion: str) -> str:
-        return self._elegir(self.textos["intenciones"][intencion]["respuestas"])
+    def _di(self, intencion: str, servicio: str | None = None) -> str:
+        datos = self.textos["servicios"][servicio] if servicio else {}
+        return self._elegir(self.textos["intenciones"][intencion]["respuestas"], **datos)
 
     def _sistema(self, clave: str, **valores) -> str:
         return self._elegir(self.textos["sistema"][clave], **valores)
 
-    def _pregunta(self, estado: Estado, clave: str) -> str:
+    def _pregunta(self, estado: Estado, clave: str, **valores) -> str:
         estado.pregunta_pendiente = clave
-        return self._elegir(self.textos["preguntas"][clave])
+        return self._elegir(self.textos["preguntas"][clave], **valores)
 
     # --- clasificación ------------------------------------------------------------
 
@@ -149,34 +177,35 @@ class Chatbot:
         if mensaje.strip().lower() in COMANDO_REINICIO:
             return self._reiniciar(estado, 1.0)
 
-        ranking = self.clasificar(mensaje)  # clasificar
-        # Los slots se llenan con cualquier mensaje: «no tengo internet en el wifi» ya dice el medio.
-        estado.tipo_conexion = tipo_conexion(texto) or estado.tipo_conexion
+        # Clasificar el contenido, no el saludo que lo acompaña.
+        contenido = quitar_saludo(texto)
+        ranking = self.clasificar(contenido)
+        # El servicio se toma de cualquier mensaje: «¿cómo cancelo el aula?» ya lo dice.
+        estado.servicio = detectar_servicio(contenido) or estado.servicio
 
         # Consultar contexto: si hay una pregunta pendiente, primero intentamos leer el
         # mensaje como su respuesta. Si no encaja, es un tema nuevo y se olvida la pregunta.
         if estado.pregunta_pendiente:
-            contextual = self._responder_pendiente(estado, texto, mensaje, ranking)
+            contextual = self._responder_pendiente(estado, contenido, ranking)
             if contextual:
                 return contextual
-            estado.pregunta_pendiente = None
-            estado.candidatos = []
+            estado.pregunta_pendiente = estado.intencion_pendiente = None
+            estado.paso = 0
 
         intencion, confianza = ranking[0]  # decidir
         if confianza < self.umbral:
-            # Confianza baja: si al menos sabemos el medio («el wifi no funciona»), pedimos
-            # aclaración siguiendo la ruta de "sin internet", que pregunta el dato que falta.
-            # Si no entendimos nada, lo admitimos.
-            if tipo_conexion(texto):
-                return self._atender(estado, "sin_internet", confianza)
+            # Confianza baja: si el mensaje nombra un servicio, preguntamos qué quiere de él
+            # (aclaración). Si no entendimos nada, lo admitimos.
+            if detectar_servicio(contenido):
+                nombre = self.textos["servicios"][estado.servicio]["nombre"]
+                return Respuesta("aclaracion", confianza, self._pregunta(estado, "tema", nombre=nombre), True)
             return Respuesta("fallback", confianza, self._sistema("fallback"), False)
         segunda, conf_segunda = ranking[1]
-        if intencion in DOMINIO_RED and segunda in DOMINIO_RED and conf_segunda >= self.umbral and confianza - conf_segunda < MARGEN_ACLARACION:
+        if intencion in DOMINIO_PSI and segunda in DOMINIO_PSI and conf_segunda >= self.umbral and confianza - conf_segunda < MARGEN_ACLARACION:
             estado.pregunta_pendiente = "aclaracion"
-            estado.candidatos = [intencion, segunda]
-            descripciones = self.textos["descripciones"]
-            texto_aclaracion = self._sistema("aclaracion", opcion_a=descripciones[intencion], opcion_b=descripciones[segunda])
-            return Respuesta(intencion, confianza, texto_aclaracion, True)
+            estado.intencion_pendiente = f"{intencion}|{segunda}"
+            d = self.textos["descripciones"]
+            return Respuesta(intencion, confianza, self._sistema("aclaracion", opcion_a=d[intencion], opcion_b=d[segunda]), True)
         if intencion == "reiniciar":
             return self._reiniciar(estado, confianza)
         return self._atender(estado, intencion, confianza)
@@ -185,95 +214,79 @@ class Chatbot:
         estado.__init__()  # vuelve a los valores iniciales
         return Respuesta("reiniciar", confianza, self._di("reiniciar"), False)
 
-    def _atender(self, estado: Estado, intencion: str, confianza: float, prefijo: str = "") -> Respuesta:
-        """La respuesta de una intención y, si hace falta, la siguiente pregunta (actualizar estado)."""
-        # Si seguimos en la misma intención (se acaba de contestar su pregunta), no repetimos la introducción.
-        intro = [] if estado.ultima_intencion == intencion else [self._di(intencion)]
+    def _atender(self, estado: Estado, intencion: str, confianza: float) -> Respuesta:
+        """La respuesta de una intención y, si falta un dato, la pregunta (actualizar estado)."""
         estado.ultima_intencion = intencion
-        estado.pregunta_pendiente = None
-        partes = [prefijo] if prefijo else []
+        estado.pregunta_pendiente = estado.intencion_pendiente = None
+        if intencion in SERVICIO_DE_INTENCION:
+            estado.servicio = SERVICIO_DE_INTENCION[intencion]
 
-        if intencion == "sin_internet":
-            # Sin saber el medio no hay un solo diagnóstico: preguntamos lo que falta.
-            if estado.tipo_conexion is None:
-                partes += [*intro, self._pregunta(estado, "tipo_conexion")]
-            elif estado.tipo_conexion == "ethernet":
-                return self._atender(estado, "ethernet_no_funciona", confianza, prefijo)
-            elif estado.detecta_redes is None:
-                partes += [*intro, self._pregunta(estado, "detecta_redes")]
-            else:
-                siguiente = "wifi_no_conecta" if estado.detecta_redes else "wifi_no_aparece"
-                return self._atender(estado, siguiente, confianza, prefijo)
-        elif intencion == "wifi_no_conecta":
-            estado.tipo_conexion, estado.detecta_redes = "wifi", True
-            partes += [self._di(intencion), self._pregunta(estado, "mensaje_error")]
-        elif intencion == "wifi_no_aparece":
-            estado.tipo_conexion, estado.detecta_redes = "wifi", False
-            partes += [self._di(intencion), self._pregunta(estado, "resuelto")]
-        elif intencion in ("internet_lento", "ip_conflicto_dhcp"):
-            # Un reinicio resuelve muchos de estos casos (y renueva la IP): se pregunta antes de dar más pasos.
-            partes += [self._di(intencion), self._pregunta(estado, "ya_reinicio")]
-        elif intencion in ("dns_falla", "impresora_red", "contrasena_wifi"):
-            partes += [self._di(intencion), self._pregunta(estado, "resuelto")]
-        elif intencion == "ethernet_no_funciona":
-            estado.tipo_conexion = "ethernet"
-            partes += [self._di(intencion), self._pregunta(estado, "resuelto")]
-        else:  # saludo, despedida, fuera_de_dominio: respuesta sin pregunta
-            partes.append(self._di(intencion))
+        if intencion == "reservar_espacio":
+            # Aula y auditorio tienen enlaces y reglas distintas: sin saber cuál, se pregunta.
+            if estado.servicio not in ("aula", "auditorio"):
+                return self._preguntar(estado, intencion, confianza, "servicio_espacio")
+            texto = self._di(intencion, estado.servicio)
+        elif intencion in ("estado_solicitud", "cancelar_solicitud"):
+            # Cada servicio tiene su página «Mis …» y su regla de cancelación.
+            if estado.servicio is None:
+                return self._preguntar(estado, intencion, confianza, "servicio")
+            texto = self._di(intencion, estado.servicio)
+        elif intencion == "iniciar_sesion":
+            estado.paso = 1
+            texto = self._di(intencion) + "\n\n" + self._pregunta(estado, "sesion_pendiente")
+        else:
+            texto = self._di(intencion, SERVICIO_DE_INTENCION.get(intencion))
             if intencion == "despedida":
                 estado.__init__()
+        return Respuesta(intencion, confianza, texto, intencion in DOMINIO_PSI)
 
-        return Respuesta(intencion, confianza, "\n\n".join(partes), intencion in DOMINIO_RED)
+    def _preguntar(self, estado: Estado, intencion: str, confianza: float, clave: str) -> Respuesta:
+        texto = self._pregunta(estado, clave)
+        estado.intencion_pendiente = intencion
+        return Respuesta(intencion, confianza, texto, True)
 
-    def _responder_pendiente(self, estado: Estado, texto: str, mensaje: str, ranking: list[tuple[str, float]]) -> Respuesta | None:
+    def _responder_pendiente(self, estado: Estado, texto: str, ranking: list[tuple[str, float]]) -> Respuesta | None:
         """Interpreta el mensaje como respuesta a la pregunta pendiente; None si no lo es."""
         pendiente = estado.pregunta_pendiente
-        corta = respuesta_corta(texto)
-        # Lo decide el contexto, no el modelo: por eso la confianza es 1.
-        contexto = lambda t: Respuesta(estado.ultima_intencion or "contexto", 1.0, t, True)  # noqa: E731
+        corto = len(texto.split()) <= PALABRAS_RESPUESTA_CORTA
+        servicio = detectar_servicio(texto)
 
-        if pendiente == "tipo_conexion":
-            medio = tipo_conexion(texto)
-            if medio and len(texto.split()) <= PALABRAS_RESPUESTA_CORTA:
-                estado.tipo_conexion = medio
-                return self._atender(estado, "sin_internet", 1.0)
-        elif pendiente == "detecta_redes" and corta in ("si", "no"):
-            estado.detecta_redes = corta == "si"
-            return self._atender(estado, "wifi_no_conecta" if estado.detecta_redes else "wifi_no_aparece", 1.0)
-        elif pendiente == "mensaje_error":
-            if corta == "no":
-                return contexto(self._sistema("sin_error") + "\n\n" + self._pregunta(estado, "resuelto"))
-            # Cualquier otro texto es el mensaje de error. Lo clasificamos con el mismo modelo:
-            # «contraseña incorrecta» o «sin IP válida» llevan a otra intención más precisa.
-            estado.mensaje_error = mensaje.strip()
-            intencion, confianza = ranking[0]
-            if intencion in {"contrasena_wifi", "ip_conflicto_dhcp", "dns_falla"} and confianza >= self.umbral:
-                prefijo = self._sistema("con_error", mensaje_error=estado.mensaje_error, descripcion=self.textos["descripciones"][intencion])
-                return self._atender(estado, intencion, confianza, prefijo)
-            return contexto(self._sistema("error_anotado") + "\n\n" + self._pregunta(estado, "resuelto"))
-        elif pendiente == "ya_reinicio" and corta:
-            if corta == "no":
-                return contexto(self._sistema("reiniciar_primero"))  # la pregunta sigue pendiente
-            pasos = "pasos_lento" if estado.ultima_intencion == "internet_lento" else "pasos_ip"
-            return contexto(self._sistema(pasos) + "\n\n" + self._pregunta(estado, "resuelto"))
-        elif pendiente == "resuelto" and corta:
-            if corta == "hecho":
-                return contexto(self._sistema("resuelto_hecho"))  # «ya lo hice» no dice si funcionó
-            if corta == "si":
-                texto_respuesta = self._sistema("resuelto_si")
-                estado.__init__()  # problema resuelto: se limpia el contexto
-                return Respuesta("resuelto", 1.0, texto_respuesta, True)
-            estado.pregunta_pendiente = None
-            return contexto(self._sistema("escalar"))
-        elif pendiente == "aclaracion":
-            elegido = None
-            if _PRIMERA.match(texto):
-                elegido = estado.candidatos[0]
-            elif _SEGUNDA.match(texto):
-                elegido = estado.candidatos[1]
-            elif ranking[0][0] in estado.candidatos:
-                elegido = ranking[0][0]
-            if elegido:
-                estado.candidatos = []
-                return self._atender(estado, elegido, 1.0)
+        if pendiente in ("servicio_espacio", "servicio") and servicio and corto:
+            if pendiente == "servicio_espacio" and servicio not in ("aula", "auditorio"):
+                return None
+            # El servicio ya quedó en el estado: se contesta la intención que lo esperaba.
+            return self._atender(estado, estado.intencion_pendiente, 1.0)
+        if pendiente == "tema" and corto:
+            # Saben el servicio pero no qué quieren de él: pedirlo, ver su estado o cancelarlo.
+            if _TEMA_CANCELAR.search(texto):
+                return self._atender(estado, "cancelar_solicitud", 1.0)
+            if _TEMA_ESTADO.search(texto):
+                return self._atender(estado, "estado_solicitud", 1.0)
+            if _TEMA_PEDIR.search(texto):
+                return self._atender(estado, INTENCION_DE_SERVICIO[estado.servicio], 1.0)
+        if pendiente == "aclaracion" and ranking[0][0] in estado.intencion_pendiente.split("|"):
+            return self._atender(estado, ranking[0][0], 1.0)
+        if pendiente and pendiente.startswith("sesion_"):
+            corta = respuesta_corta(texto)
+            if corta:
+                return self._diagnosticar_sesion(estado, corta)
         return None
+
+    def _diagnosticar_sesion(self, estado: Estado, corta: str) -> Respuesta:
+        """El diagnóstico de «no puedo entrar», un paso por respuesta (el slot `paso`)."""
+        # Lo decide el contexto, no el modelo: por eso la confianza es 1.
+        contexto = lambda t: Respuesta("iniciar_sesion", 1.0, t, True)  # noqa: E731
+        if estado.paso == 1:  # ¿cuenta pendiente?
+            if corta == "si":
+                return self._atender(estado, "cuenta_pendiente", 1.0)
+            estado.paso = 2
+            return contexto(self._pregunta(estado, "sesion_correo"))
+        if estado.paso == 2:  # ¿correo institucional?
+            if corta == "no":
+                estado.paso, estado.pregunta_pendiente = 0, None
+                return contexto(self._sistema("sesion_correo_no"))
+            estado.paso = 3
+            return contexto(self._pregunta(estado, "sesion_eliminada"))
+        # Paso 3: ¿sale «Tu cuenta ya no tiene acceso»?
+        estado.paso, estado.pregunta_pendiente = 0, None
+        return contexto(self._sistema("sesion_eliminada_si" if corta == "si" else "sesion_sin_causa"))

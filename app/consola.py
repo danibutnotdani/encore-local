@@ -10,7 +10,7 @@ from src.dialogo import Chatbot, Estado
 def main() -> None:
     chatbot = Chatbot.cargar()
     estado = Estado()
-    print("Asistente de soporte de red. Escribe /reiniciar para empezar de nuevo o /salir para terminar.\n")
+    print("Ayuda de PSI: dudas sobre el uso de la plataforma. Escribe /reiniciar para empezar de nuevo o /salir para terminar.\n")
     while True:
         try:
             mensaje = input("Tú: ")

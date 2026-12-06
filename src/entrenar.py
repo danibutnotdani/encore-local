@@ -75,14 +75,20 @@ def ajustar_umbral(busqueda: GridSearchCV, X: list[str], y: list[str]) -> tuple[
     """Umbral de confianza elegido con predicciones fuera de partición (nunca con prueba).
 
     Cada frase de entrenamiento se predice con un modelo que no la vio. Para cada umbral
-    candidato, lo que queda por debajo se manda a fuera_de_dominio, y nos quedamos con el
-    que da el mejor F1 macro; en empate, el más bajo (menos respuestas de "no sé").
+    candidato, lo que queda por debajo se manda a fuera_de_dominio y se mide el F1 macro.
+    El F1 suele ser máximo con el umbral más bajo (nunca decir "no sé"), pero un bot que
+    responde cualquier cosa es peor que uno que admite no entender. Por eso se usa la regla
+    de una desviación estándar: el umbral MÁS ALTO cuyo F1 queda a no más de una desviación
+    estándar (la de la validación cruzada del modelo) del mejor. Gana prudencia sin perder
+    más de lo que el modelo ya varía de una partición a otra.
     """
     probas = cross_val_predict(busqueda.best_estimator_, X, y, cv=validacion(), method="predict_proba")
     clases = np.array(sorted(set(y)))
     curva = [{"umbral": float(u), "f1_macro": float(f1_score(y, aplicar_umbral(probas, clases, u), average="macro"))} for u in UMBRALES]
-    mejor = max(curva, key=lambda p: (round(p["f1_macro"], 4), -p["umbral"]))
-    return mejor["umbral"], curva
+    mejor = max(p["f1_macro"] for p in curva)
+    tolerancia = float(busqueda.cv_results_["std_test_score"][busqueda.best_index_])
+    elegido = max(p["umbral"] for p in curva if p["f1_macro"] >= mejor - tolerancia)
+    return elegido, curva
 
 
 def main() -> dict:

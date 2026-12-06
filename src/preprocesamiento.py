@@ -13,8 +13,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import FeatureUnion, Pipeline
 
 # Lista propia, tomada de las palabras vacías de NLTK para español, pero SIN negaciones
-# ni palabras como "sin", "nada" o "ya": en soporte "no conecta" y "conecta" son cosas
-# distintas, y "sin internet" es justo el síntoma. Está escrita sin acentos porque se
+# ni palabras como "sin", "nada" o "ya": "no me deja entrar" y "me deja entrar" son cosas
+# distintas, y "ya" responde a una pregunta del bot. Está escrita sin acentos porque se
 # aplica después de normalizar. Ser explícita también evita descargar corpus de NLTK.
 STOPWORDS = frozenset(
     """
@@ -28,8 +28,8 @@ STOPWORDS = frozenset(
 
 _stemmer = SnowballStemmer("spanish")
 
-# Las IP y los códigos de error se conservan como tokens: "169.254" o "dns_probe" son
-# pistas fuertes. Por eso la limpieza deja dígitos, puntos y guiones bajos.
+# Los números se conservan como tokens ("aula 3", "10.30"): la limpieza deja dígitos,
+# puntos internos y guiones bajos.
 _NO_PERMITIDOS = re.compile(r"[^a-z0-9ñ._\s]")
 _ESPACIOS = re.compile(r"\s+")
 _TOKEN = re.compile(r"[a-z0-9ñ._]+")
@@ -42,7 +42,7 @@ def normalizar(texto: str) -> str:
     texto = "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn")
     texto = texto.replace("\0", "ñ").replace("-", " ")
     texto = _NO_PERMITIDOS.sub(" ", texto)
-    # Un punto al final de una palabra es puntuación, no parte de una IP.
+    # Un punto al final de una palabra es puntuación, no parte de un número.
     texto = re.sub(r"\.(?=\s|$)", " ", texto)
     return _ESPACIOS.sub(" ", texto).strip()
 

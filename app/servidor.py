@@ -4,15 +4,15 @@ POST /mensaje   {"conversacionId": "...", "mensaje": "..."}
              -> {"intencion": "...", "confianza": 0.93, "respuesta": "...", "atendido": true}
 GET  /salud     -> {"ok": true}
 
-`atendido` es false cuando el bot no entendió (fallback) o cuando el mensaje no es de
-soporte de red (saludo, despedida, reinicio, fuera de dominio): quien llama decide qué
-hacer con él. El estado de cada conversación vive en memoria y expira tras unos minutos
+`atendido` es false cuando el bot no entendió (fallback) o cuando el mensaje no es una
+duda de uso de PSI (saludo, despedida, reinicio, fuera de dominio, o un dato propio o una
+acción que hay que hacer en la cuenta de la persona): quien llama decide qué hacer con él. El estado de cada conversación vive en memoria y expira tras unos minutos
 sin mensajes, porque el contexto solo importa durante unos cuantos turnos.
 
 El estado en memoria exige UNA sola instancia: dos copias no compartirían las conversaciones.
 
 Solo usa la biblioteca estándar. Uso:  python -m app.servidor
-Variables: PUERTO (8000 por omisión), ESCUCHAR (0.0.0.0 por omisión), ENLACE_SOLICITUD (opcional).
+Variables: PUERTO (8000 por omisión), ESCUCHAR (0.0.0.0 por omisión).
 """
 
 import json
@@ -93,7 +93,7 @@ def main() -> None:
     puerto = int(os.environ.get("PUERTO", "8000"))
     # Con la red del anfitrión conviene escuchar solo en una IP interna, no en todas.
     direccion = os.environ.get("ESCUCHAR", "0.0.0.0")
-    print(f"Soporte de red escuchando en {direccion}:{puerto}", flush=True)
+    print(f"Ayuda de PSI escuchando en {direccion}:{puerto}", flush=True)
     ThreadingHTTPServer((direccion, puerto), Manejador).serve_forever()
 
 

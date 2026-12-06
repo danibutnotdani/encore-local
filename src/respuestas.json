@@ -1,212 +1,315 @@
 {
+  "servicios": {
+    "aula": {
+      "nombre": "Reservación de Aulas",
+      "crear": "/igef/tecnica/computo/aulas/reservar",
+      "mis": "/igef/tecnica/computo/aulas/reservaciones",
+      "mis_nombre": "Mis Reservaciones de Aulas",
+      "calendario": "/igef/tecnica/computo/aulas/calendario",
+      "detalle": "Al aprobarse tu reservación, tu credencial de acceso queda habilitada para esa aula en el horario reservado.",
+      "cancelar": "Puedes cancelar tu reservación desde «Mis reservaciones» mientras esté pendiente o aprobada.",
+      "fuente": "Preguntas frecuentes 1–4 (Reservación de Aulas)"
+    },
+    "auditorio": {
+      "nombre": "Reservación de Auditorios",
+      "crear": "/igef/tecnica/computo/auditorios/reservar",
+      "mis": "/igef/tecnica/computo/auditorios/reservaciones",
+      "mis_nombre": "Mis Reservaciones de Auditorios",
+      "calendario": "/igef/tecnica/computo/auditorios/calendario",
+      "detalle": "Cuando se aprueba, el evento aparece en el calendario de auditorios y el servicio le asigna una persona encargada, que ves en los detalles de tu reservación.",
+      "cancelar": "Puedes cancelar tu reservación desde «Mis reservaciones» mientras esté pendiente o aprobada.",
+      "fuente": "Preguntas frecuentes 5–7 (Reservación de Auditorios)"
+    },
+    "estacionamiento": {
+      "nombre": "Sticker de Estacionamiento",
+      "crear": "/igef/tecnica/computo/estacionamiento/solicitar",
+      "mis": "/igef/tecnica/computo/estacionamiento/solicitudes",
+      "mis_nombre": "Mis Solicitudes Sticker o Tarjeta de Estacionamiento",
+      "cancelar": "Puedes cancelar tu sticker desde «Mis solicitudes», aunque ya esté aprobado.",
+      "fuente": "Preguntas frecuentes 19–22 (Sticker para Acceso al Estacionamiento)"
+    },
+    "vehiculo": {
+      "nombre": "Apartado de Vehículo",
+      "crear": "/igef/tecnica/vehiculos/apartado/solicitar",
+      "mis": "/igef/tecnica/vehiculos/apartado/solicitudes",
+      "mis_nombre": "Mis Solicitudes de Apartado de Vehículo",
+      "cancelar": "Puedes cancelar tu apartado desde «Mis solicitudes» hasta antes de su inicio.",
+      "fuente": "Preguntas frecuentes 23–26 (Apartado de Vehículos)"
+    },
+    "computo": {
+      "nombre": "Solicitud de Servicio de Cómputo",
+      "crear": "/igef/tecnica/computo/servicio/solicitud",
+      "mis": "/igef/tecnica/computo/servicio/solicitudes",
+      "mis_nombre": "Mis Solicitudes de Servicio de Cómputo",
+      "cancelar": "Puedes cancelar tu solicitud desde «Mis solicitudes» mientras esté pendiente o asignada.",
+      "fuente": "Preguntas frecuentes 11–13 (Solicitud de Servicio)"
+    },
+    "mantenimiento": {
+      "nombre": "Solicitud de Mantenimiento",
+      "crear": "/igef/tecnica/infraestructura/mantenimiento/solicitud",
+      "mis": "/igef/tecnica/infraestructura/mantenimiento/solicitudes",
+      "mis_nombre": "Mis Solicitudes de Mantenimiento",
+      "cancelar": "Puedes cancelar tu solicitud desde «Mis solicitudes» mientras no se haya finalizado.",
+      "fuente": "Preguntas frecuentes 14–15 (Solicitud de Mantenimiento)"
+    },
+    "pantallas": {
+      "nombre": "Publicación en Pantallas",
+      "crear": "/igef/tecnica/computo/pantallas/solicitar",
+      "mis": "/igef/tecnica/computo/pantallas/solicitudes",
+      "mis_nombre": "Mis Solicitudes de Publicación en Pantalla",
+      "cancelar": "Puedes cancelar tu publicación mientras esté pendiente; al terminar su periodo, el servicio la retira de las pantallas.",
+      "fuente": "Preguntas frecuentes 16–18 (Publicación en Pantallas)"
+    },
+    "licencias": {
+      "nombre": "Solicitud de Licencia con Goce de Sueldo y Comisión Menor",
+      "crear": "/igef/consejo-interno/licencias",
+      "mis": "/igef/consejo-interno/licencias/solicitudes",
+      "mis_nombre": "Mis Solicitudes de Licencias y Comisiones",
+      "cancelar": "Puedes cancelar hasta el día anterior al inicio del evento (si empieza el viernes, hasta el jueves a las 23:59). Los días de licencia se devuelven si cancelas antes de su inicio.",
+      "fuente": "Preguntas frecuentes 32–35 (Licencia con Goce de Sueldo y Comisión Menor)"
+    }
+  },
   "intenciones": {
     "saludo": {
       "proposito": "La persona inicia la conversación.",
+      "fuente": "",
       "respuestas": [
-        "¡Hola! Soy el asistente de soporte de red. Cuéntame qué falla: wifi, cable, internet lento, impresora…",
-        "Hola, ¿en qué te ayudo con tu conexión hoy?",
-        "¡Buen día! Dime qué problema tienes con la red y lo revisamos paso a paso."
+        "¡Hola! Soy la ayuda de PSI. Pregúntame cómo funciona un servicio: aulas, auditorios, estacionamiento, vehículos, cómputo, mantenimiento, pantallas, licencias…",
+        "Hola, ¿qué duda tienes sobre PSI?",
+        "¡Buen día! Dime qué quieres hacer en la plataforma y te explico cómo."
       ]
     },
     "despedida": {
       "proposito": "La persona termina la conversación; se limpia el contexto.",
+      "fuente": "",
       "respuestas": [
-        "¡Con gusto! Si vuelve a fallar, aquí estoy.",
-        "Hasta luego. Que tu conexión siga estable.",
-        "Gracias a ti. Si algo más falla con la red, escríbeme."
-      ]
-    },
-    "sin_internet": {
-      "proposito": "No hay internet y aún no sabemos el medio; se pregunta si es wifi o cable para seguir la ruta correcta.",
-      "respuestas": [
-        "Vamos a revisarlo.",
-        "Entiendo, te quedaste sin internet. Lo vemos juntos.",
-        "Ok, sin internet. Necesito un dato para orientarte."
-      ]
-    },
-    "wifi_no_conecta": {
-      "proposito": "El equipo ve la red inalámbrica pero no logra conectarse.",
-      "respuestas": [
-        "Si ves la red pero no conecta, prueba esto:\n1. Olvida la red en tu equipo y vuelve a conectarte.\n2. Apaga y enciende el wifi del dispositivo.\n3. Revisa que la fecha y hora del equipo sean correctas.",
-        "Cuando la red aparece pero no deja entrar, casi siempre se arregla así:\n1. Elimina la red guardada («olvidar red»).\n2. Conéctate de nuevo con tu cuenta institucional.\n3. Si usas VPN o un proxy, desactívalo un momento.",
-        "Probemos lo básico:\n1. Activa y desactiva el modo avión.\n2. Olvida la red y conéctate otra vez.\n3. Acércate al punto de acceso por si la señal es débil."
-      ]
-    },
-    "wifi_no_aparece": {
-      "proposito": "El equipo no detecta la red inalámbrica en la lista.",
-      "respuestas": [
-        "Si la red no aparece:\n1. Revisa que el wifi del equipo esté encendido y sin modo avión.\n2. Reinicia el equipo.\n3. Muévete a otra zona: puede ser cobertura del salón.",
-        "Cuando no se ve la red:\n1. Comprueba si otros dispositivos sí la ven (si nadie la ve, es el punto de acceso).\n2. Activa el adaptador inalámbrico en la configuración.\n3. Reinicia el equipo.",
-        "Hagamos esto:\n1. Desactiva y activa el wifi.\n2. Actualiza la lista de redes.\n3. Si otros equipos tampoco la ven, es un problema del área y conviene reportarlo."
-      ]
-    },
-    "internet_lento": {
-      "proposito": "Hay conexión, pero lenta o inestable.",
-      "respuestas": [
-        "La lentitud muchas veces se corrige con un reinicio.",
-        "Antes de revisar la red, descartemos tu equipo.",
-        "Ok, conexión lenta. Empecemos por lo más simple."
-      ]
-    },
-    "ip_conflicto_dhcp": {
-      "proposito": "El equipo no recibe dirección IP, la tiene duplicada o autoasignada (169.254.x.x).",
-      "respuestas": [
-        "Parece un problema de dirección IP: tu equipo no recibió una válida del DHCP.",
-        "Eso suena a conflicto de IP o a que el DHCP no te asignó dirección.",
-        "Una IP 169.254 o duplicada significa que tu equipo no obtuvo dirección de la red."
-      ]
-    },
-    "dns_falla": {
-      "proposito": "Hay conexión, pero los nombres de los sitios no se resuelven.",
-      "respuestas": [
-        "Es un problema de DNS: hay conexión, pero no se traducen los nombres.\n1. Deja el DNS en automático (sin servidores fijos).\n2. Limpia la caché: en Windows, `ipconfig /flushdns`.\n3. Reinicia el navegador.",
-        "Si abre por IP pero no por nombre, es DNS. Prueba:\n1. Quita cualquier DNS escrito a mano en la configuración de red.\n2. Ejecuta `ipconfig /flushdns` (Windows) o reinicia el equipo.\n3. Prueba otro navegador.",
-        "Eso apunta al DNS:\n1. Configura la obtención de DNS automática.\n2. Borra la caché de DNS.\n3. Desconéctate y vuelve a conectarte a la red."
-      ]
-    },
-    "ethernet_no_funciona": {
-      "proposito": "Falla la conexión por cable (cable, puerto o nodo).",
-      "respuestas": [
-        "Revisemos la conexión por cable:\n1. Desconecta y conecta el cable en ambos extremos.\n2. Mira si se encienden las luces del puerto.\n3. Prueba con otro cable o con otro nodo de la pared.",
-        "Para la red cableada:\n1. Confirma que el cable esté bien insertado (debe hacer clic).\n2. Cambia el cable por otro que sepas que funciona.\n3. Si las luces del puerto no encienden con ningún cable, el nodo puede estar dañado.",
-        "Probemos:\n1. Reconecta el cable.\n2. Prueba tu equipo en otro puerto de red.\n3. Revisa en la configuración que el adaptador Ethernet esté habilitado."
-      ]
-    },
-    "contrasena_wifi": {
-      "proposito": "Dudas sobre credenciales o acceso a la red inalámbrica; nunca se dan contraseñas por chat.",
-      "respuestas": [
-        "Por seguridad no doy contraseñas por chat. La red institucional usa tu cuenta personal; si la olvidaste o expiró, restablécela con el área de cómputo: {solicitud}.",
-        "El acceso al wifi es con tu cuenta institucional, no con una clave compartida. Si te dice «contraseña incorrecta», revisa mayúsculas y, si sigue, {solicitud}.",
-        "No puedo compartir credenciales. Si necesitas dar de alta un equipo o restablecer tu acceso, {solicitud}."
-      ]
-    },
-    "impresora_red": {
-      "proposito": "No se puede imprimir o no se encuentra la impresora de red.",
-      "respuestas": [
-        "Para la impresora de red:\n1. Verifica que la impresora esté encendida y sin errores en su pantalla.\n2. Cancela los trabajos atorados en la cola de impresión.\n3. Quita la impresora de tu equipo y vuelve a agregarla.",
-        "Revisemos la impresión:\n1. Confirma que estás conectado a la red del instituto (no a la de invitados).\n2. Borra la cola de impresión.\n3. Reinicia el servicio de impresión o tu equipo.",
-        "Probemos:\n1. Imprime una página de prueba desde la impresora para ver si está en red.\n2. Vacía la cola de impresión.\n3. Agrégala de nuevo desde la configuración de impresoras."
+        "¡Con gusto! Aquí estoy si surge otra duda.",
+        "Hasta luego.",
+        "Gracias a ti. Si tienes otra duda de PSI, escríbeme."
       ]
     },
     "reiniciar": {
       "proposito": "La persona quiere empezar de cero; se borra el contexto.",
+      "fuente": "",
       "respuestas": [
-        "Listo, empecemos de nuevo. ¿Qué problema tienes con la red?",
-        "Conversación reiniciada. Cuéntame qué falla.",
+        "Listo, empecemos de nuevo. ¿Qué duda tienes de PSI?",
+        "Conversación reiniciada. Cuéntame.",
         "Borrón y cuenta nueva. ¿En qué te ayudo?"
       ]
     },
     "fuera_de_dominio": {
-      "proposito": "La pregunta no es de redes; el bot admite que no es su tema.",
+      "proposito": "La pregunta no es sobre PSI; el bot admite que no es su tema.",
+      "fuente": "",
       "respuestas": [
-        "Eso no es de mi tema: solo atiendo problemas de red y conectividad.",
-        "Lo siento, solo sé de wifi, cable, internet, DNS, IP e impresoras de red.",
-        "Esa pregunta está fuera de lo que sé. Puedo ayudarte con problemas de conexión."
+        "Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.",
+        "Lo siento, solo sé cómo funcionan los servicios de PSI.",
+        "Esa pregunta está fuera de lo que sé. Puedo explicarte cómo usar PSI."
+      ]
+    },
+    "accion_o_dato_propio": {
+      "proposito": "Pide ver sus propios datos o que se haga una acción por la persona; el clasificador no puede, así que lo cede (atendido = false).",
+      "fuente": "",
+      "respuestas": [
+        "Eso necesita ver tus datos o hacer el trámite por ti, y yo solo explico cómo funciona PSI. Encore, el asistente de PSI, sí puede hacerlo.",
+        "No puedo consultar tus solicitudes ni actuar por ti. Pídeselo a Encore, o revisa «Mis solicitudes» del servicio.",
+        "Para eso hay que entrar a tu cuenta: Encore puede consultarlo o hacerlo contigo."
+      ]
+    },
+    "cuenta_pendiente": {
+      "proposito": "La cuenta está PENDIENTE: se activa al completar el perfil o la activa la administración.",
+      "fuente": "lib/auth/profile.ts (completeProfile), components/auth/profile-completion-dialog.tsx, lib/auth/user.ts; tutorial «¿Cómo completar su perfil?»",
+      "respuestas": [
+        "Tu cuenta queda **pendiente** hasta que completas tu perfil en la ventana «¡Bienvenido! Completa tu perfil»: nombre, sobrenombre, género, teléfonos, sede, área y subárea. Al guardarlo, tu cuenta pasa a activa. Mientras esté pendiente no puedes usar el resto de la plataforma.",
+        "Una cuenta nueva empieza pendiente. Para activarla, llena la ventana «Completa tu perfil» (datos personales, teléfonos, sede, área y subárea) y presiona «Completar perfil y continuar». También la administración de la plataforma puede activarla con tu sede y área.",
+        "Se activa completando tu perfil: nombre, teléfonos, sede, área y subárea. Si tu sede todavía no tiene áreas, pide a la administración de la plataforma que dé de alta una, o elige otra sede. Hay un tutorial: «¿Cómo completar su perfil?» en [Tutoriales](/tutoriales)."
+      ]
+    },
+    "iniciar_sesion": {
+      "proposito": "No puede entrar; un diagnóstico de tres preguntas (paso 1 a 3) separa cuenta pendiente, correo no institucional y cuenta eliminada.",
+      "fuente": "lib/auth/index.ts (mensajes «Solo se pueden crear cuentas con un correo institucional» y «Tu cuenta ya no tiene acceso»), lib/auth/google.ts (dominios de la instancia)",
+      "respuestas": [
+        "Revisemos por qué no entras.",
+        "Vamos a encontrar la causa con unas preguntas.",
+        "Te ayudo a ubicar el problema."
+      ]
+    },
+    "reservar_espacio": {
+      "proposito": "Apartar un aula o un auditorio; pregunta cuál si no lo dice.",
+      "fuente": "Preguntas frecuentes 1–7; rutas de ElementoNavegacion",
+      "respuestas": [
+        "Para {nombre}, entra a [crear la solicitud]({crear}). Antes revisa el [calendario]({calendario}), que muestra lo reservado y los horarios libres. Tu solicitud queda pendiente hasta que el servicio la aprueba; te avisamos cuando cambia de estado. {detalle}",
+        "Se pide en [{nombre}]({crear}). Mira primero el [calendario]({calendario}) para elegir un horario libre. Queda pendiente hasta que el servicio la aprueba. {detalle}",
+        "Revisa el [calendario]({calendario}) y luego llena la [solicitud]({crear}). El servicio la aprueba y te avisamos por correo y en la plataforma. {detalle}"
+      ]
+    },
+    "estacionamiento": {
+      "proposito": "Sticker o tarjeta de estacionamiento y la pluma.",
+      "fuente": "Preguntas frecuentes 19–22",
+      "respuestas": [
+        "El sticker se pide en [Crear Solicitud de Sticker o Tarjeta de Estacionamiento]({crear}) con los datos de tu vehículo; cada placa solo puede tener un sticker vigente. Puedes entrar cuando el servicio aprueba tu solicitud y te entrega el sticker.",
+        "Necesitas los datos de tu vehículo para la [solicitud]({crear}); una placa, un sticker vigente. Si la pluma no te deja entrar o salir, puede que tu sticker haya quedado marcado como dentro: el servicio puede corregirlo, acércate a él.",
+        "Pídelo en [la solicitud de sticker]({crear}). Te avisamos con «Solicitud Aprobada» cuando ya puedes entrar. Las plumas registran cada entrada y salida; si una no te deja pasar, acércate al servicio."
+      ]
+    },
+    "vehiculo": {
+      "proposito": "Apartar un vehículo del instituto.",
+      "fuente": "Preguntas frecuentes 23–26",
+      "respuestas": [
+        "Se aparta en [Crear Solicitud de Apartado de Vehículo]({crear}), de 3 a 30 días antes de la salida y por 15 días como máximo. Necesitas una licencia de manejo del tipo que pide el vehículo; el servicio te asigna uno libre de tu grupo.",
+        "Pide el vehículo entre 3 y 30 días antes de salir, por hasta 15 días, en [la solicitud]({crear}). El servicio registra la entrega antes de tu salida y, al regreso, el kilometraje final y el estado del vehículo.",
+        "Necesitas licencia de manejo del tipo que pide el vehículo. La [solicitud]({crear}) se hace de 3 a 30 días antes, por máximo 15 días. Te recordamos tu apartado 7 días y 1 día antes."
+      ]
+    },
+    "soporte_computo": {
+      "proposito": "Pedir apoyo de la Unidad de Cómputo (equipo, programas, fallas).",
+      "fuente": "Preguntas frecuentes 11–13",
+      "respuestas": [
+        "Pide apoyo en [Crear Solicitud de Servicio de Cómputo]({crear}). El servicio asigna a una o más personas técnicas y te avisa; al terminar, la finalizan con una nota de lo que se hizo.",
+        "Para fallas de tu equipo o programas, llena la [solicitud de servicio de cómputo]({crear}). Si eres asistente de alguien, puedes pedirla a su nombre y los avisos les llegan a las dos personas.",
+        "Se reporta en [la solicitud de cómputo]({crear}). Te avisamos cuando se asigna a una persona técnica y cuando se finaliza."
+      ]
+    },
+    "mantenimiento": {
+      "proposito": "Reportar algo descompuesto en las instalaciones.",
+      "fuente": "Preguntas frecuentes 14–15",
+      "respuestas": [
+        "Repórtalo en [Crear Solicitud de Mantenimiento]({crear}). Tu solicitud recibe un folio; el servicio la autoriza, asigna a quien hará el trabajo y la finaliza con una nota. Te avisamos en cada paso.",
+        "Para fugas, puertas, luz y demás, usa la [solicitud de mantenimiento]({crear}). Recibe un folio y te avisamos cuando la autorizan, la asignan y la finalizan.",
+        "Se pide en [la solicitud de mantenimiento]({crear}). El servicio la autoriza, la asigna y, al terminar, la finaliza con una nota."
+      ]
+    },
+    "pantallas": {
+      "proposito": "Publicar imágenes o videos en las pantallas del instituto.",
+      "fuente": "Preguntas frecuentes 16–18",
+      "respuestas": [
+        "Pide la publicación en [Crear Solicitud de Publicación en Pantalla]({crear}). Se aceptan imágenes o video MP4, de hasta 100 MB cada uno, que subes a la carpeta de tu solicitud.",
+        "Las pantallas aceptan imágenes o MP4 de hasta 100 MB cada archivo. Se publica cuando el servicio aprueba tu [solicitud]({crear}), y para eso necesita tus archivos en la carpeta y que el periodo no haya terminado.",
+        "Sube imágenes o video MP4 (hasta 100 MB por archivo) a la carpeta de tu [solicitud]({crear}). Al terminar el periodo, el servicio la retira de las pantallas."
+      ]
+    },
+    "licencias_consejo": {
+      "proposito": "Licencias con goce de sueldo, comisiones menores y otros trámites de Consejo Interno.",
+      "fuente": "Preguntas frecuentes 32–43 (Consejo Interno)",
+      "respuestas": [
+        "Las licencias y comisiones se piden en [{nombre}]({crear}). Tienes 45 días de licencia por año calendario: se descuentan al aprobarse y se devuelven si cancelas antes de su inicio.",
+        "Tienes 45 días de licencia por año calendario. Puedes cancelar hasta el día anterior al inicio del evento. Mientras tengas una solicitud aprobada cuyo evento ya pasó y no esté finalizada, sube sus documentos posteriores para que la administración la finalice; hasta entonces no puedes pedir otro trámite de Consejo.",
+        "Se solicitan en [{nombre}]({crear}). Si hay que corregir una solicitud, se cancela y se registra una nueva con los datos corregidos, con su propia carpeta y una copia de tus documentos."
+      ]
+    },
+    "estado_solicitud": {
+      "proposito": "Dónde ver el estado de una solicitud; usa el servicio del contexto o lo pregunta.",
+      "fuente": "Preguntas frecuentes 1, 38 y 40; rutas «Mis …» de ElementoNavegacion",
+      "respuestas": [
+        "Su estado está en [{mis_nombre}]({mis}). Te avisamos cada vez que cambia.",
+        "Revísala en [{mis_nombre}]({mis}); ahí ves si está pendiente, aprobada o denegada. Además te avisamos por correo y en la plataforma cuando cambia.",
+        "Entra a [{mis_nombre}]({mis}). Cada cambio de estado también te llega como aviso."
+      ]
+    },
+    "cancelar_solicitud": {
+      "proposito": "Cómo y hasta cuándo cancelar; la regla depende del servicio del contexto.",
+      "fuente": "Preguntas frecuentes 3, 6, 12, 15, 18, 22, 26 y 33",
+      "respuestas": [
+        "{cancelar} Está en [{mis_nombre}]({mis}).",
+        "En {nombre}: {cancelar} Hazlo desde [{mis_nombre}]({mis}).",
+        "{cancelar} Búscala en [{mis_nombre}]({mis})."
+      ]
+    },
+    "notificaciones": {
+      "proposito": "Avisos que no llegan o dónde verlos.",
+      "fuente": "app/(protected)/notificaciones (página y bell-controls.tsx); pregunta frecuente 1",
+      "respuestas": [
+        "Los avisos de la plataforma quedan en [Notificaciones del Sistema](/notificaciones), además del correo. Ahí puedes marcarlos como leídos y activar los avisos push en este navegador.",
+        "Además del correo, cada aviso queda en [Notificaciones del Sistema](/notificaciones). Si quieres que te lleguen al navegador, activa ahí «Avisos push en este navegador».",
+        "Revisa [Notificaciones del Sistema](/notificaciones): ahí están tus avisos de la plataforma, puedes marcarlos como leídos y activar los avisos push."
+      ]
+    },
+    "codigo_acceso": {
+      "proposito": "El código de las puertas con lector biométrico.",
+      "fuente": "components/servicios/accesos/credencial (tarjeta.tsx y sheets.tsx); pregunta frecuente 4",
+      "respuestas": [
+        "Tu código está en [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial), con tu número de usuario y tu forma de entrar (rostro y código, o solo código). Es un solo código para todas tus puertas.",
+        "En [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial) puedes cambiarlo: son 4 dígitos, o déjalo vacío y la plataforma genera uno. Al cambiarlo, el anterior deja de servir.",
+        "Consúltalo en [Mi Código de Acceso](/igef/tecnica/computo/accesos/credencial). La credencial se genera sola al crear tu cuenta; si no aparece, avisa a la Unidad de Cómputo."
       ]
     }
   },
   "preguntas": {
-    "tipo_conexion": [
-      "¿Te conectas por wifi o por cable?",
-      "¿Tu equipo usa wifi o cable de red?",
-      "Para orientarte: ¿es por wifi o por cable?"
+    "servicio_espacio": [
+      "¿Quieres un auditorio o un aula?",
+      "¿Es auditorio o aula?",
+      "Para darte el enlace correcto: ¿auditorio o aula?"
     ],
-    "detecta_redes": [
-      "¿Ves la red del instituto en la lista de redes inalámbricas?",
-      "¿Tu equipo sí muestra la red en la lista de redes disponibles?",
-      "Una pregunta: ¿la red aparece en tu lista de wifi?"
+    "servicio": [
+      "¿De qué servicio? Por ejemplo: aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias.",
+      "¿Qué servicio es: aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias?",
+      "Dime el servicio (aula, auditorio, estacionamiento, vehículo, cómputo, mantenimiento, pantallas o licencias) y te digo dónde."
     ],
-    "mensaje_error": [
-      "¿Te aparece algún mensaje de error al conectar? Escríbelo tal cual (o dime «no»).",
-      "Si sale un mensaje de error, cópialo aquí; si no sale nada, responde «no».",
-      "¿Qué mensaje te muestra el equipo cuando falla? Si no muestra ninguno, dime «no»."
+    "sesion_pendiente": [
+      "¿Te aparece la ventana «Completa tu perfil» o que tu cuenta está pendiente?",
+      "Primero: ¿te sale que tu cuenta está pendiente o te pide completar tu perfil?",
+      "¿Ves un aviso de cuenta pendiente o el formulario «Completa tu perfil»?"
     ],
-    "ya_reinicio": [
-      "¿Ya reiniciaste tu equipo y te volviste a conectar?",
-      "Primero: ¿ya apagaste y encendiste tu equipo?",
-      "¿Ya probaste reiniciar el equipo?"
+    "sesion_correo": [
+      "¿Estás entrando con tu correo institucional?",
+      "¿La cuenta con la que entras es tu correo institucional?",
+      "¿Usas tu correo institucional para entrar?"
     ],
-    "resuelto": [
-      "¿Con eso quedó?",
-      "Pruébalo y dime: ¿ya funciona?",
-      "¿Se resolvió?"
+    "sesion_eliminada": [
+      "¿Te sale el mensaje «Tu cuenta ya no tiene acceso»?",
+      "¿Aparece «Tu cuenta ya no tiene acceso» al intentar entrar?",
+      "Última pregunta: ¿ves el mensaje «Tu cuenta ya no tiene acceso»?"
+    ],
+    "tema": [
+      "¿Qué quieres saber de {nombre}: cómo pedirlo, ver su estado o cancelarlo?",
+      "Sobre {nombre}, ¿quieres solicitarlo, ver cómo va o cancelarlo?",
+      "¿Te interesa pedir {nombre}, revisar su estado o cancelarlo?"
     ]
   },
   "sistema": {
     "fallback": [
-      "No entendí bien. ¿Me lo describes de otra forma? Por ejemplo: «no me conecta el wifi» o «el internet está lento».",
-      "No estoy seguro de qué problema es. ¿Puedes darme más detalle?",
-      "Perdón, no lo entendí. Dime qué falla: wifi, cable, internet, impresora…"
+      "No entendí bien. ¿Me lo dices de otra forma? Por ejemplo: «quiero reservar un aula» o «¿cómo cancelo mi solicitud?».",
+      "No estoy seguro de qué necesitas. ¿Puedes darme más detalle?",
+      "Perdón, no lo entendí. Dime qué servicio de PSI te interesa."
     ],
     "aclaracion": [
-      "No estoy seguro: ¿tu problema es {opcion_a} o {opcion_b}?",
-      "Puede ser dos cosas: {opcion_a}, o {opcion_b}. ¿Cuál se parece más?",
+      "No estoy seguro: ¿tu duda es sobre {opcion_a} o sobre {opcion_b}?",
+      "Puede ser dos cosas: {opcion_a}, o {opcion_b}. ¿Cuál es?",
       "Para no adivinar: ¿se trata de {opcion_a} o de {opcion_b}?"
     ],
-    "escalar": [
-      "Entonces conviene que lo revise el personal de cómputo: {solicitud}. Menciona lo que ya probaste.",
-      "Ya agotamos los pasos básicos. {solicitud_mayuscula} y un técnico lo revisará.",
-      "Hasta aquí llego yo. Para que lo atiendan en persona, {solicitud}."
+    "sesion_correo_no": [
+      "Solo se pueden crear cuentas con un correo institucional. Entra con el tuyo.",
+      "PSI solo acepta correos institucionales: con uno personal la entrada se deniega. Usa tu correo institucional.",
+      "Ahí está la causa: las cuentas solo se crean con correo institucional. Vuelve a entrar con él."
     ],
-    "resuelto_si": [
-      "¡Excelente! Me alegra que quedara.",
-      "¡Bien! Si vuelve a fallar, aquí estoy.",
-      "Perfecto, problema resuelto."
+    "sesion_eliminada_si": [
+      "Ese mensaje aparece cuando la cuenta ya no tiene acceso a la plataforma. Solo la administración de la plataforma puede revisarlo.",
+      "Tu cuenta perdió el acceso; eso solo lo puede revisar la administración de la plataforma.",
+      "Con ese mensaje, la cuenta no tiene acceso. Acude a la administración de la plataforma."
     ],
-    "resuelto_hecho": [
-      "Va. ¿Y ya funciona?",
-      "Bien. Después de eso, ¿ya tienes conexión?",
-      "Ok. ¿Quedó resuelto?"
-    ],
-    "reiniciar_primero": [
-      "Hazlo primero: muchas fallas se corrigen así. Cuando lo hagas, dime «ya».",
-      "Reinicia el equipo y vuelve a conectarte; avísame cuando esté.",
-      "Prueba reiniciar y me dices cómo te fue."
-    ],
-    "pasos_lento": [
-      "Siguientes pasos:\n1. Cierra programas que descarguen o sincronicen (nubes, actualizaciones).\n2. Si estás por wifi, acércate al punto de acceso o prueba por cable.\n3. Mide la velocidad en otra página para comparar.",
-      "Entonces:\n1. Pausa descargas y sincronizaciones.\n2. Prueba en otra zona o por cable.\n3. Revisa si a tus compañeros también les va lento (sería la red del área).",
-      "Ok:\n1. Revisa que nada esté descargando en segundo plano.\n2. Cambia de wifi a cable si puedes.\n3. Prueba con otro dispositivo para comparar."
-    ],
-    "pasos_ip": [
-      "Renovemos tu IP:\n1. En Windows abre una terminal y ejecuta `ipconfig /release` y luego `ipconfig /renew`.\n2. Si tienes una IP fija escrita a mano, cámbiala a automática.\n3. Desconéctate y vuelve a conectarte.",
-      "Prueba:\n1. Configura la IP en automático (DHCP).\n2. Ejecuta `ipconfig /renew` en Windows o apaga y enciende la red en Mac/Linux.\n3. Si el conflicto sigue, otro equipo podría tener tu misma IP fija.",
-      "Siguientes pasos:\n1. Quita cualquier IP fija.\n2. Renueva la dirección (`ipconfig /release` y `/renew`).\n3. Reconéctate a la red."
-    ],
-    "sin_error": [
-      "Sin mensaje de error, lo más probable es la señal o el registro del equipo.",
-      "Ok, sin mensaje.",
-      "Entendido, no hay mensaje."
-    ],
-    "con_error": [
-      "Gracias. Por el mensaje «{mensaje_error}», parece {descripcion}.",
-      "Con ese mensaje («{mensaje_error}») lo más probable es {descripcion}.",
-      "El texto «{mensaje_error}» indica {descripcion}."
-    ],
-    "error_anotado": [
-      "Gracias, anoté el mensaje por si hay que pasarlo a un técnico.",
-      "Ok, guardo ese mensaje para el reporte.",
-      "Anotado. Ese texto le servirá al técnico si hace falta."
+    "sesion_sin_causa": [
+      "Con lo que sé no encuentro la causa. Pide ayuda a la administración de la plataforma.",
+      "No es ninguno de los casos que conozco. La administración de la plataforma puede revisar tu cuenta.",
+      "Ya descarté lo que sé revisar. Acude a la administración de la plataforma."
     ],
     "vacio": [
-      "No escribiste nada. ¿Qué problema tienes con la red?",
-      "Escribe tu problema y te ayudo.",
-      "Estoy aquí: cuéntame qué falla."
+      "No escribiste nada. ¿Qué duda tienes de PSI?",
+      "Escribe tu pregunta y te ayudo.",
+      "Estoy aquí: cuéntame qué necesitas."
     ]
   },
   "descripciones": {
-    "sin_internet": "que no tienes internet",
-    "wifi_no_conecta": "que ves el wifi pero no conecta",
-    "wifi_no_aparece": "que no aparece la red wifi",
-    "internet_lento": "que el internet está lento",
-    "ip_conflicto_dhcp": "un problema de dirección IP",
-    "dns_falla": "una falla de DNS (nombres de sitios)",
-    "ethernet_no_funciona": "que falla la conexión por cable",
-    "contrasena_wifi": "un problema de contraseña o acceso a la red",
-    "impresora_red": "un problema con la impresora de red",
-    "saludo": "un saludo",
-    "despedida": "una despedida",
-    "reiniciar": "empezar de nuevo",
-    "fuera_de_dominio": "algo que no es de redes"
+    "cuenta_pendiente": "tu cuenta pendiente o tu perfil",
+    "iniciar_sesion": "no poder entrar a PSI",
+    "reservar_espacio": "apartar un aula o auditorio",
+    "estacionamiento": "el sticker de estacionamiento",
+    "vehiculo": "apartar un vehículo",
+    "soporte_computo": "pedir soporte de cómputo",
+    "mantenimiento": "reportar mantenimiento",
+    "pantallas": "publicar en las pantallas",
+    "licencias_consejo": "licencias y trámites de Consejo",
+    "estado_solicitud": "ver el estado de una solicitud",
+    "cancelar_solicitud": "cancelar una solicitud",
+    "notificaciones": "tus avisos",
+    "codigo_acceso": "tu código de acceso"
   }
 }
