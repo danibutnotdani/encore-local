@@ -1,0 +1,326 @@
+texto,intencion
+hola,saludo
+buenos días,saludo
+buenas tardes,saludo
+buenas noches,saludo
+qué tal,saludo
+"hola, buen día",saludo
+"hey, ¿hay alguien ahí?",saludo
+saludos,saludo
+holi,saludo
+"buen día, necesito ayuda",saludo
+"hola, ¿me pueden apoyar?",saludo
+qué onda,saludo
+buenas,saludo
+hola soporte,saludo
+¿hola? ¿estás ahí?,saludo
+muy buenos días tenga usted,saludo
+hola asistente,saludo
+"buenas, una consulta",saludo
+¿cómo estás?,saludo
+"hola que tal, buenas tardes",saludo
+"oye, hola",saludo
+saludos cordiales,saludo
+"hola, ¿quién me atiende?",saludo
+"buenas tardes, joven",saludo
+holaa,saludo
+adiós,despedida
+"gracias, hasta luego",despedida
+nos vemos,despedida
+bye,despedida
+"muchas gracias, eso era todo",despedida
+"listo, ya quedó, gracias",despedida
+hasta mañana,despedida
+chao,despedida
+"me voy, gracias por la ayuda",despedida
+eso es todo por hoy,despedida
+"ya se resolvió, mil gracias",despedida
+gracias por tu tiempo,despedida
+hasta pronto,despedida
+que tengas buen día,despedida
+ok gracias bye,despedida
+"perfecto, ya funciona, gracias",despedida
+me retiro,despedida
+cuídate,despedida
+"gracias, ya no necesito nada más",despedida
+"fue todo, saludos",despedida
+"excelente, muchas gracias por el apoyo",despedida
+"ya me sirvió, adiós",despedida
+nos vemos luego,despedida
+hasta la próxima,despedida
+"gracias, ya está",despedida
+no tengo internet,sin_internet
+se cayó el internet,sin_internet
+no hay internet en mi oficina,sin_internet
+el internet no funciona,sin_internet
+no me abre ninguna página,sin_internet
+estoy conectado pero sin acceso a internet,sin_internet
+dice conectado sin internet,sin_internet
+no carga nada en el navegador,sin_internet
+desde la mañana no tengo conexión a internet,sin_internet
+se fue la red en todo el piso,sin_internet
+mi computadora no tiene internet,sin_internet
+no puedo navegar,sin_internet
+no sale a internet la compu,sin_internet
+me aparece sin conexión,sin_internet
+el ícono de red tiene un signo de admiración amarillo,sin_internet
+no puedo entrar a ningún sitio,sin_internet
+se quedó sin internet el laboratorio,sin_internet
+no tengo acceso a la red,sin_internet
+"mi laptop dice sin internet, protegida",sin_internet
+no jala el internet,sin_internet
+el internet está caído,sin_internet
+no puedo conectarme a internet,sin_internet
+perdí la conexión a internet,sin_internet
+ya reinicié el módem y sigo sin internet,sin_internet
+no hay servicio de internet en el edificio,sin_internet
+veo la red inalámbrica pero no me deja conectarme,wifi_no_conecta
+el wifi no conecta,wifi_no_conecta
+intento conectarme al wifi y falla,wifi_no_conecta
+me sale que no se puede conectar a esta red,wifi_no_conecta
+la red wifi aparece pero no conecta,wifi_no_conecta
+mi celular no se conecta al wifi,wifi_no_conecta
+se queda conectando y nunca entra al wifi,wifi_no_conecta
+la laptop no se conecta a la red inalámbrica,wifi_no_conecta
+el wifi me rechaza,wifi_no_conecta
+no puedo enlazarme a la red inalámbrica,wifi_no_conecta
+selecciono la red y después de un rato dice que no se pudo conectar,wifi_no_conecta
+el wifi se desconecta a cada rato,wifi_no_conecta
+cada cinco minutos se me cae el wifi,wifi_no_conecta
+la tableta no logra conectarse al wifi,wifi_no_conecta
+mi teléfono no entra a la red inalámbrica,wifi_no_conecta
+no conecta la wireless,wifi_no_conecta
+el wi-fi no me deja entrar,wifi_no_conecta
+dice error al conectar con la red inalámbrica,wifi_no_conecta
+intenté conectarme a la red del instituto y no pude,wifi_no_conecta
+el wifi no me acepta,wifi_no_conecta
+no me conecta el wifi en el salón,wifi_no_conecta
+el internet inalámbrico no conecta en mi compu,wifi_no_conecta
+mi mac no se une a la red wifi,wifi_no_conecta
+no logro conectar a la wifi,wifi_no_conecta
+se queda pensando al conectar al wifi,wifi_no_conecta
+no aparece la red wifi,wifi_no_aparece
+no veo la red del instituto en la lista,wifi_no_aparece
+mi laptop no detecta ninguna red inalámbrica,wifi_no_aparece
+no encuentra redes wifi,wifi_no_aparece
+la red no sale en la lista de redes disponibles,wifi_no_aparece
+no me aparece ninguna red,wifi_no_aparece
+desapareció la red inalámbrica,wifi_no_aparece
+el celular no ve el wifi,wifi_no_aparece
+no detecta el wifi,wifi_no_aparece
+en la lista de redes no está la del instituto,wifi_no_aparece
+no hay redes disponibles,wifi_no_aparece
+mi computadora no muestra redes inalámbricas,wifi_no_aparece
+la red wifi no se ve en mi salón,wifi_no_aparece
+busco la red y no la encuentro,wifi_no_aparece
+el wifi no sale,wifi_no_aparece
+no se detecta ninguna señal inalámbrica,wifi_no_aparece
+mi tableta no encuentra la red,wifi_no_aparece
+dejó de aparecer la red en mi oficina,wifi_no_aparece
+no figura la red wifi en las opciones,wifi_no_aparece
+no me salen las redes,wifi_no_aparece
+el adaptador inalámbrico no ve nada,wifi_no_aparece
+la red del edificio no aparece,wifi_no_aparece
+no aparece el nombre de la red,wifi_no_aparece
+solo veo redes de otros lugares pero no la nuestra,wifi_no_aparece
+no hay señal wifi en el aula,wifi_no_aparece
+el internet está muy lento,internet_lento
+la conexión va lentísima,internet_lento
+las páginas tardan mucho en cargar,internet_lento
+el internet está lento,internet_lento
+los videos se traban,internet_lento
+la red anda bien lenta hoy,internet_lento
+se tarda años en abrir el correo,internet_lento
+la descarga va muy despacio,internet_lento
+el wifi está lento,internet_lento
+las videollamadas se cortan y se pixelean,internet_lento
+el internet va a pasos de tortuga,internet_lento
+tarda demasiado en cargar cualquier sitio,internet_lento
+la conexión está muy pesada,internet_lento
+la velocidad de internet es muy baja,internet_lento
+el zoom se congela todo el tiempo,internet_lento
+subir archivos tarda muchísimo,internet_lento
+el internet anda lento en la tarde,internet_lento
+está lentísima la red,internet_lento
+las páginas cargan a medias,internet_lento
+el internet va lento desde ayer,internet_lento
+se traba la conexión a cada rato,internet_lento
+tengo muy poca velocidad,internet_lento
+la red está saturada,internet_lento
+el ping está altísimo,internet_lento
+mi conexión es muy lenta,internet_lento
+me sale conflicto de dirección ip,ip_conflicto_dhcp
+windows detectó un conflicto de ip,ip_conflicto_dhcp
+mi computadora no obtiene dirección ip,ip_conflicto_dhcp
+tengo una ip que empieza con 169.254,ip_conflicto_dhcp
+no me asigna ip el dhcp,ip_conflicto_dhcp
+dice que otra computadora tiene mi misma ip,ip_conflicto_dhcp
+la ip está duplicada en la red,ip_conflicto_dhcp
+se queda en obteniendo dirección ip,ip_conflicto_dhcp
+no recibo ip automática,ip_conflicto_dhcp
+el dhcp no responde,ip_conflicto_dhcp
+mi equipo tiene ip autoasignada,ip_conflicto_dhcp
+aparece dirección ip no válida,ip_conflicto_dhcp
+me dio una ip rara,ip_conflicto_dhcp
+la tarjeta de red no tiene ip,ip_conflicto_dhcp
+hay un conflicto de direcciones en la red,ip_conflicto_dhcp
+no se configura la ip automáticamente,ip_conflicto_dhcp
+ipconfig muestra 0.0.0.0,ip_conflicto_dhcp
+tengo puesta una ip fija y no funciona,ip_conflicto_dhcp
+no me da dirección el servidor dhcp,ip_conflicto_dhcp
+error de configuración ip,ip_conflicto_dhcp
+dos equipos con la misma dirección ip,ip_conflicto_dhcp
+cómo renuevo mi ip,ip_conflicto_dhcp
+la ip que me tocó no sirve,ip_conflicto_dhcp
+mi ip cambió y ya no conecto,ip_conflicto_dhcp
+no tengo una configuración ip válida,ip_conflicto_dhcp
+no se pudo encontrar la dirección dns del servidor,dns_falla
+error dns_probe_finished_nxdomain,dns_falla
+el servidor dns no responde,dns_falla
+abre con la ip pero no con el nombre,dns_falla
+las páginas no resuelven,dns_falla
+el navegador dice que no encuentra el host,dns_falla
+falla la resolución de nombres,dns_falla
+me sale err_name_not_resolved,dns_falla
+el dns no funciona,dns_falla
+ping a la ip responde pero a google no,dns_falla
+no se resuelven los dominios,dns_falla
+dice servidor dns no disponible,dns_falla
+"la página dice que no se encuentra el sitio, pero sí hay conexión",dns_falla
+puedo hacer ping pero no abrir páginas por nombre,dns_falla
+nslookup no responde,dns_falla
+el dns está fallando,dns_falla
+error de dns en el navegador,dns_falla
+no resuelve nombres de dominio,dns_falla
+quiero cambiar los dns,dns_falla
+qué dns debo poner,dns_falla
+sale no se puede acceder a este sitio por dns,dns_falla
+dns_probe_possible,dns_falla
+los nombres de los sitios no se traducen a ip,dns_falla
+me falla el dns del instituto,dns_falla
+mi equipo no encuentra los servidores dns,dns_falla
+el cable de red no funciona,ethernet_no_funciona
+conecté el cable y no hay internet,ethernet_no_funciona
+el puerto de red de la pared no sirve,ethernet_no_funciona
+dice cable de red desconectado,ethernet_no_funciona
+no prenden los foquitos del puerto ethernet,ethernet_no_funciona
+la conexión por cable no jala,ethernet_no_funciona
+el nodo de mi oficina no funciona,ethernet_no_funciona
+mi computadora no reconoce el cable ethernet,ethernet_no_funciona
+conexión alámbrica sin acceso,ethernet_no_funciona
+el ethernet no funciona,ethernet_no_funciona
+el cable está conectado pero dice red no identificada,ethernet_no_funciona
+la toma de red está dañada,ethernet_no_funciona
+el cable de red está roto,ethernet_no_funciona
+no funciona la red cableada,ethernet_no_funciona
+la computadora de escritorio no tiene red por cable,ethernet_no_funciona
+desconecté el cable y ya no conecta,ethernet_no_funciona
+el puerto rj45 está flojo,ethernet_no_funciona
+la red por cable no responde,ethernet_no_funciona
+el switch no da conexión,ethernet_no_funciona
+conecto el cable y no pasa nada,ethernet_no_funciona
+la luz del puerto de red no enciende,ethernet_no_funciona
+el ethernet dice sin conexión,ethernet_no_funciona
+el nodo de red está muerto,ethernet_no_funciona
+no tengo red alámbrica,ethernet_no_funciona
+mi pc no agarra el cable de red,ethernet_no_funciona
+cuál es la contraseña del wifi,contrasena_wifi
+me puedes dar la clave de la red,contrasena_wifi
+olvidé la contraseña del wifi,contrasena_wifi
+dice contraseña incorrecta al conectarme,contrasena_wifi
+qué usuario y contraseña uso para el wifi,contrasena_wifi
+cómo obtengo acceso a la red inalámbrica,contrasena_wifi
+necesito la clave del internet,contrasena_wifi
+me pide usuario y contraseña la red,contrasena_wifi
+mi contraseña de red ya no sirve,contrasena_wifi
+cambié mi contraseña y ya no entra al wifi,contrasena_wifi
+cómo me registro en la red wifi,contrasena_wifi
+la red pide credenciales,contrasena_wifi
+quiero la contraseña de la red,contrasena_wifi
+me rechaza la clave,contrasena_wifi
+cuál es el password del wifi,contrasena_wifi
+no sé con qué cuenta entrar a la red,contrasena_wifi
+cómo doy de alta mi celular en la red,contrasena_wifi
+dónde consigo mi acceso a la red inalámbrica,contrasena_wifi
+me piden un certificado al conectarme,contrasena_wifi
+la contraseña del internet no funciona,contrasena_wifi
+necesito restablecer mi contraseña de red,contrasena_wifi
+me puedes pasar el pass de la red,contrasena_wifi
+expiró mi contraseña de la red,contrasena_wifi
+qué credenciales necesito para el wifi,contrasena_wifi
+autenticación fallida en la red inalámbrica,contrasena_wifi
+no puedo imprimir,impresora_red
+la impresora de red no aparece,impresora_red
+mi computadora no encuentra la impresora,impresora_red
+mando a imprimir y no sale nada,impresora_red
+la impresora dice sin conexión,impresora_red
+cómo agrego la impresora compartida,impresora_red
+la impresora no está en la red,impresora_red
+los documentos se quedan en la cola de impresión,impresora_red
+no detecta la impresora del piso,impresora_red
+la multifuncional no responde en la red,impresora_red
+quiero instalar la impresora de la oficina,impresora_red
+error al imprimir,impresora_red
+la impresora no responde,impresora_red
+cómo me conecto a la impresora,impresora_red
+no imprime desde la laptop,impresora_red
+la impresora aparece desconectada,impresora_red
+no encuentro la impresora en la lista,impresora_red
+se atoró la cola de impresión,impresora_red
+el escáner de red no envía,impresora_red
+la impresora del pasillo no imprime,impresora_red
+falla la impresión en red,impresora_red
+necesito la ip de la impresora,impresora_red
+la copiadora no recibe trabajos,impresora_red
+no sale mi impresión,impresora_red
+la impresora sale como error,impresora_red
+reiniciar,reiniciar
+empecemos de nuevo,reiniciar
+borra todo y empieza otra vez,reiniciar
+reinicia la conversación,reiniciar
+quiero empezar desde cero,reiniciar
+olvida lo anterior,reiniciar
+nueva conversación,reiniciar
+tengo otro problema distinto,reiniciar
+volver a empezar,reiniciar
+resetea el chat,reiniciar
+comenzar de nuevo,reiniciar
+limpia la conversación,reiniciar
+empezar otra vez,reiniciar
+cancela y empieza de nuevo,reiniciar
+"olvídalo, vamos de cero",reiniciar
+reinicio,reiniciar
+quiero hacer otra consulta desde el principio,reiniciar
+borrar historial,reiniciar
+regresa al inicio,reiniciar
+mejor empecemos otra vez,reiniciar
+"deja eso, es otra cosa",reiniciar
+cancelar,reiniciar
+volvamos al principio,reiniciar
+reset,reiniciar
+inicia de nuevo la plática,reiniciar
+cuál es el horario de la biblioteca,fuera_de_dominio
+quiero reservar un auditorio,fuera_de_dominio
+cuánto cuesta la inscripción,fuera_de_dominio
+me recomiendas una película,fuera_de_dominio
+cómo está el clima hoy,fuera_de_dominio
+dónde está la cafetería,fuera_de_dominio
+quién ganó el partido,fuera_de_dominio
+necesito una constancia de estudios,fuera_de_dominio
+mi computadora no prende,fuera_de_dominio
+la pantalla de mi laptop está rota,fuera_de_dominio
+cómo instalo office,fuera_de_dominio
+cuéntame un chiste,fuera_de_dominio
+qué hora es,fuera_de_dominio
+quiero solicitar vacaciones,fuera_de_dominio
+cómo saco mi credencial,fuera_de_dominio
+el proyector del salón no enciende,fuera_de_dominio
+cuándo son las inscripciones,fuera_de_dominio
+cómo hago una tabla en excel,fuera_de_dominio
+dónde dejo mi coche en el estacionamiento,fuera_de_dominio
+quiero pedir un vehículo oficial,fuera_de_dominio
+se me olvidó la contraseña del correo,fuera_de_dominio
+mi mouse no funciona,fuera_de_dominio
+cuál es la capital de francia,fuera_de_dominio
+recomiéndame un restaurante cerca,fuera_de_dominio
+cómo cambio mi foto de perfil,fuera_de_dominio

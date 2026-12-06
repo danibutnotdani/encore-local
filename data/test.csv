@@ -1,0 +1,66 @@
+texto,intencion
+hey que tal,saludo
+"buenos días, tengo una duda",saludo
+holaaa ¿alguien me atiende?,saludo
+"qué tal, buenas tardes",saludo
+"saludos, ¿me ayudas?",saludo
+"listo, muchas gracias, hasta luego",despedida
+"bueno, me despido",despedida
+"gracias, nos vemos mañana",despedida
+"ya quedó todo, bye",despedida
+adiós y gracias,despedida
+no tengo nada de internet en mi cubículo,sin_internet
+se fue el internet en toda la oficina,sin_internet
+la compu dice que no hay acceso a internet,sin_internet
+ningún sitio me abre,sin_internet
+no hay conexion a internet desde hace rato,sin_internet
+aparece el wifi pero no logro entrar,wifi_no_conecta
+mi laptop no se puede conectar a la red inalambrica,wifi_no_conecta
+le doy conectar al wifi y marca error,wifi_no_conecta
+el celular intenta unirse al wifi y no puede,wifi_no_conecta
+la red inalámbrica sí sale pero no me conecta,wifi_no_conecta
+no me sale la red wifi en la lista,wifi_no_aparece
+mi celular no encuentra ninguna red,wifi_no_aparece
+la red del instituto ya no aparece,wifi_no_aparece
+no se ven redes inalambricas,wifi_no_aparece
+la laptop no detecta redes,wifi_no_aparece
+el internet va lentisimo,internet_lento
+tarda muchísimo en abrir cualquier página,internet_lento
+la conexión está bien lenta en el laboratorio,internet_lento
+se corta la videollamada por lo lento,internet_lento
+la velocidad está por los suelos,internet_lento
+me aparece que hay un conflicto de ip,ip_conflicto_dhcp
+mi ip es 169.254 algo,ip_conflicto_dhcp
+el dhcp no me asigna dirección,ip_conflicto_dhcp
+otro equipo usa mi misma dirección ip,ip_conflicto_dhcp
+no obtengo una ip válida,ip_conflicto_dhcp
+el navegador dice dns_probe_finished_no_internet,dns_falla
+puedo hacer ping a una ip pero no a una página,dns_falla
+falla el dns,dns_falla
+sale err name not resolved,dns_falla
+no resuelve los nombres de las páginas,dns_falla
+el cable de red no sirve en mi escritorio,ethernet_no_funciona
+el puerto de la pared no da red,ethernet_no_funciona
+dice cable desconectado aunque está puesto,ethernet_no_funciona
+la red por cable no funciona,ethernet_no_funciona
+no encienden las luces del puerto de red,ethernet_no_funciona
+cuál es la clave del wifi,contrasena_wifi
+no me acuerdo de la contraseña de la red,contrasena_wifi
+me dice contraseña incorrecta en el wifi,contrasena_wifi
+qué credenciales uso para la red inalámbrica,contrasena_wifi
+"necesito acceso a la red wifi, ¿cómo lo pido?",contrasena_wifi
+la impresora no imprime nada,impresora_red
+no encuentro la impresora de la oficina,impresora_red
+la impresora sale fuera de línea,impresora_red
+cómo instalo la impresora de red,impresora_red
+mis impresiones se quedan atoradas en la cola,impresora_red
+vamos a empezar de nuevo,reiniciar
+reinicia todo,reiniciar
+borra la plática,reiniciar
+quiero comenzar otra vez,reiniciar
+olvida todo lo que te dije,reiniciar
+a qué hora cierra la biblioteca,fuera_de_dominio
+quiero un préstamo de libro,fuera_de_dominio
+cómo me inscribo al semestre,fuera_de_dominio
+qué día es hoy,fuera_de_dominio
+la computadora no enciende,fuera_de_dominio
