@@ -9,7 +9,10 @@ soporte de red (saludo, despedida, reinicio, fuera de dominio): quien llama deci
 hacer con él. El estado de cada conversación vive en memoria y expira tras unos minutos
 sin mensajes, porque el contexto solo importa durante unos cuantos turnos.
 
-Solo usa la biblioteca estándar. Uso:  python -m app.servidor   (puerto en PUERTO, 8000 por omisión)
+El estado en memoria exige UNA sola instancia: dos copias no compartirían las conversaciones.
+
+Solo usa la biblioteca estándar. Uso:  python -m app.servidor
+Variables: PUERTO (8000 por omisión), ESCUCHAR (0.0.0.0 por omisión), ENLACE_SOLICITUD (opcional).
 """
 
 import json
@@ -88,8 +91,10 @@ class Manejador(BaseHTTPRequestHandler):
 
 def main() -> None:
     puerto = int(os.environ.get("PUERTO", "8000"))
-    print(f"Soporte de red escuchando en el puerto {puerto}", flush=True)
-    ThreadingHTTPServer(("0.0.0.0", puerto), Manejador).serve_forever()
+    # Con la red del anfitrión conviene escuchar solo en una IP interna, no en todas.
+    direccion = os.environ.get("ESCUCHAR", "0.0.0.0")
+    print(f"Soporte de red escuchando en {direccion}:{puerto}", flush=True)
+    ThreadingHTTPServer((direccion, puerto), Manejador).serve_forever()
 
 
 if __name__ == "__main__":

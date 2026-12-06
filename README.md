@@ -67,7 +67,7 @@ docker build -t chatbot-soporte .
 docker run -p 8000:8000 chatbot-soporte
 ```
 
-La variable opcional `ENLACE_SOLICITUD` (una URL) convierte la sugerencia «abre una solicitud de soporte» en un enlace.
+Variables: `PUERTO` (8000), `ESCUCHAR` (dirección de escucha, `0.0.0.0`) y la opcional `ENLACE_SOLICITUD` (una URL), que convierte la sugerencia «abre una solicitud de soporte» en un enlace. Como el estado vive en memoria, el servicio debe correr en una sola instancia.
 
 ## Resultados
 
