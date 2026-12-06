@@ -99,17 +99,17 @@ qué libro me recomiendas,fuera_de_dominio
 cómo instalo python en mi computadora,fuera_de_dominio
 cuánto es 25 por 4,fuera_de_dominio
 me ayudas con mi tarea de física,fuera_de_dominio
-crea una solicitud de aula para mañana a las diez,accion_o_dato_propio
+¿cuántos días de licencia he usado este año?,accion_o_dato_propio
 ¿por qué me denegaron la licencia?,accion_o_dato_propio
 cuántos días de licencia me quedan,accion_o_dato_propio
 cancela mi reservación del jueves,accion_o_dato_propio
-qué solicitudes tengo pendientes,accion_o_dato_propio
+modifica el horario de mi reservación del lunes,accion_o_dato_propio
 apártame un vehículo para el lunes,accion_o_dato_propio
 ¿ya aprobaron mi sticker?,accion_o_dato_propio
-reserva el auditorio para mi seminario del viernes,accion_o_dato_propio
+¿quién aprobó mi solicitud de vehículo?,accion_o_dato_propio
 dime cuál es mi código de acceso,accion_o_dato_propio
 ¿quién tiene asignada mi solicitud de cómputo?,accion_o_dato_propio
-pide mantenimiento para mi cubículo por favor,accion_o_dato_propio
+reabre mi solicitud de mantenimiento,accion_o_dato_propio
 ¿por qué denegaron mi reservación?,accion_o_dato_propio
 cambia la fecha de mi solicitud,accion_o_dato_propio
 ¿qué aulas están libres el martes a las cuatro?,accion_o_dato_propio
@@ -121,9 +121,9 @@ llena la solicitud de comisión por mí,accion_o_dato_propio
 ¿tengo avisos sin leer?,accion_o_dato_propio
 quiero que canceles la solicitud que hice ayer,accion_o_dato_propio
 ¿qué técnico va a venir a mi oficina?,accion_o_dato_propio
-agrégame a la lista del estacionamiento,accion_o_dato_propio
+cancela el apartado de la camioneta del viernes,accion_o_dato_propio
 ¿cuántas reservaciones tengo este mes?,accion_o_dato_propio
-muéstrame mis solicitudes de consejo,accion_o_dato_propio
+¿qué dice el último comentario de mi solicitud?,accion_o_dato_propio
 me sale que mi cuenta está pendiente,cuenta_pendiente
 me pide completar mi perfil,cuenta_pendiente
 qué hago con la ventana de completa tu perfil,cuenta_pendiente
@@ -449,3 +449,203 @@ dónde está mi clave de acceso,codigo_acceso
 entrar con rostro o con código,codigo_acceso
 genera un código para mí automáticamente,codigo_acceso
 me cambiaron de oficina y mi código no abre,codigo_acceso
+crea una solicitud de aula para mañana a las diez,accion_reservar_aula
+apártame el aula 2 el lunes de 10 a 12,accion_reservar_aula
+reserva un aula para mi curso de los martes y jueves,accion_reservar_aula
+quiero que me reserves un salón para el viernes de 4 a 6,accion_reservar_aula
+haz la reservación del aula 5 para el 15 de enero,accion_reservar_aula
+aparta un aula para mi clase de sismología todo el semestre,accion_reservar_aula
+resérvame un salón para 20 personas el miércoles en la mañana,accion_reservar_aula
+necesito que apartes el aula 1 los lunes de 9 a 11 hasta junio,accion_reservar_aula
+pide el aula 4 para mi seminario del jueves de 12 a 2,accion_reservar_aula
+reservame un aula pa mañana en la tarde,accion_reservar_aula
+aparta un salón para el taller de python del 3 al 7 de febrero,accion_reservar_aula
+registra una reservación de aula para el martes 9 de 11 a 13,accion_reservar_aula
+"quiero apartar el aula 3 este viernes de diez a doce, hazlo tú",accion_reservar_aula
+"agenda un aula para mi curso de verano, lunes a viernes de 9 a 11",accion_reservar_aula
+reserva el salón de cómputo el miércoles de 3 a 5,accion_reservar_aula
+aparta aula para el examen del jueves a las 10,accion_reservar_aula
+hazme la reservación de un aula para mi clase de los miércoles,accion_reservar_aula
+solicita un aula para la reunión de alumnos el lunes 20 de 1 a 3,accion_reservar_aula
+apartame un salon el viernes 12 de 9 a 10,accion_reservar_aula
+ocupo que me apartes un aula para el lunes de 16 a 18,accion_reservar_aula
+reserva aula 2 martes y jueves de 8 a 10 durante marzo,accion_reservar_aula
+pon una reservación de aula a mi nombre para el día 18 de 11 a 1,accion_reservar_aula
+aparta el aula grande para mi defensa de tesis el 25 de 10 a 12,accion_reservar_aula
+crea la reservación de un salón para el curso de inducción,accion_reservar_aula
+resérvame el aula 6 todos los viernes de 2 a 4 este semestre,accion_reservar_aula
+reserva el auditorio para mi seminario del viernes,accion_reservar_auditorio
+aparta el auditorio para la conferencia del 12 de febrero de 10 a 2,accion_reservar_auditorio
+quiero que me reserves un auditorio el jueves de 4 a 6,accion_reservar_auditorio
+haz la reservación del auditorio para el coloquio del martes,accion_reservar_auditorio
+apártame el auditorio principal el lunes 9 de 11 a 13,accion_reservar_auditorio
+resérvame un auditorio para una plática de 2 horas el miércoles,accion_reservar_auditorio
+pide el auditorio para la ceremonia de fin de año,accion_reservar_auditorio
+agenda el auditorio para el congreso del 3 de marzo,accion_reservar_auditorio
+registra un evento en el auditorio el viernes 14 de 9 a 12,accion_reservar_auditorio
+aparta auditorio para la presentación de libro del jueves,accion_reservar_auditorio
+necesito que apartes el auditorio para un seminario mañana a las 12,accion_reservar_auditorio
+reserva un auditorio para 100 personas el 20 de enero,accion_reservar_auditorio
+crea la reservación del auditorio para la defensa de tesis,accion_reservar_auditorio
+apartame el auditorio pa la junta del lunes en la tarde,accion_reservar_auditorio
+solicita el auditorio para el taller del día 5 de 10 a 1,accion_reservar_auditorio
+pon el auditorio a mi nombre el martes 17 de 4 a 6,accion_reservar_auditorio
+"quiero apartar el auditorio para mi conferencia del viernes, hazlo tú",accion_reservar_auditorio
+resérvame el auditorio chico para la reunión del miércoles,accion_reservar_auditorio
+reserva el auditorio para la ceremonia de premiación del día 30,accion_reservar_auditorio
+aparta un auditorio el lunes de 10 a 11 para una plática,accion_reservar_auditorio
+agenda una conferencia en el auditorio para el 8 de abril,accion_reservar_auditorio
+haz la solicitud del auditorio para el seminario de geomagnetismo,accion_reservar_auditorio
+ocupo que me reserves el auditorio el jueves 2 de 12 a 2,accion_reservar_auditorio
+reserva auditorio para la proyección del documental del viernes,accion_reservar_auditorio
+crea un evento en el auditorio para la semana de geofísica,accion_reservar_auditorio
+levanta una solicitud de cómputo porque no prende mi computadora,accion_solicitar_computo
+pide soporte técnico para mi laptop que no carga,accion_solicitar_computo
+crea una solicitud a cómputo para instalar office,accion_solicitar_computo
+haz un reporte de cómputo: mi impresora no imprime,accion_solicitar_computo
+"solicita a cómputo que revisen mi equipo, está muy lento",accion_solicitar_computo
+manda una solicitud para que me instalen matlab,accion_solicitar_computo
+registra un servicio de cómputo para configurar mi correo en el celular,accion_solicitar_computo
+pide que vengan a revisar mi monitor que parpadea,accion_solicitar_computo
+hazme la solicitud de soporte porque mi pc tiene virus,accion_solicitar_computo
+"abre un ticket de cómputo, el teclado no funciona",accion_solicitar_computo
+levanta un servicio para respaldar mi disco duro,accion_solicitar_computo
+solicita que formateen mi laptop,accion_solicitar_computo
+crea una solicitud de soporte para conectar el proyector de mi cubículo,accion_solicitar_computo
+pide a cómputo que me cambien el mouse,accion_solicitar_computo
+reporta a cómputo que mi computadora se reinicia sola,accion_solicitar_computo
+quiero que levantes una solicitud porque no puedo instalar un programa,accion_solicitar_computo
+manda un reporte de que mi equipo no enciende,accion_solicitar_computo
+registra una solicitud de cómputo para actualizar windows,accion_solicitar_computo
+pídele a soporte que revise la impresora de mi oficina,accion_solicitar_computo
+haz una solicitud de servicio técnico para mi computadora del laboratorio,accion_solicitar_computo
+genera una solicitud para que me den acceso a la impresora a color,accion_solicitar_computo
+"levanta un reporte, mi laptop se calienta mucho",accion_solicitar_computo
+crea un servicio de cómputo para instalar arcgis,accion_solicitar_computo
+solicita que me ayuden a recuperar archivos borrados,accion_solicitar_computo
+pide soporte: mi computadora se traba a cada rato,accion_solicitar_computo
+pide mantenimiento para mi cubículo por favor,accion_solicitar_mantenimiento
+levanta una solicitud de mantenimiento porque hay una fuga en el baño,accion_solicitar_mantenimiento
+reporta que no sirve la luz del pasillo del segundo piso,accion_solicitar_mantenimiento
+crea una solicitud para que arreglen la chapa de mi oficina,accion_solicitar_mantenimiento
+haz un reporte de mantenimiento: gotea el aire acondicionado,accion_solicitar_mantenimiento
+solicita que pinten la pared de mi cubículo,accion_solicitar_mantenimiento
+pide que cambien el foco fundido de la sala de juntas,accion_solicitar_mantenimiento
+registra que la puerta del laboratorio no cierra,accion_solicitar_mantenimiento
+manda una solicitud para que reparen la ventana rota,accion_solicitar_mantenimiento
+"levanta un reporte, el lavabo está tapado",accion_solicitar_mantenimiento
+solicita un plomero para el baño de hombres,accion_solicitar_mantenimiento
+crea un reporte porque se cayó el plafón del pasillo,accion_solicitar_mantenimiento
+pide que revisen el contacto que echa chispas,accion_solicitar_mantenimiento
+quiero que levantes una solicitud porque se rompió la silla de la oficina,accion_solicitar_mantenimiento
+haz la solicitud para que instalen una repisa en mi cubículo,accion_solicitar_mantenimiento
+reporta a mantenimiento que huele a gas en la cocineta,accion_solicitar_mantenimiento
+manda un reporte de que el elevador hace ruido,accion_solicitar_mantenimiento
+registra una solicitud de mantenimiento para destapar el drenaje,accion_solicitar_mantenimiento
+solicita que arreglen el aire de la biblioteca,accion_solicitar_mantenimiento
+pide un electricista para el laboratorio de paleomagnetismo,accion_solicitar_mantenimiento
+levanta una solicitud para cambiar la cerradura del almacén,accion_solicitar_mantenimiento
+"crea un reporte, hay humedad en el techo de mi oficina",accion_solicitar_mantenimiento
+haz una solicitud de mantenimiento para mover unos estantes,accion_solicitar_mantenimiento
+reporta que no hay agua en los baños del tercer piso,accion_solicitar_mantenimiento
+pídele a mantenimiento que revise la bomba de agua,accion_solicitar_mantenimiento
+agrégame a la lista del estacionamiento,accion_solicitar_estacionamiento
+solicita un sticker de estacionamiento para mi carro,accion_solicitar_estacionamiento
+"registra mi coche para el estacionamiento, es un tsuru blanco",accion_solicitar_estacionamiento
+pide el sticker para mi camioneta con placas nuevas,accion_solicitar_estacionamiento
+crea la solicitud de estacionamiento para mi auto,accion_solicitar_estacionamiento
+quiero que tramites mi tarjeta de estacionamiento,accion_solicitar_estacionamiento
+haz la solicitud del sticker para mi vehículo rojo,accion_solicitar_estacionamiento
+da de alta mi carro en el estacionamiento,accion_solicitar_estacionamiento
+"levanta la solicitud de sticker, mi coche es un versa 2019",accion_solicitar_estacionamiento
+registra mi moto en el estacionamiento,accion_solicitar_estacionamiento
+pide un engomado para meter mi carro al instituto,accion_solicitar_estacionamiento
+solicita la tarjeta para la pluma del estacionamiento,accion_solicitar_estacionamiento
+tramita mi sticker de estacionamiento por favor,accion_solicitar_estacionamiento
+crea una solicitud de sticker para mi carro gris,accion_solicitar_estacionamiento
+haz que me den de alta en el estacionamiento con mi nuevo coche,accion_solicitar_estacionamiento
+registra mi vehículo nuevo para entrar al estacionamiento,accion_solicitar_estacionamiento
+"pide estacionamiento para mi auto, placas abc",accion_solicitar_estacionamiento
+manda la solicitud del sticker de mi carro,accion_solicitar_estacionamiento
+levanta mi solicitud de tarjeta de estacionamiento,accion_solicitar_estacionamiento
+quiero que registres mi camioneta para la pluma,accion_solicitar_estacionamiento
+"haz mi solicitud de estacionamiento, tengo un jetta azul",accion_solicitar_estacionamiento
+"solicita mi sticker, cambié de carro",accion_solicitar_estacionamiento
+da de alta mi auto para que la pluma me deje pasar,accion_solicitar_estacionamiento
+crea el trámite de estacionamiento para mi coche,accion_solicitar_estacionamiento
+tramita el engomado de mi camioneta,accion_solicitar_estacionamiento
+llévame a mis reservaciones de aulas,accion_abrir_pagina
+abre la página de notificaciones,accion_abrir_pagina
+ve a mis solicitudes de cómputo,accion_abrir_pagina
+ábreme el calendario de auditorios,accion_abrir_pagina
+quiero ir a la página de mantenimiento,accion_abrir_pagina
+llévame al formulario de estacionamiento,accion_abrir_pagina
+abre mi código de acceso,accion_abrir_pagina
+muéstrame la página de tutoriales,accion_abrir_pagina
+ve al inicio,accion_abrir_pagina
+llévame al calendario de aulas,accion_abrir_pagina
+abre el formulario para reservar auditorio,accion_abrir_pagina
+navega a mis solicitudes de pantallas,accion_abrir_pagina
+ábreme la página de licencias del consejo,accion_abrir_pagina
+llévame a mi perfil,accion_abrir_pagina
+abre la pantalla de solicitud de cómputo,accion_abrir_pagina
+quiero ver la página de vehículos,accion_abrir_pagina
+ve a la página de directorio,accion_abrir_pagina
+llévame a mis solicitudes de estacionamiento,accion_abrir_pagina
+abre la sección de configuración,accion_abrir_pagina
+ábreme el dashboard,accion_abrir_pagina
+ir a mis reservaciones de auditorios,accion_abrir_pagina
+abre la página para pedir mantenimiento,accion_abrir_pagina
+llévame a las notificaciones,accion_abrir_pagina
+abre el formulario de licencias,accion_abrir_pagina
+ve a la página de mis solicitudes de vehículos,accion_abrir_pagina
+qué solicitudes tengo pendientes,accion_ver_solicitudes
+muéstrame mis solicitudes de consejo,accion_ver_solicitudes
+enséñame mis solicitudes,accion_ver_solicitudes
+cuáles son mis solicitudes recientes,accion_ver_solicitudes
+muéstrame mis reservaciones,accion_ver_solicitudes
+lista mis solicitudes de cómputo,accion_ver_solicitudes
+qué solicitudes he hecho,accion_ver_solicitudes
+enséñame mis reservaciones de auditorio,accion_ver_solicitudes
+muéstrame mis trámites,accion_ver_solicitudes
+cuáles son mis solicitudes de mantenimiento,accion_ver_solicitudes
+ver mis solicitudes de estacionamiento,accion_ver_solicitudes
+dame la lista de mis reservaciones de aulas,accion_ver_solicitudes
+muéstrame lo que he pedido,accion_ver_solicitudes
+qué trámites tengo abiertos,accion_ver_solicitudes
+enséñame mis solicitudes de vehículos,accion_ver_solicitudes
+lista mis reservaciones de este mes,accion_ver_solicitudes
+enséñame todo lo que he solicitado,accion_ver_solicitudes
+muéstrame mis últimas solicitudes,accion_ver_solicitudes
+qué he solicitado en cómputo,accion_ver_solicitudes
+enséñame mis pedidos de mantenimiento,accion_ver_solicitudes
+cuáles reservaciones tengo,accion_ver_solicitudes
+muéstrame mis solicitudes de pantallas,accion_ver_solicitudes
+lista lo que tengo pendiente,accion_ver_solicitudes
+muéstrame mis solicitudes aprobadas,accion_ver_solicitudes
+dame mis solicitudes,accion_ver_solicitudes
+marca mis avisos como leídos,accion_marcar_avisos
+marca todas las notificaciones como leídas,accion_marcar_avisos
+pon como leídos mis avisos,accion_marcar_avisos
+limpia mis notificaciones,accion_marcar_avisos
+marca todo como leído,accion_marcar_avisos
+quiero que marques mis avisos como vistos,accion_marcar_avisos
+deja mis notificaciones en leído,accion_marcar_avisos
+quita el contador de avisos sin leer,accion_marcar_avisos
+marca como leídas las notificaciones,accion_marcar_avisos
+pon todas mis notificaciones como vistas,accion_marcar_avisos
+"ya leí mis avisos, márcalos",accion_marcar_avisos
+márcame los avisos como leídos,accion_marcar_avisos
+quita los avisos pendientes de leer,accion_marcar_avisos
+marca las notificaciones que tengo como leídas,accion_marcar_avisos
+pon en leído todo lo de la campana,accion_marcar_avisos
+limpia la campana de avisos,accion_marcar_avisos
+marca como vistos todos mis avisos,accion_marcar_avisos
+haz que mis avisos queden como leídos,accion_marcar_avisos
+marca los avisos nuevos como leídos,accion_marcar_avisos
+deja en cero mis notificaciones,accion_marcar_avisos
+pon todos los avisos como leídos por favor,accion_marcar_avisos
+márcalas todas como leídas,accion_marcar_avisos
+quiero limpiar mis notificaciones sin leer,accion_marcar_avisos
+marca la campana como leída,accion_marcar_avisos
+pasa mis avisos a leídos,accion_marcar_avisos

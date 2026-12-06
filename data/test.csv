@@ -19,7 +19,7 @@ cuál es la raíz cuadrada de 81,fuera_de_dominio
 quién escribió don quijote,fuera_de_dominio
 qué día es hoy,fuera_de_dominio
 recomiéndame una serie,fuera_de_dominio
-aparta el aula 3 para el miércoles,accion_o_dato_propio
+cambia el aula de mi reservación del jueves,accion_o_dato_propio
 ¿por qué me denegaron el vehículo?,accion_o_dato_propio
 cancela mi solicitud de pantallas,accion_o_dato_propio
 ¿cuántas solicitudes de cómputo tengo abiertas?,accion_o_dato_propio
@@ -89,3 +89,43 @@ quiero cambiar mi código de la puerta,codigo_acceso
 el lector no acepta mi código,codigo_acceso
 no tengo código de acceso,codigo_acceso
 en qué página está mi pin para entrar,codigo_acceso
+aparta el aula 3 para el miércoles,accion_reservar_aula
+reservame un salón el jueves de 11 a 1,accion_reservar_aula
+quiero que reserves el aula 1 para mi clase del lunes,accion_reservar_aula
+haz una reservación de aula para el seminario de los martes,accion_reservar_aula
+apártame un aula el 10 de marzo de 9 a 11,accion_reservar_aula
+apártame el auditorio el viernes de 10 a 12,accion_reservar_auditorio
+reserva un auditorio para mi plática del lunes,accion_reservar_auditorio
+haz la reservación del auditorio para el congreso de mayo,accion_reservar_auditorio
+quiero que apartes el auditorio para la conferencia del martes,accion_reservar_auditorio
+pide el auditorio para la ceremonia del jueves 22,accion_reservar_auditorio
+levanta una solicitud de cómputo porque mi laptop no prende,accion_solicitar_computo
+pide a cómputo que me instalen python,accion_solicitar_computo
+"crea un reporte de soporte, la impresora está atascada",accion_solicitar_computo
+hazme una solicitud de servicio técnico para mi equipo lento,accion_solicitar_computo
+"solicita que revisen mi computadora, hace ruidos raros",accion_solicitar_computo
+"levanta un reporte de mantenimiento, la llave del lavabo gotea",accion_solicitar_mantenimiento
+pide que arreglen la luz de mi oficina,accion_solicitar_mantenimiento
+crea una solicitud para reparar la puerta del baño,accion_solicitar_mantenimiento
+solicita que destapen el baño de mujeres,accion_solicitar_mantenimiento
+reporta que se rompió el vidrio de la ventana del pasillo,accion_solicitar_mantenimiento
+solicita el sticker de estacionamiento para mi auto,accion_solicitar_estacionamiento
+registra mi carro en el estacionamiento,accion_solicitar_estacionamiento
+pide la tarjeta de la pluma para mi camioneta,accion_solicitar_estacionamiento
+"haz mi solicitud de sticker, es un aveo negro",accion_solicitar_estacionamiento
+da de alta mi coche nuevo en el estacionamiento,accion_solicitar_estacionamiento
+llévame a la página de mis solicitudes de mantenimiento,accion_abrir_pagina
+abre el calendario de reservaciones de aulas,accion_abrir_pagina
+ve a la página de notificaciones del sistema,accion_abrir_pagina
+ábreme el formulario de pantallas,accion_abrir_pagina
+llévame al tablero de inicio,accion_abrir_pagina
+muéstrame mis solicitudes de aulas,accion_ver_solicitudes
+qué solicitudes tengo,accion_ver_solicitudes
+enséñame mis trámites recientes,accion_ver_solicitudes
+lista mis reservaciones de auditorios,accion_ver_solicitudes
+cuáles son mis solicitudes de cómputo,accion_ver_solicitudes
+marca todos mis avisos como leídos,accion_marcar_avisos
+pon mis notificaciones como leídas,accion_marcar_avisos
+limpia los avisos de la campana,accion_marcar_avisos
+deja todas mis notificaciones como vistas,accion_marcar_avisos
+márcame las notificaciones como leídas,accion_marcar_avisos
