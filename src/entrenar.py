@@ -18,6 +18,7 @@ from sklearn.metrics import f1_score
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict
 from sklearn.naive_bayes import MultinomialNB
 
+from src.dialogo import DUDA_DE_ACCION
 from src.preprocesamiento import construir_pipeline
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -91,18 +92,9 @@ ACCIONES = {
 # equivocada se corrige sola, porque nada se ejecuta sin «Confirmar»: cuesta un turno, no un trámite.
 PRECISION_ACCION = 0.90
 UMBRALES_ACCION = np.round(np.arange(0.20, 0.96, 0.05), 2)
-# La duda del mismo tema de cada acción. Tomar la acción ante su duda («¿cómo pido un sticker?»)
-# abre el mismo formulario que la respuesta habría enlazado, y nada se hace sin confirmar: no
-# cuenta como error de ruta. Sí cuenta tomar otra acción u otro servicio.
-DUDA_DE_ACCION = {
-    "accion_reservar_aula": "reservar_espacio",
-    "accion_reservar_auditorio": "reservar_espacio",
-    "accion_solicitar_computo": "soporte_computo",
-    "accion_solicitar_mantenimiento": "mantenimiento",
-    "accion_solicitar_estacionamiento": "estacionamiento",
-    "accion_ver_solicitudes": "estado_solicitud",
-    "accion_marcar_avisos": "notificaciones",
-}
+# Tomar una acción ante su duda del mismo tema (DUDA_DE_ACCION, «¿cómo pido un sticker?») abre el
+# mismo formulario que la respuesta habría enlazado, y nada se hace sin confirmar: no cuenta como
+# error de ruta. Sí cuenta tomar otra acción u otro servicio.
 
 
 def ajustar_umbral_accion(probas: np.ndarray, y: list[str], minimo: float = 0.0) -> tuple[float, list[dict]]:

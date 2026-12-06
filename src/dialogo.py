@@ -47,6 +47,17 @@ DOMINIO_PSI = {
     "codigo_acceso",
 }
 
+# La duda del mismo tema de cada acción: «aparta el aula y dime cómo se reserva» pide una sola cosa.
+DUDA_DE_ACCION = {
+    "accion_reservar_aula": "reservar_espacio",
+    "accion_reservar_auditorio": "reservar_espacio",
+    "accion_solicitar_computo": "soporte_computo",
+    "accion_solicitar_mantenimiento": "mantenimiento",
+    "accion_solicitar_estacionamiento": "estacionamiento",
+    "accion_ver_solicitudes": "estado_solicitud",
+    "accion_marcar_avisos": "notificaciones",
+}
+
 # La intención de cada servicio, y al revés: el servicio que fija cada intención.
 INTENCION_DE_SERVICIO = {
     "aula": "reservar_espacio",
@@ -91,8 +102,9 @@ _TEMA_PEDIR = re.compile(r"\b(pedir|pido|solicit|reserv|apart|sacar|tramit|como)
 # Mientras se piden los datos de una acción, esto la abandona.
 _CANCELAR_ACCION = re.compile(r"^(cancela|cancelalo|olvidalo|olvida|dejalo|mejor no|ya no)\b")
 # Separadores de un mensaje que pide varias cosas («aparta el aula y abre mis avisos»). Se
-# aplican al mensaje original, porque normalizar borra las comas.
-_SEPARADORES = re.compile(r"\s*(?:[,;]|\by\b|\btambi[eé]n\b|\badem[aá]s\b|\bluego\b|\bdespu[eé]s\b)\s*", re.IGNORECASE)
+# aplican al mensaje original, porque normalizar borra la puntuación. El punto separa solo al
+# final de una frase, para no partir «10.30».
+_SEPARADORES = re.compile(r"\s*(?:[,;]|[.?!](?=\s|$)|\by\b|\btambi[eé]n\b|\badem[aá]s\b|\bluego\b|\bdespu[eé]s\b)\s*", re.IGNORECASE)
 
 
 @dataclass
@@ -247,16 +259,21 @@ class Chatbot:
     # --- acciones -----------------------------------------------------------------
 
     def contar_acciones(self, mensaje: str) -> int:
-        """Cuántas acciones distintas pide el mensaje, clasificando cada parte por separado."""
+        """Cuántas cosas distintas pide el mensaje si una es acción; 0 si ninguna parte es acción.
+
+        Cada parte se clasifica por separado. Cuenta cada acción confiable y cada duda confiable de
+        PSI que no sea la del mismo tema de una de esas acciones: «aparta el aula, ábreme avisos» son
+        dos (la segunda parte sale como duda de avisos), «aparta el aula y dime cómo se reserva» una.
+        """
         partes = [p for p in map(normalizar, _SEPARADORES.split(mensaje)) if len(p.split()) >= 2]
         if len(partes) < 2:
             return 0
-        acciones = set()
-        for parte in partes:
-            intencion, confianza = self.clasificar(parte)[0]
-            if intencion in self.acciones and confianza >= self.umbral_accion:
-                acciones.add(intencion)
-        return len(acciones)
+        pedidos = [self.clasificar(parte)[0] for parte in partes]
+        acciones = {i for i, c in pedidos if i in self.acciones and c >= self.umbral_accion}
+        if not acciones:
+            return 0
+        dudas = {i for i, c in pedidos if i in DOMINIO_PSI and c >= self.umbral} - {DUDA_DE_ACCION.get(a) for a in acciones}
+        return len(acciones | dudas)
 
     def _empezar_accion(self, estado: Estado, accion: str, confianza: float) -> Respuesta:
         estado.accion, estado.datos = accion, {}

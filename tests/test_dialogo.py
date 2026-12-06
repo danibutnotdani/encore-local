@@ -1,4 +1,5 @@
 import json
+import re
 
 from src.dialogo import Estado, detectar_servicio, quitar_saludo, respuesta_corta
 
@@ -113,10 +114,23 @@ def test_accion_se_abandona_o_se_cambia(chatbot):
 
 
 def test_varias_acciones_se_ceden(chatbot):
-    for mensaje in ("aparta el auditorio el viernes y marca mis avisos como leídos", "muéstrame mis solicitudes, ábreme la página de avisos"):
+    for mensaje in (
+        "aparta el auditorio el viernes y marca mis avisos como leídos",
+        "muéstrame mis solicitudes, ábreme la página de avisos",
+        "aparta el aula, ábreme avisos",
+        "reserva el aula 3. Luego marca mis avisos como leídos",
+    ):
         r = chatbot.responder(Estado(), mensaje)
         assert r.varias and not r.atendido, mensaje
-    assert not chatbot.responder(Estado(), "muéstrame mis solicitudes").varias
+    for mensaje in ("muéstrame mis solicitudes", "aparta el aula y dime cómo se reserva", "apártame el aula de 10.30 a 12"):
+        assert not chatbot.responder(Estado(), mensaje).varias, mensaje
+
+
+def test_habla_de_usted_como_encore(chatbot):
+    # Lo citado entre «» es texto literal de las pantallas de PSI, que sí tutean.
+    texto = re.sub(r"«[^»]*»", "", json.dumps(chatbot.textos, ensure_ascii=False).lower())
+    palabras = set(re.findall(r"[a-záéíóúñ]+", texto))
+    assert not palabras & {"tu", "tus", "ti", "te", "tienes", "puedes", "quieres", "necesitas", "dime", "revisa", "cuéntame", "escríbeme"}
 
 
 def test_accion_dudosa_se_cede_como_dato_propio(chatbot):
