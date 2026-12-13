@@ -92,11 +92,50 @@ _SERVICIOS = [
     ("pantallas", re.compile(r"\bpantalla")),
     ("licencias", re.compile(r"\b(licencia|comision|consejo)")),
 ]
+# Léxico de respaldo: cuando el clasificador duda, una palabra inconfundible del mensaje basta para saber de
+# qué servicio habla («hay ratas en el almacén»: mantenimiento). Va del servicio más específico al más general,
+# porque «el proyector del auditorio» es de cómputo aunque nombre un espacio.
+_LEXICO = [
+    ("mantenimiento", re.compile(
+        r"\b(mantenimiento|fuga|plomer|electricist|gotera|gote|tuberi|drenaje|cano\b|sanitari|wc\b|lavabo|regadera|"
+        r"boiler|calentador|aire acondicionado|ventilador|foco|lampara|apagador|enchufe|contacto de luz|chapa|"
+        r"cerradura|bisagra|manija|ventana|vidrio|persiana|cortina|plafon|techo|pared|humedad|azulejo|piso\b|"
+        r"pintura|pinten|pintar (la|el|las|los|mi)|mueble|silla|plaga|rata|raton(es)?\b|cucaracha|hormiga|extintor|elevador|escalera|basura|inund|"
+        r"filtra|huele|apesta|refrigerador|bebedero|azotea|registro roto)")),
+    ("computo", re.compile(
+        r"\b(computo|computadora|compu\b|pc\b|laptop|impresora|escaner|monitor|teclado|mouse|internet|wifi|red\b|"
+        r"inalambric|outlook|correo instituc|word\b|excel|office|power ?point|software|programa\b|instal|virus|"
+        r"servidor|vpn|proyector|ca[nñ]on\b|usb|disco duro|bateria|actualizacion|antivirus|carpeta compartida|"
+        r"bocina|intranet|audifono|microfono de mi)")),
+    ("estacionamiento", re.compile(r"\b(estacionami|sticker|engomado|tarjeton|pluma|placa)")),
+    ("vehiculo", re.compile(r"\b(vehicul|camioneta|\bvan\b|chofer|conductor|transporte oficial|salida de campo)")),
+    ("pantallas", re.compile(r"\b(pantalla|teles?\b|televisi|cartel|poster|anuncio)")),
+    ("licencias", re.compile(r"\b(licencia|comision|consejo|estancia|sabatic|congreso)")),
+    ("auditorio", re.compile(r"\bauditori")),
+    ("aula", re.compile(r"\b(aula|salon)")),
+]
+# Con confianza baja, esto delata una pregunta por sus propios datos: la contesta el agente con la cuenta.
+_DATO_PROPIO = re.compile(r"\b(quien|por que|cuando|cuanto llevo|que (me|le) (contest|respond|dij)|comentario|observacion|respuesta)\b.*\bmis?\b|\bmis?\b.*\b(quien|por que|comentario|observacion|respuesta)\b")
+_TEMA_ESTADO_FUERTE = re.compile(r"\b(estado|como va|en que va|ya (me )?(aprob|autoriz|atend|contest|respond)|seguimiento|avance)")
+# Intenciones que piden datos de la cuenta: con confianza baja se ceden en lugar de pedir aclaración.
+PIDEN_DATOS = {"accion_o_dato_propio", "accion_ver_solicitudes"}
+
+
+def servicio_por_lexico(texto: str) -> str | None:
+    """El servicio que delata una palabra del léxico de respaldo (texto normalizado), o None."""
+    for servicio, patron in _LEXICO:
+        if patron.search(texto):
+            return servicio
+    return None
+
+
 _NEGATIVA = re.compile(r"^(no|nop|nel|nada|tampoco|negativo|ninguno|aun no|todavia no)\b")
 _AFIRMATIVA = re.compile(r"^(si|sip|claro|correcto|afirmativo|asi es|simon|ok|exacto|ya)\b")
 # Un saludo al principio («hola, quiero apartar un aula») no debe tapar lo que sigue.
 _SALUDO = re.compile(r"^((hola+|holi|hey|oye|saludos|que tal|buen dia|buenos dias|buenas( (tardes|noches))?)\b\s*)+")
-_TEMA_CANCELAR = re.compile(r"\b(cancel|anul|quit|baja)")
+_TEMA_CANCELAR = re.compile(r"\b(cancel|anul|quit|baja|liber|deshac|echo para atras|retir)")
+# Por debajo de esta confianza, una duda de servicio que el léxico contradice cede ante el léxico. Fijado a mano.
+CONFIANZA_DUDOSA = 0.75
 _TEMA_ESTADO = re.compile(r"\b(estado|como va|ver|veo|consult|aprob|seguimiento)")
 _TEMA_PEDIR = re.compile(r"\b(pedir|pido|solicit|reserv|apart|sacar|tramit|como)")
 # Mientras se piden los datos de una acción, esto la abandona.
@@ -237,8 +276,15 @@ class Encore:
 
         # decidir
         if confianza < self.umbral:
-            # Confianza baja: si el mensaje nombra un servicio, preguntamos qué quiere de él
-            # (aclaración). Si no entendimos nada, lo admitimos.
+            # Confianza baja que apunta a sus propios datos («¿quién atendió mi reporte?»): eso lo contesta el
+            # agente con la cuenta; preguntarle «¿pedir, ver o cancelar?» no le serviría.
+            if {i for i, _ in ranking[:2]} & PIDEN_DATOS or _DATO_PROPIO.search(contenido):
+                return self._atender(estado, "accion_o_dato_propio", confianza)
+            respaldo = self._por_lexico(estado, contenido, confianza)
+            if respaldo:
+                return respaldo
+            # Si el mensaje nombra un espacio, preguntamos qué quiere de él (aclaración).
+            # Si no entendimos nada, lo admitimos.
             if detectar_servicio(contenido):
                 nombre = self.textos["servicios"][estado.servicio]["nombre"]
                 return Respuesta("aclaracion", confianza, self._pregunta(estado, "tema", nombre=nombre), True)
@@ -256,7 +302,32 @@ class Encore:
                 # Acción dudosa: no se arriesga una herramienta equivocada; la decide el agente completo.
                 return self._atender(estado, "accion_o_dato_propio", confianza)
             return self._empezar_accion(estado, intencion, confianza)
+        # Una duda de servicio que apenas pasa el umbral y que el léxico contradice («el ventilador no gira»
+        # como cómputo, «cómo libero el aula» como reservar): manda la palabra inconfundible.
+        if confianza < CONFIANZA_DUDOSA and (intencion in SERVICIO_DE_INTENCION or intencion == "reservar_espacio"):
+            lexico = servicio_por_lexico(contenido)
+            propio = SERVICIO_DE_INTENCION.get(intencion)
+            otro_servicio = lexico is not None and lexico != propio and not (intencion == "reservar_espacio" and lexico in ("aula", "auditorio"))
+            if otro_servicio or _TEMA_CANCELAR.search(contenido):
+                respaldo = self._por_lexico(estado, contenido, confianza)
+                if respaldo:
+                    return respaldo
         return self._atender(estado, intencion, confianza)
+
+    def _por_lexico(self, estado: Estado, contenido: str, confianza: float) -> Respuesta | None:
+        """Léxico de respaldo: una palabra inconfundible dice el servicio; el verbo, si es su estado o
+        cancelarlo. Para aula y auditorio sin más pistas no contesta: ahí «cómo pedirlo» no basta."""
+        lexico = servicio_por_lexico(contenido)
+        if not lexico:
+            return None
+        estado.servicio = lexico
+        if _TEMA_CANCELAR.search(contenido):
+            return self._atender(estado, "cancelar_solicitud", confianza)
+        if _TEMA_ESTADO_FUERTE.search(contenido):
+            return self._atender(estado, "estado_solicitud", confianza)
+        if lexico in ("aula", "auditorio"):
+            return None
+        return self._atender(estado, INTENCION_DE_SERVICIO[lexico], confianza)
 
     # --- acciones -----------------------------------------------------------------
 

@@ -174,3 +174,23 @@ def test_cada_intencion_tiene_tres_variantes(encore):
 
 def test_nunca_dice_rechazar(encore):
     assert "rechaz" not in json.dumps(encore.textos, ensure_ascii=False).lower()
+
+
+def test_servicio_por_lexico():
+    from src.dialogo import servicio_por_lexico
+
+    assert servicio_por_lexico("hay ratas en el almacen") == "mantenimiento"
+    assert servicio_por_lexico("el proyector del auditorio no prende") == "computo"
+    assert servicio_por_lexico("hay vehiculo electrico") == "vehiculo"
+    assert servicio_por_lexico("quien pinto la mona lisa") is None
+
+
+def test_respaldo_por_lexico_contesta_el_servicio(encore):
+    # Palabras que el clasificador casi no vio: el léxico dice el servicio, el verbo si es estado o cancelar.
+    assert encore.responder(Estado(), "hay ratas en el almacén").intencion == "mantenimiento"
+    assert encore.responder(Estado(), "cómo libero el aula que aparté").intencion == "cancelar_solicitud"
+
+
+def test_pregunta_por_sus_datos_se_cede(encore):
+    r = encore.responder(Estado(), "¿quién atendió mi reporte de mantenimiento?")
+    assert r.intencion == "accion_o_dato_propio" and not r.atendido
