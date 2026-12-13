@@ -89,11 +89,21 @@ def test_accion_pide_sus_datos_uno_por_turno(encore):
     r = encore.responder(estado, "levanta un reporte de cómputo porque mi impresora no imprime")
     assert r.intencion == "accion_solicitar_computo" and not r.atendido
     assert "proponer_solicitud" in r.texto and "tipo de servicio" in r.texto
-    encore.responder(estado, "impresión")
-    assert estado.datos == {"Tipo de servicio": "impresión"}
-    r = encore.responder(estado, "La impresora del cubículo 12 no imprime")
-    assert "- Descripción: La impresora del cubículo 12 no imprime" in r.texto
+    # La descripción ya venía en el mensaje («porque…»): solo falta el tipo de servicio.
+    assert estado.datos == {"Descripción": "mi impresora no imprime"}
+    r = encore.responder(estado, "impresión")
+    assert "- Tipo de servicio: impresión" in r.texto and "- Descripción: mi impresora no imprime" in r.texto
     assert estado.accion is None and estado.datos == {}
+
+
+def test_accion_toma_del_mensaje_lo_que_ya_trae(encore):
+    estado = Estado()
+    r = encore.responder(estado, "apártame el aula 3 el lunes de 10 a 12")
+    assert estado.datos == {"Aula": "Aula 3", "Periodo": "el lunes", "Horario": "de 10 a 12"}
+    assert "Ya tengo" in r.texto and "tipo de evento" in r.texto.lower()
+    # La siguiente respuesta va al primer campo que falta, no al siguiente por posición.
+    encore.responder(estado, "clase")
+    assert estado.datos["Tipo de evento"] == "clase"
 
 
 def test_accion_sin_datos_no_pregunta(encore):

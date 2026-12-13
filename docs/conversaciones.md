@@ -96,31 +96,37 @@ Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intenció
 **Usuario:** levanta un reporte de cómputo porque mi impresora no imprime  
 **Encore** [accion_solicitar_computo, 0.99, atendido=False]: Con gusto preparo su solicitud de servicio de cómputo (proponer_solicitud, formulario «computo»).  
   
+Ya tengo: descripción, mi impresora no imprime.  
+  
 ¿Qué tipo de servicio necesita: equipo, programas, impresión…?
 
 **Usuario:** impresión  
-**Encore** [accion_solicitar_computo, 1.00, atendido=False]: Describa el problema en una o dos frases.
-
-**Usuario:** La impresora del cubículo 12 no imprime  
 **Encore** [accion_solicitar_computo, 1.00, atendido=False]: Listo para proponer su solicitud de servicio de cómputo:  
 - Tipo de servicio: impresión  
-- Descripción: La impresora del cubículo 12 no imprime  
+- Descripción: mi impresora no imprime  
 Revise los datos y confírmelos en la tarjeta.
+
+**Usuario:** La impresora del cubículo 12 no imprime  
+**Encore** [soporte_computo, 0.95, atendido=True]: Se reporta en [la solicitud de cómputo](/igef/tecnica/computo/servicio/solicitud). Le avisamos cuando se asigna a una persona técnica y cuando se finaliza.
 
 ## Acción que se abandona y acción que se cambia por otra
 
 **Usuario:** apártame el aula 3 para el lunes  
 **Encore** [accion_reservar_aula, 0.98, atendido=False]: Le ayudo con su reservación de aula; la propongo con proponer_solicitud, formulario «aulas».  
   
-¿Qué aula quiere?
+Ya tengo: aula, Aula 3; periodo, el lunes.  
+  
+¿Qué tipo de evento es: clase, curso, seminario…?
 
 **Usuario:** olvídalo  
-**Encore** [accion_reservar_aula, 1.00, atendido=False]: Entendido: olvido su reservación de aula.
+**Encore** [accion_reservar_aula, 1.00, atendido=False]: De acuerdo, dejo su reservación de aula sin hacer.
 
 **Usuario:** apártame el aula 3 para el lunes  
-**Encore** [accion_reservar_aula, 0.98, atendido=False]: Con gusto preparo su reservación de aula (proponer_solicitud, formulario «aulas»).  
+**Encore** [accion_reservar_aula, 0.98, atendido=False]: Le ayudo con su reservación de aula; la propongo con proponer_solicitud, formulario «aulas».  
   
-¿Qué aula quiere?
+Ya tengo: aula, Aula 3; periodo, el lunes.  
+  
+¿Qué tipo de evento es: clase, curso, seminario…?
 
 **Usuario:** abre la página de mis avisos  
 **Encore** [accion_abrir_pagina, 1.00, atendido=False]: Lo hace abrir_pagina directamente: busca la página en el menú y le lleva a ella.
@@ -128,10 +134,10 @@ Revise los datos y confírmelos en la tarjeta.
 ## Acciones sin datos
 
 **Usuario:** muéstrame mis solicitudes  
-**Encore** [accion_ver_solicitudes, 1.00, atendido=False]: Lo hace ver_solicitudes directamente; no hace falta otro dato.
+**Encore** [accion_ver_solicitudes, 1.00, atendido=False]: Para esto basta ver_solicitudes: muestra sus solicitudes con su estado.
 
 **Usuario:** marca todas mis notificaciones como leídas  
-**Encore** [accion_marcar_avisos, 1.00, atendido=False]: Para esto basta proponer_marcar_avisos; solo falta que lo confirme.
+**Encore** [accion_marcar_avisos, 1.00, atendido=False]: Esto lo resuelve proponer_marcar_avisos: le pide confirmar y marca sus avisos como leídos.
 
 ## Varias acciones en un mensaje (se cede al agente completo)
 
@@ -142,15 +148,15 @@ Revise los datos y confírmelos en la tarjeta.
 **Encore** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
 
 **Usuario:** aparta el aula, ábreme avisos  
-**Encore** [accion_reservar_aula, 0.53, atendido=False, varias=True]: Me pide varias cosas a la vez; eso lo atiende el agente completo de Encore.
+**Encore** [accion_reservar_aula, 0.53, atendido=False, varias=True]: Para hacer varias cosas en un solo mensaje hace falta el agente completo de Encore.
 
 ## Fuera de dominio
 
 **Usuario:** ¿a qué hora abre la cafetería?  
-**Encore** [fuera_de_dominio, 0.96, atendido=False]: Esa pregunta está fuera de lo que sé. Puedo explicarle cómo usar PSI.
+**Encore** [fuera_de_dominio, 0.96, atendido=False]: Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.
 
 **Usuario:** ¿quién ganó el partido?  
-**Encore** [fuera_de_dominio, 0.98, atendido=False]: Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.
+**Encore** [fuera_de_dominio, 0.98, atendido=False]: Lo siento, solo sé cómo funcionan los servicios de PSI.
 
 ## Reinicio por intención
 
@@ -158,7 +164,7 @@ Revise los datos y confírmelos en la tarjeta.
 **Encore** [reservar_espacio, 0.98, atendido=True]: ¿Es auditorio o aula?
 
 **Usuario:** olvida lo anterior, empecemos de nuevo  
-**Encore** [reiniciar, 1.00, atendido=False]: Conversación reiniciada. Cuénteme.
+**Encore** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
 
 **Usuario:** aula  
-**Encore** [reservar_espacio, 0.95, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
+**Encore** [reservar_espacio, 0.95, atendido=True]: Revise el [calendario](/igef/tecnica/computo/aulas/calendario) y luego llene la [solicitud](/igef/tecnica/computo/aulas/reservar). El servicio la aprueba y le avisamos por correo y en la plataforma. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.

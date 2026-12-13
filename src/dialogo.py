@@ -121,6 +121,39 @@ _TEMA_ESTADO_FUERTE = re.compile(r"\b(estado|como va|en que va|ya (me )?(aprob|a
 PIDEN_DATOS = {"accion_o_dato_propio", "accion_ver_solicitudes"}
 
 
+# Datos de una acción que se reconocen en el mensaje que la pide (sobre el texto original, sin distinguir mayúsculas).
+_DIA = (r"(?:pasado mañana|hoy|mañana|(?:el\s+)?(?:pr[oó]ximo\s+)?(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)"
+        r"(?:\s+\d{1,2})?|(?:el\s+)?\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))")
+_HORA = r"(?:de\s+\d{1,2}(?::\d{2})?\s+a\s+\d{1,2}(?::\d{2})?|a\s+las\s+\d{1,2}(?::\d{2})?|en\s+la\s+(?:mañana|tarde|noche))"
+_EXTRACTORES = {
+    "Aula": re.compile(r"\b(?:aula|sal[oó]n)\s+(?:n[uú]mero\s+)?(\d{1,2})\b", re.IGNORECASE),
+    "Tipo de evento": re.compile(r"\b(clase|curso|seminario|taller|conferencia|examen|junta|reuni[oó]n|asesor[ií]a|coloquio|defensa|plática|ceremonia)\b", re.IGNORECASE),
+    "Periodo": re.compile(rf"\b({_DIA})", re.IGNORECASE),
+    "Horario": re.compile(rf"\b({_HORA})", re.IGNORECASE),
+    "Placa": re.compile(r"\bplacas?\s+([A-Z0-9][A-Z0-9-]{4,8})\b", re.IGNORECASE),
+    "Descripción": re.compile(r"\bporque\s+(.{6,})$", re.IGNORECASE),
+}
+
+
+def extraer_datos(mensaje: str, campos: list) -> dict[str, str]:
+    """Los campos de la acción que el mensaje ya trae, en el orden del formulario."""
+    datos: dict[str, str] = {}
+    for campo, _ in campos:
+        if campo == "Fecha y horario":
+            partes = [m.group(1) for patron in (_EXTRACTORES["Periodo"], _EXTRACTORES["Horario"]) if (m := patron.search(mensaje))]
+            if partes:
+                datos[campo] = " ".join(partes)
+        elif campo in _EXTRACTORES and (m := _EXTRACTORES[campo].search(mensaje)):
+            valor = m.group(1).strip().rstrip(".")
+            datos[campo] = f"Aula {valor}" if campo == "Aula" else valor
+    return datos
+
+
+def _siguiente_campo(campos: list, datos: dict) -> tuple[str, str]:
+    """El primer campo que falta y su pregunta."""
+    return next(c for c in campos if c[0] not in datos)
+
+
 def servicio_por_lexico(texto: str) -> str | None:
     """El servicio que delata una palabra del léxico de respaldo (texto normalizado), o None."""
     for servicio, patron in _LEXICO:
@@ -301,7 +334,7 @@ class Encore:
             if confianza < self.umbral_accion:
                 # Acción dudosa: no se arriesga una herramienta equivocada; la decide el agente completo.
                 return self._atender(estado, "accion_o_dato_propio", confianza)
-            return self._empezar_accion(estado, intencion, confianza)
+            return self._empezar_accion(estado, intencion, confianza, mensaje)
         # Una duda de servicio que apenas pasa el umbral y que el léxico contradice («el ventilador no gira»
         # como cómputo, «cómo libero el aula» como reservar): manda la palabra inconfundible.
         if confianza < CONFIANZA_DUDOSA and (intencion in SERVICIO_DE_INTENCION or intencion == "reservar_espacio"):
@@ -348,16 +381,19 @@ class Encore:
         dudas = {i for i, c in pedidos if i in DOMINIO_PSI and c >= self.umbral} - {DUDA_DE_ACCION.get(a) for a in acciones}
         return len(acciones | dudas)
 
-    def _empezar_accion(self, estado: Estado, accion: str, confianza: float) -> Respuesta:
-        estado.accion, estado.datos = accion, {}
+    def _empezar_accion(self, estado: Estado, accion: str, confianza: float, mensaje: str = "") -> Respuesta:
+        datos = self.acciones[accion]
+        # Lo que el mismo mensaje ya trae («apártame el aula 3 el lunes») no se vuelve a preguntar.
+        estado.accion, estado.datos = accion, extraer_datos(mensaje, datos["campos"])
         estado.pregunta_pendiente = estado.intencion_pendiente = None
         estado.ultima_intencion = accion
-        datos = self.acciones[accion]
         texto = self._elegir(self.textos["intenciones"][accion]["respuestas"], **datos)
         if not datos["campos"]:
             estado.accion = None  # no pide datos: PSI la hace directo
             return Respuesta(accion, confianza, texto, False)
-        return Respuesta(accion, confianza, f"{texto}\n\n{datos['campos'][0][1]}", False)
+        if estado.datos:
+            texto += "\n\nYa tengo: " + "; ".join(f"{campo.lower()}, {valor}" for campo, valor in estado.datos.items()) + "."
+        return Respuesta(accion, confianza, f"{texto}\n\n{_siguiente_campo(datos['campos'], estado.datos)[1]}", False)
 
     def _continuar_accion(self, estado: Estado, mensaje: str, texto: str, intencion: str, confianza: float) -> Respuesta | None:
         """Guarda el mensaje como el dato que falta y pide el siguiente; None si es otro tema."""
@@ -370,11 +406,11 @@ class Encore:
             estado.accion, estado.datos = None, {}
             return None
         campos = accion["campos"]
-        estado.datos[campos[len(estado.datos)][0]] = mensaje.strip()
+        estado.datos[_siguiente_campo(campos, estado.datos)[0]] = mensaje.strip()
         # Lo decide el contexto, no el modelo: por eso la confianza es 1.
         if len(estado.datos) < len(campos):
-            return Respuesta(estado.accion, 1.0, campos[len(estado.datos)][1], False)
-        resumen = "\n".join(f"- {campo}: {valor}" for campo, valor in estado.datos.items())
+            return Respuesta(estado.accion, 1.0, _siguiente_campo(campos, estado.datos)[1], False)
+        resumen = "\n".join(f"- {campo}: {estado.datos[campo]}" for campo, _ in campos)
         lista = Respuesta(estado.accion, 1.0, self._sistema("accion_lista", nombre=accion["nombre"], resumen=resumen), False)
         estado.accion, estado.datos = None, {}
         return lista
