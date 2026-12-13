@@ -2,6 +2,8 @@
 
 Encore es el asistente de PSI, la Plataforma de Servicios Institucionales. Este proyecto es su parte local: un asistente de soporte técnico (opción B de la tarea) que resuelve una lista cerrada de dudas de uso de la plataforma sin modelo de lenguaje: cuenta pendiente, inicio de sesión, aulas y auditorios, estacionamiento, vehículos, cómputo, mantenimiento, pantallas, licencias de Consejo, estado y cancelación de solicitudes, avisos y código de acceso. Cada respuesta sale de las preguntas frecuentes, las rutas o el código de la plataforma (ver `data/DATASET.md`).
 
+Antes, Encore era solo un agente en AWS Lambda que llamaba a Claude Haiku 4.5 en Amazon Bedrock en cada mensaje: unos 6,600 tokens de entrada y 3.6 s por mensaje, aun para preguntas de respuesta fija. Este clasificador es la capa que le faltaba: resuelve lo rutinario en menos de un milisegundo y solo cede al agente lo que lo necesita (detalle en el reporte).
+
 Clasifica la intención de cada mensaje con un modelo entrenado aquí mismo (TF-IDF + regresión logística), sin LLM, sin API externa y sin modelos preentrenados. Mantiene el contexto para entender respuestas cortas como «aula», «sí» o «¿y cómo la cancelo?».
 
 También reconoce ocho acciones que la plataforma hace por su cuenta (reservar un aula o un auditorio; levantar una solicitud de cómputo, de mantenimiento o de sticker; abrir una página; ver las propias solicitudes; marcar los avisos). Para cada una dice qué herramienta de PSI la hace y pide los datos que faltan, uno por turno. Una acción solo se toma con confianza ≥ el umbral de acción; por debajo, o si el mensaje pide varias cosas, se cede al agente completo de Encore. Lo demás que pide datos propios o una acción en la cuenta no lo contesta: lo marca como no atendido.
@@ -17,7 +19,7 @@ src/         preprocesamiento.py   normalización, stopwords, stemming y el Pipe
              respuestas.json       plantillas de respuesta (3 o más variantes por caso)
              pruebas_conversacionales.py   guiones de prueba funcional
 app/         streamlit_app.py, consola.py, servidor.py (HTTP)
-models/      se genera al entrenar
+models/      los dos modelos ya entrenados y config.json (umbrales); src.entrenar los vuelve a generar idénticos
 notebooks/   encore_local.ipynb (todo el proceso, ejecutado)
 docs/        reporte/reporte.pdf, conversaciones.md, resultados.json, figuras/
 tests/       pytest del pipeline, los datos, el diálogo y el servidor
