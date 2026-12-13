@@ -2,22 +2,22 @@
   "modelo_elegido": "regresion_logistica",
   "metricas_prueba": {
     "naive_bayes": {
-      "accuracy": 0.8923076923076924,
-      "precision_macro": 0.9126373626373626,
-      "recall_macro": 0.8923076923076925,
-      "f1_macro": 0.8851370851370852
+      "accuracy": 0.9,
+      "precision_macro": 0.9190476190476191,
+      "recall_macro": 0.8999999999999999,
+      "f1_macro": 0.8955017205017205
     },
     "regresion_logistica": {
       "accuracy": 0.8846153846153846,
-      "precision_macro": 0.8942307692307694,
+      "precision_macro": 0.892948717948718,
       "recall_macro": 0.8846153846153846,
-      "f1_macro": 0.8793983793983795
+      "f1_macro": 0.8820707070707071
     }
   },
   "ruta_acciones_prueba": {
     "umbral": 0.45,
-    "precision": 0.9302325581395349,
-    "cobertura": 0.95
+    "precision": 0.975609756097561,
+    "cobertura": 0.925
   },
   "errores": [
     {
@@ -30,85 +30,85 @@
       "texto": "qué día es hoy",
       "real": "fuera_de_dominio",
       "predicho": "despedida",
-      "confianza": 0.48
+      "confianza": 0.469
     },
     {
       "texto": "cambia el aula de mi reservación del jueves",
       "real": "accion_o_dato_propio",
       "predicho": "accion_reservar_aula",
-      "confianza": 0.507
-    },
-    {
-      "texto": "¿cuántas solicitudes de cómputo tengo abiertas?",
-      "real": "accion_o_dato_propio",
-      "predicho": "accion_ver_solicitudes",
-      "confianza": 0.812
+      "confianza": 0.456
     },
     {
       "texto": "hazme la solicitud de licencia",
       "real": "accion_o_dato_propio",
       "predicho": "licencias_consejo",
-      "confianza": 0.919
+      "confianza": 0.925
     },
     {
       "texto": "con qué correo me meto",
       "real": "iniciar_sesion",
       "predicho": "notificaciones",
-      "confianza": 0.481
+      "confianza": 0.478
     },
     {
       "texto": "necesito el auditorio para una conferencia",
       "real": "reservar_espacio",
       "predicho": "accion_reservar_auditorio",
-      "confianza": 0.905
+      "confianza": 0.908
     },
     {
       "texto": "cómo veo qué salones están libres",
       "real": "reservar_espacio",
       "predicho": "estado_solicitud",
-      "confianza": 0.292
+      "confianza": 0.297
     },
     {
       "texto": "qué piden para prestarme un carro",
       "real": "vehiculo",
       "predicho": "accion_solicitar_estacionamiento",
-      "confianza": 0.488
+      "confianza": 0.382
     },
     {
       "texto": "no enciende mi pc",
       "real": "soporte_computo",
       "predicho": "accion_solicitar_computo",
-      "confianza": 0.437
+      "confianza": 0.454
     },
     {
       "texto": "cómo reporto un foco fundido",
       "real": "mantenimiento",
       "predicho": "accion_solicitar_mantenimiento",
-      "confianza": 0.793
+      "confianza": 0.751
     },
     {
       "texto": "qué significa la campana",
       "real": "notificaciones",
       "predicho": "accion_marcar_avisos",
-      "confianza": 0.265
+      "confianza": 0.224
     },
     {
       "texto": "en qué página está mi pin para entrar",
       "real": "codigo_acceso",
       "predicho": "iniciar_sesion",
-      "confianza": 0.335
+      "confianza": 0.351
     },
     {
       "texto": "solicita que revisen mi computadora, hace ruidos raros",
       "real": "accion_solicitar_computo",
       "predicho": "soporte_computo",
-      "confianza": 0.34
+      "confianza": 0.303
+    },
+    {
+      "texto": "registra mi carro en el estacionamiento",
+      "real": "accion_solicitar_estacionamiento",
+      "predicho": "estacionamiento",
+      "confianza": 0.511
     },
     {
       "texto": "abre el calendario de reservaciones de aulas",
       "real": "accion_abrir_pagina",
       "predicho": "reservar_espacio",
-      "confianza": 0.65
+      "confianza": 0.619
     }
   ]
 }

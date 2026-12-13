@@ -11,7 +11,7 @@ También reconoce ocho acciones que la plataforma hace por su cuenta (reservar u
 ## Estructura
 
 ```
-data/        train.csv (650), test.csv (130), DATASET.md
+data/        train.csv (662), test.csv (130), DATASET.md
 src/         preprocesamiento.py   normalización, stopwords, stemming y el Pipeline TF-IDF
              entrenar.py           GridSearchCV de los dos modelos, elección y umbrales (solo con train)
              evaluar.py            métricas finales con test, matrices y conversaciones de ejemplo
@@ -109,12 +109,12 @@ Conjunto de prueba (130 frases, 26 intenciones), sin umbral:
 
 | Modelo | Accuracy | Precision macro | Recall macro | F1 macro | F1 macro (validación cruzada) |
 |---|---|---|---|---|---|
-| MultinomialNB (α = 0.05) | 0.892 | 0.913 | 0.892 | 0.885 | 0.616 ± 0.027 |
-| LogisticRegression (C = 100) | 0.885 | 0.894 | 0.885 | 0.879 | **0.653 ± 0.030** |
+| MultinomialNB (α = 0.05) | 0.900 | 0.919 | 0.900 | 0.896 | 0.603 ± 0.039 |
+| LogisticRegression (C = 100) | 0.885 | 0.893 | 0.885 | 0.882 | **0.636 ± 0.028** |
 
-Se eligió la regresión logística por su F1 macro en validación cruzada; la elección no usó el conjunto de prueba. En prueba ganó Naive Bayes por una frase, y se reporta tal cual: con 5 frases por intención, cada frase vale 0.8 puntos de exactitud. El umbral de «no sé» (0.42) se ajustó con validación cruzada: es el más alto cuyo F1 queda a menos de una desviación estándar del mejor. Con el umbral, el modelo elegido da F1 macro 0.883 en prueba.
+Se eligió la regresión logística por su F1 macro en validación cruzada; la elección no usó el conjunto de prueba. En prueba ganó Naive Bayes por dos frases, y se reporta tal cual: con 5 frases por intención, cada frase vale 0.8 puntos de exactitud. El umbral de «no sé» (0.40) se ajustó con validación cruzada: es el más alto cuyo F1 queda a menos de una desviación estándar del mejor. Con el umbral, el modelo elegido da F1 macro 0.887 en prueba.
 
-El umbral de acción (0.45) es el más bajo, sin bajar del general, cuya **precisión de ruta** fuera de partición llega a 0.90: de los mensajes que tomarían una acción, cuántos eran esa acción o su duda del mismo tema. En validación cruzada da precisión 0.928 y cobertura 0.685 (parte de las acciones reales que toman su herramienta); en prueba, 0.930 y 0.950. Detalle en `docs/reporte/reporte.pdf` y en el cuaderno.
+El umbral de acción (0.45) es el más bajo, sin bajar del general, cuya **precisión de ruta** fuera de partición llega a 0.90: de los mensajes que tomarían una acción, cuántos eran esa acción o su duda del mismo tema. En validación cruzada da precisión 0.901 y cobertura 0.660 (parte de las acciones reales que toman su herramienta); en prueba, 0.976 y 0.925. Detalle en `docs/reporte/reporte.pdf` y en el cuaderno.
 
 ## Ejemplos de conversación
 

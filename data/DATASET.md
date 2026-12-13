@@ -14,8 +14,10 @@ Son 26 intenciones: 5 de conversación, 13 dudas de PSI y 8 acciones. El bot res
 
 | Archivo | Frases | Por intención | Uso |
 |---|---|---|---|
-| `train.csv` | 650 | 25 | Entrenamiento, búsqueda de hiperparámetros y ajuste de los dos umbrales (validación cruzada) |
+| `train.csv` | 662 | 25 (33 en `estado_solicitud`, 29 en `accion_o_dato_propio`) | Entrenamiento, búsqueda de hiperparámetros y ajuste de los dos umbrales (validación cruzada) |
 | `test.csv` | 130 | 5 | Evaluación final, una sola vez |
+
+Las 12 frases de más se agregaron después de usar Encore en producción, a partir de lo que falló ahí: preguntas por el estado que nombran el servicio («dónde veo mis reservaciones de aulas», «en qué va mi solicitud de mantenimiento»), que se tomaban como «cómo pedirlo», y preguntas por datos propios («cuántas solicitudes de aulas tengo pendientes»), que pedían una aclaración en lugar de cederse. El conjunto de prueba no se tocó.
 
 Formato: CSV en UTF-8 con dos columnas: `texto` (la frase tal como la escribiría una persona) e `intencion` (la etiqueta).
 

@@ -649,3 +649,15 @@ márcalas todas como leídas,accion_marcar_avisos
 quiero limpiar mis notificaciones sin leer,accion_marcar_avisos
 marca la campana como leída,accion_marcar_avisos
 pasa mis avisos a leídos,accion_marcar_avisos
+dónde veo mis reservaciones de aulas,estado_solicitud
+dónde reviso mis reservaciones de auditorio,estado_solicitud
+en qué va mi solicitud de mantenimiento,estado_solicitud
+cómo va mi reporte de cómputo,estado_solicitud
+dónde veo si aprobaron mi sticker de estacionamiento,estado_solicitud
+dónde consulto mis préstamos de vehículo,estado_solicitud
+en qué estado está mi publicación de pantallas,estado_solicitud
+dónde quedaron mis licencias de consejo,estado_solicitud
+cuántas solicitudes de aulas tengo pendientes,accion_o_dato_propio
+cuál es mi próxima reservación de auditorio,accion_o_dato_propio
+cuántos reportes de mantenimiento tengo abiertos,accion_o_dato_propio
+qué solicitudes me faltan por aprobar,accion_o_dato_propio
