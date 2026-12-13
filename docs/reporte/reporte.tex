@@ -1,159 +1,312 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[spanish,es-noquoting]{babel}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=2.3cm]{geometry}
+\usepackage[spanish,es-noquoting,es-tabla]{babel}
+\usepackage{mathpazo}
+\usepackage[scaled=0.85]{berasans}
+\usepackage[scaled=0.85]{beramono}
+\usepackage{microtype}
+\usepackage[left=2.4cm,right=2.4cm,top=2.5cm,bottom=2.3cm,headheight=14pt]{geometry}
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\sloppy
+
+\usepackage{xcolor}
+\definecolor{unamazul}{HTML}{002147}
+\definecolor{unamoro}{HTML}{B5985A}
+\definecolor{accent}{HTML}{1A5276}
+\definecolor{graytext}{HTML}{5D6D7E}
+\definecolor{lightbg}{HTML}{F8F9FA}
+
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
 \usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[most]{tcolorbox}
 \usepackage{hyperref}
-\setlist{nosep,leftmargin=1.4em}
-\setlength{\parskip}{4pt}
-\sloppy
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Encore local: el clasificador de intenciones que le faltaba a PSI},pdfauthor={Erick Daniel Rodríguez Martínez}}
 \graphicspath{{../figuras/}}
 
-\title{Encore: el asistente de PSI con un clasificador de intenciones\\{\large Asistente de soporte técnico para una plataforma institucional (TF-IDF y regresión logística)}}
-\author{Proyecto final de Inteligencia Artificial}
-\date{Diciembre de 2026}
+\setlist{nosep,leftmargin=1.4em,topsep=2pt}
+\captionsetup{font=small,labelfont={bf,color=unamazul},labelsep=period,skip=6pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\color{unamazul}}{\color{unamoro}\thesection}{0.8em}{}[{\color{unamoro}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{6pt}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{accent}}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt}{3pt}
+
+\usepackage{fancyhdr}
+\fancypagestyle{principal}{%
+    \fancyhf{}
+    \fancyhead[L]{\small\color{graytext}\textsc{Encore local}}
+    \fancyhead[R]{\small\color{graytext}\textsc{\nouppercase{\leftmark}}}
+    \fancyfoot[C]{\small\color{graytext}\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\headrule}{\hbox to\headwidth{\color{unamoro}\leaders\hrule height \headrulewidth\hfill}}
+}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+% Recuadro para las cifras que sostienen una decisión.
+\newtcolorbox{dato}[1]{enhanced,breakable,colback=lightbg,colframe=unamazul,boxrule=0pt,leftrule=2.5pt,arc=0pt,
+    left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries\small,coltitle=unamazul,
+    title={#1},attach title to upper={\quad}}
+
+\newcommand{\intencion}[1]{\texttt{#1}}
 
 \begin{document}
-\maketitle
 
-\section{Introducción y problema}
-PSI (Plataforma de Servicios Institucionales) es la plataforma web donde el personal de un instituto universitario pide aulas y auditorios, estacionamiento, vehículos, soporte de cómputo, mantenimiento, publicaciones en pantallas y licencias de Consejo Interno. Las mismas dudas de uso se repiten: dónde se pide algo, dónde se ve cómo va, hasta cuándo se puede cancelar, por qué la cuenta dice «pendiente» o por qué no deja entrar. Todas tienen una respuesta fija, que ya está en las preguntas frecuentes, las rutas y el código de la plataforma. Este proyecto construye un asistente que reconoce la duda en texto libre, contesta con la regla y el enlace correctos y usa el contexto de la conversación para las preguntas de seguimiento.
+% ======================================================================= Portada
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+    \fill[unamazul] (current page.north west) rectangle ([xshift=3.6cm]current page.south west);
+    \fill[unamoro] ([xshift=3.6cm]current page.north west) rectangle ([xshift=3.75cm]current page.south west);
+    \fill[unamoro] (current page.north west) rectangle ([yshift=-3pt]current page.north east);
+    \fill[unamazul!90] (current page.south west) rectangle ([yshift=1.1cm]current page.south east);
+    \node[anchor=center,text=white,font=\footnotesize\scshape] at ([yshift=0.55cm]current page.south) {Ciudad de México \quad$\cdot$\quad diciembre de 2026};
+    \node[rotate=90,anchor=center,text=white,font=\fontsize{9}{11}\selectfont\scshape,opacity=0.6] at ([xshift=0.95cm,yshift=-2cm]current page.west) {Universidad Nacional Autónoma de México};
+    \node[rotate=90,anchor=center,text=unamoro,font=\fontsize{8}{10}\selectfont\scshape,opacity=0.85] at ([xshift=2.3cm,yshift=-2cm]current page.west) {Facultad de Estudios Superiores Aragón};
+    \fill[unamoro,opacity=0.08] ([xshift=-5.5cm,yshift=-5.5cm]current page.north east) circle (4cm);
+    \fill[unamazul,opacity=0.05] ([xshift=-3.5cm,yshift=-3.5cm]current page.north east) circle (2.5cm);
+\end{tikzpicture}
 
-La plataforma ya tiene un asistente, Encore, con un agente sobre un modelo de lenguaje grande que hace trámites. Este proyecto es su parte local, sin modelo de lenguaje. Cada turno del agente cuesta miles de \emph{tokens}, aunque la petición sea tan simple como «muéstrame mis solicitudes». Por eso el clasificador también reconoce ocho \textbf{acciones} frecuentes y elige la herramienta de la plataforma que las hace. Así esas peticiones se atienden sin el modelo grande o con una llamada mínima.
+\hspace*{2.2cm}%
+\begin{minipage}[t][0.86\textheight][t]{0.74\textwidth}
+\vspace*{1.6cm}
+{\large\scshape\color{unamazul} Universidad Nacional Autónoma de México}\\[0.2cm]
+{\normalsize\color{graytext} Facultad de Estudios Superiores Aragón \quad$\cdot$\quad Ingeniería en Computación}
 
-\section{Objetivo y delimitación}
-\textbf{Objetivo.} Clasificar la intención de mensajes en español de México y sostener un diálogo de varios turnos que resuelva dudas de uso de PSI.
+\vspace{1.4cm}
+{\color{unamoro}\rule{\linewidth}{2pt}}\\[0.35cm]
+{\LARGE\bfseries\color{unamazul}\raggedright Encore local: el clasificador de intenciones que le faltaba a PSI\par}
+\vspace{0.3cm}
+{\large\color{accent}\raggedright Un asistente de soporte técnico para una plataforma institucional, con TF-IDF y regresión logística entrenados desde cero\par}
+\vspace{0.3cm}
+{\color{unamoro}\rule{\linewidth}{0.8pt}}
 
-\textbf{Delimitación (opción B: soporte técnico).}
+\vspace{1.2cm}
+{\Large\scshape Reporte técnico}\\[0.2cm]
+{\normalsize\raggedright Proyecto final de Inteligencia Artificial: sistema conversacional con clasificación de intenciones (opción B, soporte técnico informático)\par}
+
+\vfill
+\begin{tabular}{@{}ll}
+    {\normalsize\color{graytext} Presenta:} & {\Large\bfseries Erick Daniel Rodríguez Martínez} \\[0.4cm]
+    {\normalsize\color{graytext} Código:} & {\normalsize\ttfamily github.com/psi-geofisica-unam/encore-local} \\
+\end{tabular}
+\vspace{1.4cm}
+\end{minipage}
+\end{titlepage}
+
+\pagestyle{principal}
+\setcounter{page}{1}
+
+% ======================================================================= 1
+\section{Introducción y planteamiento del problema}
+PSI (Plataforma de Servicios Institucionales) es la plataforma web donde el personal de un instituto universitario pide aulas y auditorios, estacionamiento, vehículos, soporte de cómputo, mantenimiento, publicaciones en pantallas y licencias de Consejo Interno. Las mismas dudas de uso se repiten: dónde se pide algo, dónde se ve cómo va, hasta cuándo se puede cancelar, por qué la cuenta dice «pendiente» o por qué no deja entrar. Todas tienen una respuesta fija, que ya está en las preguntas frecuentes, las rutas y el código de la plataforma.
+
+\subsection{Antecedente: Encore sobre Amazon Bedrock}
+PSI ya tenía un asistente, \textbf{Encore}. Su primera versión era solo un agente: una función de AWS Lambda que, en cada mensaje, llama a Claude Haiku 4.5 en Amazon Bedrock con el catálogo de herramientas de la persona (sus trámites, páginas y formularios). Funciona y hace trámites con confirmación, pero \emph{todo} mensaje pasa por el modelo grande, aunque sea «¿dónde veo mis solicitudes?», cuya respuesta es siempre la misma. Las métricas de CloudWatch del periodo de prueba (14 de octubre al 12 de diciembre de 2026, con el acceso limitado a un grupo reducido de cuentas) muestran el costo de ese diseño \cite{bedrock}:
+
+\begin{dato}{Encore solo con Bedrock, medido.}
+132 mensajes atendidos en 300 llamadas al modelo (2.3 por mensaje, por el ciclo de herramientas); 869\,386 tokens de entrada y 39\,173 de salida, unos \textbf{6\,600 tokens de entrada por mensaje}. A precio de lista del modelo (1 USD por millón de tokens de entrada y 5 por millón de salida) son $\approx$1.07 USD, o \textbf{0.8 centavos de dólar por mensaje}, con \textbf{3.6 s} de espera media por mensaje. El clasificador de este proyecto contesta en \textbf{0.8 ms} en la CPU del servidor, sin costo por mensaje.
+\end{dato}
+
+La cifra absoluta es chica porque pocas cuentas lo usaron. Lo que preocupa es la forma: el costo crece en proporción a cada mensaje y a cada persona. Abrir Encore a las $\sim$600 cuentas del instituto con 10 mensajes al mes cada una costaría, en una estimación lineal, unos 49 USD al mes (590 al año), casi todo en preguntas de respuesta fija. Además, cada pregunta depende de un servicio externo y de su latencia.
+
+\subsection{La pieza que faltaba}
+Lo que le faltaba a PSI era una capa \emph{local} que reconozca la intención y resuelva lo rutinario sin el modelo grande: contestar las dudas de uso, pedir los datos de las acciones frecuentes y \emph{ceder} al agente de Bedrock solo lo que de verdad lo necesita. Este proyecto construye esa capa, \textbf{Encore local}: un clasificador de intenciones entrenado desde cero, un gestor de diálogo con estado y un servicio HTTP que PSI consulta antes que al agente (figura~\ref{fig:flujo}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+    caja/.style={draw=unamazul,fill=lightbg,rounded corners=2pt,align=center,minimum height=0.95cm,inner sep=4pt,line width=0.6pt},
+    clave/.style={caja,draw=unamoro,line width=1pt},
+    flecha/.style={-{Stealth[length=2mm]},color=unamazul,line width=0.6pt}]
+    \node[caja] (psi) {Mensaje\\en PSI};
+    \node[clave,right=0.7cm of psi] (local) {\textbf{Encore local}\\TF-IDF + regresión\\logística y diálogo};
+    \node[caja,right=2.1cm of local,yshift=1.15cm,minimum width=6.6cm] (resp) {Respuesta con regla y enlace (0.8 ms)};
+    \node[caja,right=2.1cm of local,minimum width=6.6cm] (acc) {Acción: PSI la propone para confirmar};
+    \node[caja,right=2.1cm of local,yshift=-1.15cm,minimum width=6.6cm] (agente) {Agente en Bedrock (solo lo cedido)};
+    \draw[flecha] (psi) -- (local);
+    \draw[flecha] (local.east) -- ++(0.35,0) |- node[pos=0.75,above,font=\scriptsize\color{graytext}]{atendido} (resp.west);
+    \draw[flecha] (local.east) -- node[pos=0.68,above,font=\scriptsize\color{graytext}]{acción} (acc.west);
+    \draw[flecha] (local.east) -- ++(0.35,0) |- node[pos=0.75,above,font=\scriptsize\color{graytext}]{no atendido} (agente.west);
+\end{tikzpicture}
+\caption{Encore local decide qué peticiones necesitan el modelo grande.}
+\label{fig:flujo}
+\end{figure}
+
+% ======================================================================= 2
+\section{Objetivo y delimitación del dominio}
+\textbf{Objetivo.} Clasificar la intención de mensajes en español de México y sostener un diálogo de varios turnos que resuelva dudas de uso de PSI, reconociendo cuándo una petición no le toca.
+
+\textbf{Delimitación (opción B: soporte técnico informático).}
 \begin{itemize}
   \item \textbf{Lista cerrada}: 13 dudas de PSI, 8 acciones y 5 intenciones de conversación (26 en total). Lo que no es de PSI se reconoce como ajeno.
-  \item \textbf{Solo respuestas verificables}: cada respuesta sale de una fuente de la plataforma (tabla de la sección~3). Lo que no se pudo confirmar quedó fuera.
-  \item \textbf{No ejecuta nada}: de una acción, el bot solo elige la herramienta y reúne sus datos; la plataforma la propone en una tarjeta y nada se hace sin «Confirmar». Las demás acciones y los datos propios («cancela mi reservación del jueves», «¿cuántos días de licencia me quedan?») van a \texttt{accion\_o\_dato\_propio}, que se cede al asistente completo.
-  \item El clasificador se entrena desde cero con scikit-learn, sin LLM, API externa ni modelos preentrenados. El dataset no tiene datos personales.
+  \item \textbf{Solo respuestas verificables}: cada respuesta sale de una fuente de la plataforma (tabla~\ref{tab:intenciones}). Lo que no se pudo confirmar quedó fuera.
+  \item \textbf{No ejecuta nada}: de una acción, el bot solo elige la herramienta y reúne sus datos; la plataforma la propone en una tarjeta y nada se hace sin «Confirmar». Las demás acciones y los datos propios («cancela mi reservación del jueves», «¿cuántos días de licencia me quedan?») van a \intencion{accion\_o\_dato\_propio}, que se cede al agente.
+  \item El clasificador se entrena desde cero con scikit-learn \cite{sklearn}, sin modelos preentrenados ni API externa. El dataset no tiene datos personales.
 \end{itemize}
 
-\section{Dataset, intenciones y fuentes}
-Se redactaron 650 frases de entrenamiento (25 por intención) y, por separado, 130 de prueba (5 por intención), en CSV con columnas \texttt{texto} e \texttt{intencion}. La redacción se apoyó en un modelo generativo y cada frase se revisó a mano. Se buscó el registro mexicano («mi carro», «apártame») y se agregaron faltas de ortografía. También se incluyeron a propósito pares fronterizos: «¿cómo pido soporte de cómputo?» (duda) frente a «levántame una solicitud de cómputo» (acción) y «cancela mi reservación del jueves» (dato propio). Al agregar las acciones, siete frases que antes eran \texttt{accion\_o\_dato\_propio} y ahora son una de las ocho acciones se movieron a su nueva intención. En su lugar se redactaron frases nuevas, sin repetir ninguna entre entrenamiento y prueba. Una prueba automática verifica que, ya normalizadas, no hay frases repetidas ni frases de prueba en entrenamiento. Los criterios de etiquetado están en \texttt{data/DATASET.md}.
+% ======================================================================= 3
+\section{Diseño del dataset e intenciones}
+Se redactaron 650 frases de entrenamiento (25 por intención) y, por separado, 130 de prueba (5 por intención), en CSV con columnas \texttt{texto} e \texttt{intencion}. La redacción se apoyó en un modelo generativo y cada frase se revisó a mano. Se buscó el registro mexicano («mi carro», «apártame») y se agregaron faltas de ortografía. También se incluyeron a propósito pares fronterizos: «¿cómo pido soporte de cómputo?» (duda) frente a «levántame una solicitud de cómputo» (acción) y «cancela mi reservación del jueves» (dato propio). Una prueba automática verifica que, ya normalizadas, no hay frases repetidas ni frases de prueba en entrenamiento. Los criterios de etiquetado y la fuente de cada respuesta están en \texttt{data/DATASET.md}.
 
-\begin{center}\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}X@{}}
+\begin{table}[htbp]
+\centering\small
+\caption{Intenciones, respuesta y fuente en la plataforma.}
+\label{tab:intenciones}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}X@{}}
 \toprule
-Intención & Respuesta y fuente \\ \midrule
-\texttt{cuenta\_pendiente} & Completar el perfil (sede, área, subárea) activa la cuenta. \emph{Código del perfil, ventana «Completa tu perfil», tutorial.} \\
-\texttt{iniciar\_sesion} & Diagnóstico en 3 pasos: ¿pendiente?, ¿correo institucional?, ¿«Tu cuenta ya no tiene acceso»? \emph{Mensajes del inicio de sesión.} \\
-\texttt{reservar\_espacio} & Pregunta aula o auditorio; da calendario y enlace. \emph{Preguntas frecuentes 1--7, rutas.} \\
-\texttt{estacionamiento} & Sticker por placa y plumas. \emph{Preguntas frecuentes 19--22.} \\
-\texttt{vehiculo} & De 3 a 30 días antes, máximo 15 días, licencia de manejo. \emph{P. F. 23--26.} \\
-\texttt{soporte\_computo}, \texttt{mantenimiento}, \texttt{pantallas} & Enlace y ciclo de cada solicitud; pantallas: imagen o MP4 de hasta 100 MB. \emph{P. F. 11--18.} \\
-\texttt{licencias\_consejo} & 45 días por año; se devuelven si cancela antes del inicio. \emph{P. F. 32--43.} \\
-\texttt{estado\_solicitud}, \texttt{cancelar\_solicitud} & Página «Mis …» y regla de cancelación \emph{del servicio del contexto}. \emph{P. F. de cada servicio.} \\
-\texttt{notificaciones}, \texttt{codigo\_acceso} & Página de avisos (push, marcar leídos); «Mi Código de Acceso» (4 dígitos, uno para todas las puertas). \emph{Páginas de la plataforma.} \\
+\textbf{Intención} & \textbf{Respuesta y fuente} \\ \midrule
+\intencion{cuenta\_pendiente} & Completar el perfil (sede, área, subárea) activa la cuenta. \emph{Código del perfil, ventana «Completa tu perfil».} \\
+\intencion{iniciar\_sesion} & Diagnóstico en 3 pasos: ¿pendiente?, ¿correo institucional?, ¿«Tu cuenta ya no tiene acceso»? \emph{Mensajes del inicio de sesión.} \\
+\intencion{reservar\_espacio} & Pregunta aula o auditorio; da calendario y enlace. \emph{Preguntas frecuentes 1--7.} \\
+\intencion{estacionamiento}, \intencion{vehiculo} & Sticker por placa y plumas; vehículo de 3 a 30 días antes, máximo 15 días, con licencia. \emph{P.~F. 19--26.} \\
+\intencion{soporte\_computo}, \intencion{mantenimiento}, \intencion{pantallas} & Enlace y ciclo de cada solicitud; pantallas: imagen o MP4 de hasta 100 MB. \emph{P.~F. 11--18.} \\
+\intencion{licencias\_consejo} & 45 días por año; se devuelven si cancela antes del inicio. \emph{P.~F. 32--43.} \\
+\intencion{estado\_solicitud}, \intencion{cancelar\_solicitud} & Página «Mis …» y regla de cancelación \emph{del servicio del contexto}. \\
+\intencion{notificaciones}, \intencion{codigo\_acceso} & Página de avisos; «Mi Código de Acceso» (4 dígitos, uno para todas las puertas). \\
 \midrule
-\texttt{accion\_reservar\_aula}, \texttt{\_auditorio}, \texttt{accion\_solicitar\_computo}, \texttt{\_mantenimiento}, \texttt{\_estacionamiento} & Herramienta \texttt{proponer\_solicitud} con el formulario del servicio; pide sus campos obligatorios uno por turno (de 2 en cómputo a 6 en aulas). \emph{Formularios de la plataforma.} \\
-\texttt{accion\_abrir\_pagina}, \texttt{accion\_ver\_solicitudes}, \texttt{accion\_marcar\_avisos} & Herramientas sin datos: la plataforma las hace directo (marcar avisos, tras confirmar). \\
+\intencion{accion\_reservar\_aula}, \intencion{\_auditorio}, \intencion{accion\_solicitar\_computo}, \intencion{\_mantenimiento}, \intencion{\_estacionamiento} & Herramienta \texttt{proponer\_solicitud} con el formulario del servicio; pide sus campos obligatorios uno por turno (de 2 en cómputo a 6 en aulas). \\
+\intencion{accion\_abrir\_pagina}, \intencion{accion\_ver\_solicitudes}, \intencion{accion\_marcar\_avisos} & Herramientas sin datos: la plataforma las hace directo (marcar avisos, tras confirmar). \\
 \midrule
-\texttt{saludo}, \texttt{despedida}, \texttt{reiniciar}, \texttt{fuera\_de\_dominio}, \texttt{accion\_o\_dato\_propio} & Conversación; no atendidas. \\ \bottomrule
+\intencion{saludo}, \intencion{despedida}, \intencion{reiniciar}, \intencion{fuera\_de\_dominio}, \intencion{accion\_o\_dato\_propio} & Conversación; no atendidas. \\ \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
-\section{Procesamiento de texto}
-Todo el procesamiento vive en un único \texttt{Pipeline} de scikit-learn guardado con \texttt{joblib}: Encore local recibe texto crudo y no puede preprocesar distinto que en el entrenamiento.
+% ======================================================================= 4
+\section{Metodología de procesamiento de texto}
+Todo el procesamiento vive en un único \texttt{Pipeline} de scikit-learn guardado con \texttt{joblib}: el servicio recibe texto crudo y no puede preprocesar distinto que en el entrenamiento.
 \begin{enumerate}
   \item \textbf{Normalización}: minúsculas y acentos fuera con \texttt{unicodedata} (NFD y descarte de marcas combinantes), conservando la ñ.
   \item \textbf{Limpieza con expresiones regulares}: se quitan signos; se conservan letras y dígitos («aula 3»).
-  \item \textbf{Tokenización y stopwords}: lista en español basada en la de NLTK, \emph{sin} «no», «sin», «nada» ni «ya»: «no me deja entrar» y «me deja entrar» no deben verse iguales.
-  \item \textbf{Stemming} con \texttt{SnowballStemmer('spanish')}: «cancelo», «cancelar» y «cancelación» comparten la raíz \texttt{cancel}.
-  \item \textbf{Representación}: unión de dos TF-IDF con \texttt{sublinear\_tf}. El primero toma raíces en n-gramas (1,2) (1\,885 rasgos; el bigrama \texttt{no dej} separa «no me deja» de «me deja»). El segundo toma caracteres (3,5) dentro de palabra (6\,401 rasgos), que toleran faltas: «pantayas» y «pantallas» comparten \texttt{pan}, \texttt{ant}, \texttt{nta}.
+  \item \textbf{Tokenización y stopwords}: lista en español basada en la de NLTK \cite{nltk}, \emph{sin} «no», «sin», «nada» ni «ya»: «no me deja entrar» y «me deja entrar» no deben verse iguales.
+  \item \textbf{Stemming} con \texttt{SnowballStemmer('spanish')} \cite{porter}: «cancelo», «cancelar» y «cancelación» comparten la raíz \texttt{cancel}.
+  \item \textbf{Representación}: unión de dos TF-IDF \cite{manning} con \texttt{sublinear\_tf}. El primero toma raíces en n-gramas (1,2) (1\,885 rasgos; el bigrama \texttt{no dej} separa «no me deja» de «me deja»). El segundo toma caracteres (3,5) dentro de palabra (6\,401 rasgos), que toleran faltas: «pantayas» y «pantallas» comparten \texttt{pan}, \texttt{ant}, \texttt{nta}.
 \end{enumerate}
-\textbf{Por qué generaliza.} El modelo no memoriza frases: pondera raíces, pares de raíces y fragmentos de palabra comunes a una intención. «kiero publicar un bideo en las pantayas» no está en el dataset y se clasifica como \texttt{pantallas} con 1.00.
+\textbf{Por qué generaliza.} El modelo no memoriza frases: pondera raíces, pares de raíces y fragmentos de palabra comunes a una intención. «kiero publicar un bideo en las pantayas» no está en el dataset y se clasifica como \intencion{pantallas} con 0.96.
 
-\section{Algoritmos y entrenamiento}
-Dos clasificadores con el \emph{mismo} protocolo (rasgos, validación y métrica):
+% ======================================================================= 5
+\section{Algoritmos y procedimiento de entrenamiento}
+Dos clasificadores \cite{jurafsky} con el \emph{mismo} protocolo (rasgos, validación y métrica):
 \begin{itemize}
   \item \textbf{Línea base}: \texttt{MultinomialNB}, $\alpha \in \{0.01,0.05,0.1,0.3,0.5,1\}$.
   \item \textbf{Modelo fuerte}: \texttt{LogisticRegression} (lbfgs), $C \in \{0.5,1,5,10,30,100\}$.
 \end{itemize}
-\texttt{GridSearchCV} con \texttt{StratifiedKFold} de 5 particiones (semilla 42) y F1 macro, \emph{solo} sobre entrenamiento. Con validación cruzada también se eligió el modelo y se ajustó el umbral del \emph{fallback}. Cada frase de entrenamiento se predijo con un modelo que no la vio (\texttt{cross\_val\_predict}), y lo que quedó bajo cada umbral candidato (0.05 a 0.60) se contó como \texttt{fuera\_de\_dominio}. Con 26 clases la curva es plana al inicio y su máximo está en el umbral mínimo, que nunca diría «no sé». Por eso se tomó el \textbf{umbral más alto cuyo F1 queda a menos de una desviación estándar} de validación (0.030) del mejor: \textbf{0.42}.
+\texttt{GridSearchCV} con \texttt{StratifiedKFold} de 5 particiones (semilla 42) y F1 macro, \emph{solo} sobre entrenamiento. Con validación cruzada también se eligió el modelo y se ajustó el umbral del \emph{fallback}: cada frase de entrenamiento se predijo con un modelo que no la vio (\texttt{cross\_val\_predict}), y lo que quedó bajo cada umbral candidato (0.05 a 0.60) se contó como \intencion{fuera\_de\_dominio}. Con 26 clases la curva es plana al inicio y su máximo está en el umbral mínimo, que nunca diría «no sé». Por eso se tomó el \textbf{umbral más alto cuyo F1 queda a menos de una desviación estándar} (0.030) del mejor: \textbf{0.42}.
 
-\textbf{Umbral de acción.} Con las mismas predicciones fuera de partición se fijó un segundo umbral para las acciones. Equivocarse de herramienta cuesta más que no tomarla: no tomarla solo manda el mensaje al asistente completo. Se mide la \emph{precisión de ruta}: de los mensajes que tomarían una acción, cuántos eran esa acción o su duda del mismo tema. Tomar la acción ante «¿cómo pido un sticker?» abre el mismo formulario que la respuesta enlazaría, y nada se hace sin confirmar. La \emph{cobertura} es la parte de las acciones reales que toma su propia herramienta. Se eligió el umbral más bajo, sin bajar del general, con precisión $\geq 0.90$: \textbf{0.45} (precisión 0.928, cobertura 0.685). Con 0.95 de meta, la cobertura caería a 0.445. El conjunto de prueba se abrió una sola vez, con todo fijado.
+\textbf{Umbral de acción.} Con las mismas predicciones fuera de partición se fijó un segundo umbral. Equivocarse de herramienta cuesta más que no tomarla, que solo manda el mensaje al agente. Se mide la \emph{precisión de ruta}: de los mensajes que tomarían una acción, cuántos eran esa acción o su duda del mismo tema (tomar la acción ante «¿cómo pido un sticker?» abre el mismo formulario que la respuesta enlazaría). La \emph{cobertura} es la parte de las acciones reales que toma su propia herramienta. Se eligió el umbral más bajo, sin bajar del general, con precisión $\geq 0.90$: \textbf{0.45} (precisión 0.928, cobertura 0.685). El conjunto de prueba se abrió una sola vez, con todo fijado. Volver a entrenar produce exactamente los mismos modelos y métricas.
 
-\section{Resultados y comparación}
-\begin{center}\small
+% ======================================================================= 6
+\section{Resultados experimentales y comparación}
+\begin{table}[H]
+\centering\small
+\caption{Validación cruzada (entrenamiento) y prueba independiente (130 frases, sin umbral).}
+\label{tab:resultados}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Modelo & F1 macro CV & Accuracy & Precision m. & Recall m. & F1 macro \\ \midrule
+\textbf{Modelo} & \textbf{F1 macro CV} & \textbf{Accuracy} & \textbf{Precision m.} & \textbf{Recall m.} & \textbf{F1 macro} \\ \midrule
 MultinomialNB ($\alpha=0.05$) & $0.616 \pm 0.027$ & 0.892 & 0.913 & 0.892 & 0.885 \\
 LogisticRegression ($C=100$) & $\mathbf{0.653 \pm 0.030}$ & 0.885 & 0.894 & 0.885 & 0.879 \\ \bottomrule
 \end{tabular}
-\end{center}
-Las cuatro columnas de la derecha son sobre prueba (130 frases), sin umbral. Con el umbral de 0.42, la regresión logística da F1 macro 0.883. Con el umbral de acción ya fijado, la ruta de acciones en prueba tiene precisión 0.930 y cobertura 0.950 (38 de 40 acciones toman su herramienta).
+\end{table}
+Con el umbral de 0.42, la regresión logística da F1 macro 0.883 en prueba. Con el umbral de acción, la ruta de acciones en prueba tiene precisión 0.930 y cobertura 0.950 (38 de 40 acciones toman su herramienta).
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \includegraphics[width=0.49\linewidth]{matriz_naive_bayes.png}\hfill
 \includegraphics[width=0.49\linewidth]{matriz_regresion_logistica.png}
-\end{center}
+\caption{Matrices de confusión en prueba: Naive Bayes (izquierda) y regresión logística (derecha). En el anexo~\ref{anexo:matrices} están a tamaño completo.}
+\end{figure}
 
 \textbf{Elección: regresión logística}, aunque Naive Bayes ganó en prueba por una frase (14 errores contra 15).
 \begin{enumerate}
-  \item La decisión se toma en validación cruzada, con 650 frases y 5 particiones, donde la regresión logística supera a Naive Bayes por más de una desviación. La prueba se usa para medir, no para elegir: cambiar de modelo al ver la prueba sería ajustarse a ella. Además, con 5 frases por intención, una sola frase mueve la exactitud 0.8 puntos.
-  \item El diálogo depende de la confianza, ahora con dos umbrales, y la de Naive Bayes sirve menos para eso. Este modelo supone rasgos independientes, pero aquí la misma evidencia aparece varias veces (la raíz y sus fragmentos), así que la cuenta de más. En prueba su confianza media es 0.97 en aciertos y \emph{0.82 en errores}: casi ningún umbral atraparía sus errores. La de la regresión logística es 0.90 en aciertos y 0.58 en errores, así que los umbrales y la aclaración sí separan.
+  \item La decisión se toma en validación cruzada, con 650 frases y 5 particiones, donde la regresión logística supera a Naive Bayes por más de una desviación. La prueba se usa para medir, no para elegir: cambiar de modelo al verla sería ajustarse a ella. Además, con 5 frases por intención, una sola frase mueve la exactitud 0.8 puntos.
+  \item El diálogo depende de la confianza, con dos umbrales, y la de Naive Bayes sirve menos para eso. Supone rasgos independientes, pero aquí la misma evidencia aparece varias veces (la raíz y sus fragmentos), así que la cuenta de más. En prueba su confianza media es 0.97 en aciertos y \emph{0.82 en errores}: casi ningún umbral atraparía sus errores. La de la regresión logística es 0.90 en aciertos y 0.58 en errores, así que los umbrales y la aclaración sí separan.
 \end{enumerate}
-La validación (0.65) queda muy debajo de la prueba (0.88). En entrenamiento abundan los pares fronterizos entre cada acción, su duda y \texttt{accion\_o\_dato\_propio}, y en cada partición el modelo ve solo 20 frases por intención. En validación, los pares más confundidos son justo cómputo, mantenimiento y estacionamiento contra su acción. La cifra de validación es la estimación prudente.
+La validación (0.65) queda muy debajo de la prueba (0.88): en entrenamiento abundan los pares fronterizos entre cada acción, su duda y \intencion{accion\_o\_dato\_propio}, y en cada partición el modelo ve solo 20 frases por intención. La cifra de validación es la estimación prudente.
 
-\section{Diseño conversacional}
-Cada turno sigue el flujo \emph{recibir $\rightarrow$ procesar $\rightarrow$ clasificar $\rightarrow$ consultar contexto $\rightarrow$ decidir $\rightarrow$ mostrar $\rightarrow$ actualizar estado}. El estado es una máquina de estados con estos \emph{slots}:
+% ======================================================================= 7
+\section{Diseño del sistema conversacional}
+Cada turno sigue el flujo \emph{recibir $\rightarrow$ procesar $\rightarrow$ clasificar $\rightarrow$ consultar contexto $\rightarrow$ decidir $\rightarrow$ mostrar $\rightarrow$ actualizar estado}. El estado guarda estos \emph{slots}: \texttt{servicio} (se llena con cualquier mensaje que lo nombre), \texttt{pregunta\_pendiente} (lo que el bot preguntó), \texttt{paso} (del diagnóstico de inicio de sesión), y \texttt{accion} y \texttt{datos} (la acción en curso y sus campos ya contestados).
 \begin{itemize}
-  \item \texttt{servicio}: se llena con cualquier mensaje que lo nombre y se conserva;
-  \item \texttt{pregunta\_pendiente}: lo que el bot preguntó en el turno anterior;
-  \item \texttt{paso}: en qué paso va el diagnóstico de inicio de sesión;
-  \item \texttt{accion} y \texttt{datos}: la acción cuyos campos se están pidiendo y los ya contestados.
-\end{itemize}
-\begin{itemize}
-  \item \textbf{Saludo con contenido.} Un saludo inicial se quita antes de clasificar si deja al menos dos palabras: «hola, quiero apartar un aula» se clasifica como \texttt{reservar\_espacio}, no como saludo.
-  \item \textbf{Respuestas cortas por contexto.} Con una pregunta pendiente, el mensaje se interpreta primero como su respuesta: «aula» contesta «¿auditorio o aula?» y «sí» contesta «¿le sale que su cuenta está pendiente?». Si no encaja, es un tema nuevo y la pregunta se descarta.
-  \item \textbf{Slot reutilizado.} Tras hablar de aulas, «¿y cómo la cancelo?» responde con la regla y la página de aulas. Si falta el servicio, lo pregunta.
-  \item \textbf{Diagnóstico por pasos.} Cuando no puede entrar, el bot pregunta en orden (\texttt{paso} 1 a 3). La primera respuesta afirmativa lleva a la causa: cuenta pendiente, correo no institucional o cuenta sin acceso. Si las tres son negativas, remite a la administración.
-  \item \textbf{Aclaración}: si las dos intenciones más probables son de PSI, superan el umbral y distan menos de 0.10, pregunta cuál es. Si la confianza es baja pero el mensaje nombra un servicio, pregunta si quiere pedirlo, ver su estado o cancelarlo.
-  \item \textbf{Acciones turno a turno.} Con confianza $\geq 0.45$, una acción responde con la herramienta elegida y pregunta el primer campo que falta. Cada mensaje siguiente se guarda como el dato pedido, hasta mostrar el resumen que la plataforma pondría en la tarjeta de confirmación. «Olvídalo» la abandona; otra acción segura, un reinicio o una despedida la reemplazan. Entre 0.42 y 0.45, la acción se cede como \texttt{accion\_o\_dato\_propio}.
-  \item \textbf{Varias acciones.} El mensaje se parte en «y», comas, punto y coma, fin de frase (punto, signos de cierre), «también», «además», «luego» y «después», y cada parte se clasifica. Si al menos una parte es una acción segura ($\geq 0.45$) y otra pide algo distinto, sea otra acción segura o una duda de PSI sobre el umbral general que no es la del mismo tema, se marca \texttt{varias} y se cede entero: el camino corto hace una sola herramienta. Así «aparta el aula, ábreme avisos» son dos (la segunda parte se clasifica como duda de avisos), pero «aparta el aula y dime cómo se reserva» es una.
-  \item \textbf{Tratamiento de usted.} Todas las respuestas hablan de usted, como el asistente de la plataforma, para que la persona no note qué camino contestó. Una prueba lo verifica; solo se tutea dentro de citas literales de las pantallas de PSI.
-  \item \textbf{Admite que no sabe} bajo el umbral (0.42) y sin pistas; en \texttt{fuera\_de\_dominio} dice que no es su tema.
+  \item \textbf{Saludo con contenido.} Un saludo inicial se quita antes de clasificar si deja al menos dos palabras: «hola, quiero apartar un aula» es \intencion{reservar\_espacio}.
+  \item \textbf{Respuestas cortas por contexto.} Con una pregunta pendiente, el mensaje se interpreta primero como su respuesta: «aula» contesta «¿auditorio o aula?» y «sí» contesta «¿le sale que su cuenta está pendiente?». Si no encaja, es un tema nuevo.
+  \item \textbf{Slot reutilizado.} Tras hablar de aulas, «¿y cómo la cancelo?» responde con la regla y la página de aulas. Si falta el servicio, lo pregunta y lo recuerda.
+  \item \textbf{Diagnóstico por pasos.} Cuando no puede entrar, pregunta en orden; la primera respuesta afirmativa lleva a la causa. Si las tres son negativas, remite a la administración.
+  \item \textbf{Aclaración}: si las dos intenciones más probables son de PSI, superan el umbral y distan menos de 0.10, pregunta cuál es. Con confianza baja pero un servicio nombrado, pregunta si quiere pedirlo, ver su estado o cancelarlo.
+  \item \textbf{Acciones turno a turno.} Con confianza $\geq 0.45$, una acción responde con la herramienta y pregunta el primer campo que falta, hasta mostrar el resumen que la plataforma pondría en la tarjeta de confirmación. «Olvídalo» la abandona; otra acción segura, un reinicio o una despedida la reemplazan.
+  \item \textbf{Varias acciones.} El mensaje se parte en conectores («y», comas, «también», «luego»…) y cada parte se clasifica. Si una parte es acción segura y otra pide algo distinto, se marca \texttt{varias} y se cede entero.
+  \item \textbf{Admite que no sabe} bajo el umbral y sin pistas; en \intencion{fuera\_de\_dominio} dice que no es su tema y ofrece lo que sí atiende.
   \item \textbf{Reinicio} por comando (\texttt{/reiniciar}, botón en Streamlit) o por intención; la despedida también limpia el estado.
-  \item \textbf{Respuestas}: \texttt{respuestas.json} guarda tres variantes por intención, pregunta y mensaje de sistema. Son plantillas que se llenan con los datos del servicio (\texttt{\{crear\}}, \texttt{\{mis\}}, \texttt{\{cancelar\}}) y se elige una al azar.
+  \item \textbf{Respuestas}: \texttt{respuestas.json} guarda tres o más variantes por intención y pregunta, plantillas que se llenan con los datos del servicio (\texttt{\{crear\}}, \texttt{\{mis\}}, \texttt{\{cancelar\}}). Todas hablan de usted, como el asistente de la plataforma.
 \end{itemize}
-Hay tres interfaces sobre el mismo \texttt{dialogo.py}: Streamlit (\texttt{st.chat\_input}, botón «Reiniciar conversación» y panel de contexto), consola y un servicio HTTP con estado por conversación en memoria (expira a los 30 minutos), que en producción corre como el servicio \texttt{psi\_encore-local} del stack de PSI. PSI lo consulta antes que al agente completo de Encore. Si \texttt{atendido} es verdadero, muestra la respuesta. Si llega una acción segura, PSI la hace por su cuenta: abre la página, lista las solicitudes o, para un formulario, pide los argumentos a una llamada mínima del modelo con esa sola herramienta. Lo demás pasa al agente completo. El servicio HTTP no guarda los datos de una acción entre mensajes, porque PSI lleva su propio borrador.
+Hay tres interfaces sobre el mismo \texttt{dialogo.py}: Streamlit (chat, botón «Reiniciar conversación» y panel de contexto), consola y un servicio HTTP con estado por conversación en memoria. En producción corre como el servicio \texttt{psi\_encore-local} del stack de PSI, que lo consulta antes que al agente: si \texttt{atendido} es verdadero muestra la respuesta; si llega una acción segura, PSI la hace por su cuenta; lo demás pasa al agente de Bedrock.
 
+% ======================================================================= 8
 \section{Pruebas funcionales y análisis de errores}
 Los guiones están en \texttt{docs/conversaciones.md} (semilla fija) y se verifican con pytest (34 pruebas).
 \begin{itemize}
   \item \textbf{Tres turnos con contexto}: «quiero apartar un lugar» $\rightarrow$ «¿auditorio o aula?»; «aula» $\rightarrow$ calendario y enlace de aulas; «¿y cómo la cancelo?» $\rightarrow$ regla y página de aulas; «¿y dónde veo si ya me la aprobaron?» $\rightarrow$ «Mis Reservaciones de Aulas».
   \item \textbf{Diagnóstico}: «no me deja entrar» $\rightarrow$ «¿le sale que su cuenta está pendiente?»; «sí» $\rightarrow$ completar el perfil.
-  \item \textbf{Faltas}: «kiero publicar un bideo en las pantayas» $\rightarrow$ \texttt{pantallas} (0.96).
-  \item \textbf{Acción con datos}: «levanta un reporte de cómputo porque mi impresora no imprime» $\rightarrow$ herramienta y «¿qué tipo de servicio?»; «impresión» $\rightarrow$ «describe el problema»; la descripción $\rightarrow$ resumen para confirmar.
-  \item \textbf{Acción abandonada y reemplazada}: «olvídalo» la descarta; «abre la página de mis avisos» a media reservación cambia a \texttt{accion\_abrir\_pagina}.
-  \item \textbf{Varias acciones}: «aparta el auditorio el viernes y marca mis avisos como leídos» y «aparta el aula, ábreme avisos» $\rightarrow$ \texttt{varias}, cedidas.
-  \item \textbf{Acción cedida}: «¿cuántos días de licencia me quedan?» $\rightarrow$ \texttt{accion\_o\_dato\_propio}, no atendida.
-  \item \textbf{Fuera de dominio}: «¿a qué hora abre la cafetería?» $\rightarrow$ no es su tema.
+  \item \textbf{Mensaje que no está en el dataset, con faltas}: «kiero publicar un bideo en las pantayas» $\rightarrow$ \intencion{pantallas} (0.96).
+  \item \textbf{Pregunta ambigua}: «¿dónde veo cómo va mi solicitud?» no dice de qué servicio; el bot lo pregunta, «pantallas» lo completa y «¿y si la quiero cancelar?» ya usa ese servicio.
+  \item \textbf{Acción con datos}: «levanta un reporte de cómputo porque mi impresora no imprime» $\rightarrow$ «¿qué tipo de servicio?»; «impresión» $\rightarrow$ «Describa el problema»; la descripción $\rightarrow$ resumen para confirmar.
+  \item \textbf{Dato propio y fuera de dominio}: «¿cuántos días de licencia me quedan?» $\rightarrow$ se cede al agente; «¿a qué hora abre la cafetería?» $\rightarrow$ no es su tema.
+  \item \textbf{Reinicio}: con «¿auditorio o aula?» pendiente, «olvida lo anterior, empecemos de nuevo» se reconoce como \intencion{reiniciar} (1.00) y borra la pregunta y el servicio.
 \end{itemize}
 
 \textbf{Errores del modelo elegido en prueba (15 de 130).}
 \begin{enumerate}
-  \item \textbf{Acción contra su duda (5 casos, sin costo de ruta).} «necesito el auditorio para una conferencia» $\rightarrow$ \texttt{accion\_reservar\_auditorio} (0.91); «cómo reporto un foco fundido» $\rightarrow$ \texttt{accion\_solicitar\_mantenimiento} (0.79); «no enciende mi pc» $\rightarrow$ \texttt{accion\_solicitar\_computo} (0.44, bajo el umbral de acción: se cede); y al revés, «solicita que revisen mi computadora, hace ruidos raros» $\rightarrow$ \texttt{soporte\_computo} (0.34) y «abre el calendario de reservaciones de aulas» $\rightarrow$ \texttt{reservar\_espacio} (0.65, cuya respuesta enlaza ese calendario). La diferencia está en el modo del verbo (imperativo contra pregunta), y el stemming la borra.
-  \item \textbf{Acción contra dato propio (3 casos).} «cambia el aula de mi reservación del jueves» $\rightarrow$ \texttt{accion\_reservar\_aula} (0.51) es el error de ruta caro: propondría una reservación nueva en lugar de modificar la existente, aunque la tarjeta de confirmación lo deja ver antes de que pase nada. «¿cuántas solicitudes de cómputo tengo abiertas?» $\rightarrow$ \texttt{accion\_ver\_solicitudes} (0.81) muestra la lista, que sí la contesta. «hazme la solicitud de licencia» $\rightarrow$ \texttt{licencias\_consejo} (0.92) explica cómo en vez de cederla.
-  \item \textbf{Otro servicio.} «qué piden para prestarme un carro» $\rightarrow$ \texttt{accion\_solicitar\_estacionamiento} (0.49): \texttt{carr} está casi solo en frases del sticker. Pasa el umbral de acción por 0.04.
-  \item \textbf{«bueno, me despido» $\rightarrow$ \texttt{saludo} (0.97).} \texttt{desp} no existe en entrenamiento y \texttt{buen} está casi solo en saludos.
-  \item \textbf{Confianza baja (5 casos).} «qué día es hoy», «con qué correo me meto», «cómo veo qué salones están libres», «qué significa la campana» y «en qué página está mi pin para entrar» quedan entre 0.27 y 0.48. Los que no llegan a 0.42 terminan en «no entendí» o en una aclaración, no en una respuesta equivocada.
+  \item \textbf{Acción contra su duda (5 casos).} «necesito el auditorio para una conferencia» $\rightarrow$ \intencion{accion\_reservar\_auditorio} (0.91); «cómo reporto un foco fundido» $\rightarrow$ \intencion{accion\_solicitar\_mantenimiento} (0.79); y al revés, «solicita que revisen mi computadora, hace ruidos raros» $\rightarrow$ \intencion{soporte\_computo} (0.34). La diferencia está en el modo del verbo (imperativo contra pregunta), y el stemming la borra. No cuestan: la acción abre el mismo formulario que la duda enlazaría.
+  \item \textbf{Acción contra dato propio (3 casos).} «cambia el aula de mi reservación del jueves» $\rightarrow$ \intencion{accion\_reservar\_aula} (0.51) es el error de ruta caro: propondría una reservación nueva en lugar de modificar la existente, aunque la tarjeta de confirmación lo deja ver antes de que pase nada.
+  \item \textbf{Otro servicio.} «qué piden para prestarme un carro» $\rightarrow$ \intencion{accion\_solicitar\_estacionamiento} (0.49): la raíz \texttt{carr} está casi solo en frases del sticker. Pasa el umbral de acción por 0.04.
+  \item \textbf{«bueno, me despido» $\rightarrow$ \intencion{saludo} (0.97).} \texttt{desp} no existe en entrenamiento y \texttt{buen} está casi solo en saludos.
+  \item \textbf{Confianza baja (5 casos).} «qué significa la campana» o «en qué página está mi pin para entrar» quedan entre 0.27 y 0.48. Los que no llegan a 0.42 terminan en «no entendí» o en una aclaración, no en una respuesta equivocada.
 \end{enumerate}
-\textbf{Error conversacional observado.} «se descompuso la yave del baño» se clasifica como \texttt{soporte\_computo} (0.53) en lugar de \texttt{mantenimiento}. La segunda opción, \texttt{mantenimiento}, queda en 0.23, demasiado lejos para pedir aclaración. La única frase de entrenamiento con \texttt{descompus} y un objeto («se descompuso mi monitor») es de cómputo, y «yave» no se parece a nada del dataset.
 
+% ======================================================================= 9
 \section{Conclusiones y limitaciones}
-Un modelo clásico entrenado con 650 frases alcanza F1 macro 0.879 en prueba (0.653 en validación) sobre 26 intenciones. El diálogo con estado cubre lo que el clasificador no puede solo: respuestas cortas, seguimiento del mismo servicio, un diagnóstico por pasos y los datos de una acción, uno por turno. Las respuestas son verdaderas porque salen de las fuentes de la plataforma, no del modelo. Como enrutador, el clasificador decide en milisegundos qué peticiones necesitan un modelo grande. Con el umbral de acción, 93\,\% de las acciones que toma en prueba van a la herramienta correcta o a su duda del mismo tema. Lo demás lo \emph{cede}.
+Un modelo clásico entrenado con 650 frases alcanza F1 macro 0.879 en prueba (0.653 en validación) sobre 26 intenciones. El diálogo con estado cubre lo que el clasificador no puede solo: respuestas cortas, seguimiento del mismo servicio, un diagnóstico por pasos y los datos de una acción, uno por turno. Las respuestas son verdaderas porque salen de las fuentes de la plataforma, no del modelo.
 
-\textbf{Limitaciones.} (1) El dataset es redactado, no tomado de conversaciones reales. (2) El stemming borra el modo del verbo, que es justo lo que separa una duda de una acción: es el error más frecuente, y la meta de precisión de ruta (0.90) se apoya en que nada se hace sin confirmar. (3) La detección de varias acciones parte el texto con reglas fijas. Se le escapan las acciones sin conector («aparta el aula ábreme avisos»), y una parte que no llega al umbral general no cuenta como pedido. (4) El bot guarda cada dato como texto libre. Validarlo (que el aula exista, que la fecha sea futura) le toca a la plataforma. (5) \texttt{fuera\_de\_dominio} es una clase abierta. (6) El margen de aclaración (0.10) y la meta de 0.90 se fijaron a mano. (7) Si cambia una regla, una ruta o un formulario de PSI, hay que actualizar \texttt{respuestas.json}; no se sincroniza con la plataforma.
+Para PSI, el resultado es la pieza que faltaba en Encore: un enrutador que decide en menos de un milisegundo, y sin costo por mensaje, qué peticiones necesitan el modelo grande. Con el umbral de acción, 93\,\% de las acciones que toma en prueba van a la herramienta correcta o a su duda del mismo tema; lo demás lo \emph{cede} al agente de Bedrock, que deja de pagar por preguntas de respuesta fija.
+
+\textbf{Limitaciones.} (1) El dataset es redactado, no tomado de conversaciones reales; el siguiente paso es reentrenar con los mensajes que PSI registre. (2) El stemming borra el modo del verbo, que es justo lo que separa una duda de una acción. (3) La detección de varias acciones parte el texto con reglas fijas y se le escapan las acciones sin conector. (4) Cada dato de una acción se guarda como texto libre; validarlo le toca a la plataforma. (5) \intencion{fuera\_de\_dominio} es una clase abierta. (6) El margen de aclaración (0.10) y la meta de 0.90 se fijaron a mano. (7) Si cambia una regla o una ruta de PSI, hay que actualizar \texttt{respuestas.json}. (8) El costo de Bedrock se midió con un grupo pequeño de cuentas; la proyección a todo el instituto es lineal y no considera caché.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\small
+\bibitem{sklearn} F.~Pedregosa \emph{et al.}, «Scikit-learn: Machine Learning in Python», \emph{Journal of Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
+\bibitem{manning} C.~D.~Manning, P.~Raghavan y H.~Schütze, \emph{Introduction to Information Retrieval}. Cambridge University Press, 2008.
+\bibitem{jurafsky} D.~Jurafsky y J.~H.~Martin, \emph{Speech and Language Processing}, 3.ª ed. (borrador en línea), capítulos de Naive Bayes y regresión logística.
+\bibitem{porter} M.~F.~Porter, «Snowball: A language for stemming algorithms», 2001. \url{https://snowballstem.org}
+\bibitem{nltk} S.~Bird, E.~Klein y E.~Loper, \emph{Natural Language Processing with Python}. O'Reilly, 2009.
+\bibitem{bedrock} Amazon Web Services, «Amazon Bedrock pricing» y métricas \texttt{AWS/Bedrock} y \texttt{AWS/Lambda} de CloudWatch. \url{https://aws.amazon.com/bedrock/pricing/}
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Matrices de confusión a tamaño completo}
+\label{anexo:matrices}
+Filas: intención real; columnas: intención predicha. Conjunto de prueba (130 frases, 5 por intención), sin umbral.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{matriz_regresion_logistica.png}
+\caption{Regresión logística ($C=100$), el modelo elegido.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{matriz_naive_bayes.png}
+\caption{Naive Bayes multinomial ($\alpha=0.05$), la línea base.}
+\end{figure}
 
 \end{document}
