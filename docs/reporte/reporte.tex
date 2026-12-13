@@ -245,7 +245,7 @@ Cada turno sigue el flujo \emph{recibir $\rightarrow$ procesar $\rightarrow$ cla
   \item \textbf{Slot reutilizado.} Tras hablar de aulas, «¿y cómo la cancelo?» responde con la regla y la página de aulas. Si falta el servicio, lo pregunta y lo recuerda.
   \item \textbf{Diagnóstico por pasos.} Cuando no puede entrar, pregunta en orden; la primera respuesta afirmativa lleva a la causa. Si las tres son negativas, remite a la administración.
   \item \textbf{Aclaración}: si las dos intenciones más probables son de PSI, superan el umbral y distan menos de 0.10, pregunta cuál es. Con confianza baja pero un servicio nombrado, pregunta si quiere pedirlo, ver su estado o cancelarlo.
-  \item \textbf{Acciones turno a turno.} Con confianza $\geq 0.50$, una acción responde con la herramienta y pregunta el primer campo que falta, hasta mostrar el resumen que la plataforma pondría en la tarjeta de confirmación. «Olvídalo» la abandona; otra acción segura, un reinicio o una despedida la reemplazan.
+  \item \textbf{Acciones turno a turno.} Con confianza $\geq 0.50$, una acción responde con la herramienta, toma del mismo mensaje los datos que ya trae (número de aula, día, horario, tipo de evento, placa o la descripción después de «porque», con expresiones regulares) y pregunta el primer campo que falta, hasta mostrar el resumen que la plataforma pondría en la tarjeta de confirmación. «Olvídalo» la abandona; otra acción segura, un reinicio o una despedida la reemplazan.
   \item \textbf{Varias acciones.} El mensaje se parte en conectores («y», comas, «también», «luego»…) y cada parte se clasifica. Si una parte es acción segura y otra pide algo distinto, se marca \texttt{varias} y se cede entero.
   \item \textbf{Léxico de respaldo.} Con confianza baja, una palabra inconfundible del mensaje dice el servicio («hay ratas en el almacén»: mantenimiento; «servidor», «VPN», «cañón»: cómputo) y el verbo, si es su estado o cancelarlo. Si una duda de servicio apenas pasa el umbral (menos de 0.75) y el léxico dice otro servicio, manda el léxico. Una pregunta por sus propios datos con confianza baja («¿quién atendió mi reporte?») se cede al agente.
   \item \textbf{Admite que no sabe} bajo el umbral y sin pistas; en \intencion{fuera\_de\_dominio} dice que no es su tema y ofrece lo que sí atiende.
@@ -256,13 +256,13 @@ Hay tres interfaces sobre el mismo \texttt{dialogo.py}: Streamlit (chat, botón 
 
 % ======================================================================= 8
 \section{Pruebas funcionales y análisis de errores}
-Los guiones están en \texttt{docs/conversaciones.md} (semilla fija) y se verifican con pytest (37 pruebas).
+Los guiones están en \texttt{docs/conversaciones.md} (semilla fija) y se verifican con pytest (38 pruebas). La interfaz de Streamlit muestra ejemplos para empezar, lo que el diálogo recuerda y, bajo cada respuesta, el camino que tomaría en PSI, la intención y la confianza.
 \begin{itemize}
   \item \textbf{Tres turnos con contexto}: «quiero apartar un lugar» $\rightarrow$ «¿auditorio o aula?»; «aula» $\rightarrow$ calendario y enlace de aulas; «¿y cómo la cancelo?» $\rightarrow$ regla y página de aulas; «¿y dónde veo si ya me la aprobaron?» $\rightarrow$ «Mis Reservaciones de Aulas».
   \item \textbf{Diagnóstico}: «no me deja entrar» $\rightarrow$ «¿le sale que su cuenta está pendiente?»; «sí» $\rightarrow$ completar el perfil.
   \item \textbf{Mensaje que no está en el dataset, con faltas}: «kiero publicar un bideo en las pantayas» $\rightarrow$ \intencion{pantallas} (0.99).
   \item \textbf{Pregunta ambigua}: «¿dónde veo cómo va mi solicitud?» no dice de qué servicio; el bot lo pregunta, «pantallas» lo completa y «¿y si la quiero cancelar?» ya usa ese servicio.
-  \item \textbf{Acción con datos}: «levanta un reporte de cómputo porque mi impresora no imprime» $\rightarrow$ «¿qué tipo de servicio?»; «impresión» $\rightarrow$ «Describa el problema»; la descripción $\rightarrow$ resumen para confirmar.
+  \item \textbf{Acción con datos}: «apártame el aula 3 el lunes de 10 a 12» $\rightarrow$ «Ya tengo: aula 3; periodo, el lunes; horario, de 10 a 12» y pregunta solo el tipo de evento; «levanta un reporte de cómputo porque mi impresora no imprime» toma la descripción de lo que sigue a «porque» y pregunta el tipo de servicio; con el último dato, el resumen para confirmar.
   \item \textbf{Dato propio y fuera de dominio}: «¿cuántos días de licencia me quedan?» $\rightarrow$ se cede al agente; «¿a qué hora abre la cafetería?» $\rightarrow$ no es su tema.
   \item \textbf{Reinicio}: con «¿auditorio o aula?» pendiente, «olvida lo anterior, empecemos de nuevo» se reconoce como \intencion{reiniciar} (1.00) y borra la pregunta y el servicio.
 \end{itemize}
