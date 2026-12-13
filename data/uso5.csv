@@ -1,0 +1,79 @@
+texto,intencion
+cuánto tiempo antes pido el aula,reservar_espacio
+qué aulas tienen pizarrón electrónico,reservar_espacio
+cómo reservo un espacio para una presentación,reservar_espacio
+puedo reservar el auditorio para un concierto,reservar_espacio
+qué pasa si llego y la pluma no sube,estacionamiento
+cómo renuevo el sticker,estacionamiento
+puede entrar mi pareja con mi sticker,estacionamiento
+cuánto cuesta el sticker,estacionamiento
+quién maneja si pido la camioneta,vehiculo
+puedo pedir vehículo para mañana,vehiculo
+qué documentos necesito para el vehículo,vehiculo
+los carros tienen seguro,vehiculo
+mi computadora no arranca,soporte_computo
+no me deja guardar archivos,soporte_computo
+el wifi del edificio no funciona,soporte_computo
+mi correo dice buzón lleno,soporte_computo
+necesito una computadora prestada,soporte_computo
+se fue la luz en el laboratorio,mantenimiento
+huele a drenaje en el baño,mantenimiento
+la puerta corrediza no abre,mantenimiento
+se rompió el lavabo,mantenimiento
+hace mucho calor y el aire no sirve,mantenimiento
+cómo se publica algo en las teles,pantallas
+cuántos anuncios puedo poner,pantallas
+el anuncio tiene que ser horizontal,pantallas
+puedo poner un aviso de un seminario externo en las pantallas,pantallas
+cómo se tramita una licencia por congreso,licencias_consejo
+qué es el consejo interno,licencias_consejo
+cuánto tarda el consejo en aprobar una licencia,licencias_consejo
+la licencia afecta mi sueldo,licencias_consejo
+ya me respondieron lo de pantallas? dónde lo veo,estado_solicitud
+cómo veo si ya me aprobaron la camioneta,estado_solicitud
+dónde checo cómo va lo de mantenimiento,estado_solicitud
+mi reservación del auditorio sigue pendiente? dónde veo,estado_solicitud
+cómo cancelo el vehículo,cancelar_solicitud
+cómo cancelo una reservación de aula pendiente,cancelar_solicitud
+ya no voy al congreso cómo cancelo la licencia,cancelar_solicitud
+cómo retiro el reporte de cómputo,cancelar_solicitud
+por qué no me llegan los avisos,notificaciones
+cómo activo los avisos por correo,notificaciones
+qué hago con los avisos viejos,notificaciones
+dónde veo mi código para las puertas,codigo_acceso
+el código sirve en todas las sedes,codigo_acceso
+cómo cambio mi pin,codigo_acceso
+mi perfil está incompleto,cuenta_pendiente
+por qué mi cuenta no está activa,cuenta_pendiente
+qué hago si me equivoqué de subárea,cuenta_pendiente
+no me deja iniciar sesión,iniciar_sesion
+me sale error de acceso,iniciar_sesion
+puedo entrar desde el celular,iniciar_sesion
+reserva el aula 1 el miércoles de 12 a 14,accion_reservar_aula
+consígueme un aula para el martes en la tarde,accion_reservar_aula
+reserva el auditorio el viernes 6 de 9 a 13,accion_reservar_auditorio
+pide el auditorio para mi seminario mensual,accion_reservar_auditorio
+haz un reporte de cómputo porque no arranca mi computadora,accion_solicitar_computo
+solicita una computadora prestada,accion_solicitar_computo
+reporta que huele a drenaje en el baño,accion_solicitar_mantenimiento
+pide que reparen el lavabo,accion_solicitar_mantenimiento
+pide mi tarjeta de estacionamiento,accion_solicitar_estacionamiento
+renueva mi sticker,accion_solicitar_estacionamiento
+abre la página de reservar aula,accion_abrir_pagina
+llévame al calendario de vehículos,accion_abrir_pagina
+muéstrame mis reservaciones de auditorio,accion_ver_solicitudes
+qué trámites de estacionamiento tengo,accion_ver_solicitudes
+marca todos los avisos como leídos,accion_marcar_avisos
+limpia la campana,accion_marcar_avisos
+cuándo vence mi licencia,accion_o_dato_propio
+quién canceló mi reservación,accion_o_dato_propio
+qué comentarios tiene mi solicitud de mantenimiento,accion_o_dato_propio
+hola buenas tardes encore,saludo
+buen día me ayudas,saludo
+gracias por todo,despedida
+ok gracias hasta luego,despedida
+empecemos desde el principio,reiniciar
+borra la conversación,reiniciar
+quién ganó las elecciones,fuera_de_dominio
+cómo se llama el rector,fuera_de_dominio
+recomiéndame un libro,fuera_de_dominio

@@ -1,0 +1,79 @@
+texto,intencion
+quisiera un aula para el próximo semestre cómo la pido,reservar_espacio
+el auditorio tiene micrófonos,reservar_espacio
+dónde se ve qué aulas están ocupadas,reservar_espacio
+cuánto dura una reservación de aula,reservar_espacio
+mi tarjeta de estacionamiento dejó de funcionar,estacionamiento
+cuántos lugares hay en el estacionamiento,estacionamiento
+tengo que renovar el sticker cada año,estacionamiento
+cómo saco tarjeta para mi segundo coche,estacionamiento
+quién me presta una camioneta para campo,vehiculo
+cuál es el máximo de días con el vehículo,vehiculo
+puedo pedir el carro para llevar equipo,vehiculo
+qué hago para usar el vehículo del instituto,vehiculo
+la computadora no reconoce el mouse,soporte_computo
+no tengo red en mi laptop,soporte_computo
+necesito que me cambien la batería de la laptop,soporte_computo
+no puedo acceder a mi correo de la unam,soporte_computo
+el proyector del auditorio no prende,soporte_computo
+se cayó el plafón del baño,mantenimiento
+hay una fuga de gas,mantenimiento
+la puerta del laboratorio rechina mucho,mantenimiento
+no funciona el apagador,mantenimiento
+el refrigerador del laboratorio no enfría,mantenimiento
+cómo hago para que pongan mi anuncio en la pantalla,pantallas
+las pantallas funcionan los fines de semana,pantallas
+qué tipo de archivo aceptan las pantallas,pantallas
+cuánto tarda en salir un anuncio en pantallas,pantallas
+qué necesito para una licencia por estancia académica,licencias_consejo
+quién revisa las licencias,licencias_consejo
+la licencia es por días naturales o hábiles,licencias_consejo
+puedo pedir varias licencias en el año,licencias_consejo
+dónde veo si ya me respondieron la licencia,estado_solicitud
+cómo sé si mi sticker ya está aprobado,estado_solicitud
+dónde veo cómo va mi solicitud de vehículo,estado_solicitud
+ya atendieron lo que pedí a mantenimiento? dónde lo veo,estado_solicitud
+cómo cancelo el apartado de la camioneta,cancelar_solicitud
+cómo quito mi reservación del auditorio,cancelar_solicitud
+puedo cancelar el sticker si vendí el coche,cancelar_solicitud
+cómo cancelo una solicitud pendiente,cancelar_solicitud
+cómo dejo de recibir avisos,notificaciones
+dónde está la campana de avisos,notificaciones
+por qué me llegan notificaciones de cosas que no pedí,notificaciones
+el lector no me deja pasar con mi código,codigo_acceso
+dónde reviso mi código de puertas,codigo_acceso
+mi código sirve para el estacionamiento,codigo_acceso
+cómo dejo de estar pendiente,cuenta_pendiente
+qué hago para que me activen,cuenta_pendiente
+me registré hoy y no puedo hacer nada,cuenta_pendiente
+no puedo entrar con mi cuenta,iniciar_sesion
+cómo entro si soy externo,iniciar_sesion
+me sacó de la sesión,iniciar_sesion
+apártame el aula 5 para el lunes de 11 a 13,accion_reservar_aula
+reserva un aula el sábado en la mañana,accion_reservar_aula
+reserva el auditorio para una mesa redonda el martes,accion_reservar_auditorio
+aparta el auditorio el 3 de junio de 16 a 20,accion_reservar_auditorio
+levanta un reporte porque no tengo red en mi laptop,accion_solicitar_computo
+pide que me cambien la batería de la laptop,accion_solicitar_computo
+reporta la fuga de gas,accion_solicitar_mantenimiento
+pide que arreglen el apagador,accion_solicitar_mantenimiento
+saca mi tarjeta del segundo coche,accion_solicitar_estacionamiento
+solicita el sticker de la moto,accion_solicitar_estacionamiento
+abre mi código de acceso,accion_abrir_pagina
+llévame a la página para pedir licencia,accion_abrir_pagina
+muéstrame mis solicitudes de pantallas,accion_ver_solicitudes
+qué reservaciones de aula tengo,accion_ver_solicitudes
+marca como leído todo,accion_marcar_avisos
+pon mis avisos en leído,accion_marcar_avisos
+quién atendió mi solicitud de cómputo,accion_o_dato_propio
+qué me respondieron de la licencia,accion_o_dato_propio
+por qué está pendiente mi sticker,accion_o_dato_propio
+hola cómo estás,saludo
+buenas noches encore,saludo
+gracias ya está,despedida
+bueno gracias adiós,despedida
+reiniciemos,reiniciar
+empecemos de cero,reiniciar
+cuál es la capital de japón,fuera_de_dominio
+quién pinta mejor,fuera_de_dominio
+cómo hago tortillas,fuera_de_dominio

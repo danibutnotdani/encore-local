@@ -1,0 +1,79 @@
+texto,intencion
+quiero apartar el auditorio para un festival cómo le hago,reservar_espacio
+las aulas se pueden pedir en vacaciones,reservar_espacio
+hay que llevar algo para usar el aula,reservar_espacio
+cómo sé qué aula me conviene,reservar_espacio
+se me venció el sticker del año pasado,estacionamiento
+el estacionamiento tiene horario,estacionamiento
+mi coche no aparece registrado,estacionamiento
+cómo pido lugar para personas con discapacidad,estacionamiento
+quién da mantenimiento a las camionetas,vehiculo
+puedo pedir el vehículo para una sola tarde,vehiculo
+hay que firmar algo para usar el carro oficial,vehiculo
+los vehículos tienen gps,vehiculo
+mi computadora hace un pitido al prender,soporte_computo
+no reconoce mi memoria externa,soporte_computo
+necesito un adaptador para el proyector,soporte_computo
+no puedo conectarme a la red del instituto,soporte_computo
+mi equipo se apaga solo,soporte_computo
+la puerta del baño de mujeres no tiene seguro,mantenimiento
+se cayó un cable del techo,mantenimiento
+el agua sale café,mantenimiento
+hay una barda dañada,mantenimiento
+se rompió la tapa del escusado,mantenimiento
+cómo hago para que mi evento salga en las pantallas,pantallas
+quiero subir un video promocional a pantallas,pantallas
+cada cuánto rotan los anuncios de las pantallas,pantallas
+quién revisa los anuncios antes de publicarlos,pantallas
+la licencia por enfermedad se pide aquí,licencias_consejo
+cuántas licencias sin goce puedo tener,licencias_consejo
+qué hago para irme de sabático,licencias_consejo
+la licencia necesita carta de invitación,licencias_consejo
+cómo reviso si me aprobaron el vehículo del viernes,estado_solicitud
+dónde veo si mi solicitud de licencia está en revisión,estado_solicitud
+dónde aparece el estado de mi sticker,estado_solicitud
+ya me atendieron el reporte de cómputo? dónde lo checo,estado_solicitud
+cómo cancelo el aula de mañana,cancelar_solicitud
+cómo quito la reservación del auditorio de la otra semana,cancelar_solicitud
+quiero retirar mi solicitud de estacionamiento,cancelar_solicitud
+cómo cancelo el reporte de la gotera,cancelar_solicitud
+no me llegó el aviso de mi reservación,notificaciones
+cómo veo todas mis notificaciones,notificaciones
+qué significan los avisos en rojo,notificaciones
+cómo obtengo mi código para el lector,codigo_acceso
+el código me deja entrar a cualquier hora,codigo_acceso
+mi código no abre el edificio de al lado,codigo_acceso
+cuánto tarda la activación de la cuenta,cuenta_pendiente
+completé todo y sigue diciendo pendiente,cuenta_pendiente
+me pide escoger subárea y no la encuentro,cuenta_pendiente
+no puedo entrar con mi usuario,iniciar_sesion
+se me olvidó con qué cuenta me registré,iniciar_sesion
+me sale página en blanco al entrar,iniciar_sesion
+resérvame el aula 1 para el martes de 15 a 17,accion_reservar_aula
+reserva un salón para un curso el sábado,accion_reservar_aula
+apártame el auditorio el 25 para una presentación de libro,accion_reservar_auditorio
+reserva el auditorio el próximo lunes en la mañana,accion_reservar_auditorio
+pide soporte porque mi equipo se apaga solo,accion_solicitar_computo
+solicita un adaptador para el proyector,accion_solicitar_computo
+reporta que el agua sale café,accion_solicitar_mantenimiento
+pide que pongan seguro a la puerta del baño,accion_solicitar_mantenimiento
+pide el sticker para la camioneta de mi esposo,accion_solicitar_estacionamiento
+renueva mi tarjeta del estacionamiento,accion_solicitar_estacionamiento
+abre la página de notificaciones,accion_abrir_pagina
+llévame al calendario de auditorios,accion_abrir_pagina
+enséñame mis solicitudes pendientes,accion_ver_solicitudes
+qué licencias he pedido,accion_ver_solicitudes
+marca las notificaciones,accion_marcar_avisos
+pon en leído todo lo de la campana,accion_marcar_avisos
+por qué me rechazaron el sticker,accion_o_dato_propio
+cuándo me asignan técnico,accion_o_dato_propio
+quién revisó mi licencia,accion_o_dato_propio
+hola qué tal buenos días,saludo
+holi encore,saludo
+gracias fue de ayuda,despedida
+hasta luego encore,despedida
+olvida lo anterior,reiniciar
+iniciemos de nuevo,reiniciar
+qué clima hará mañana,fuera_de_dominio
+cómo se dice gracias en francés,fuera_de_dominio
+quién escribió don quijote,fuera_de_dominio

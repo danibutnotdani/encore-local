@@ -1,0 +1,79 @@
+texto,intencion
+cómo pido un aula para un examen extraordinario,reservar_espacio
+el auditorio tiene estacionamiento para invitados,reservar_espacio
+cuántas personas caben en el aula 2,reservar_espacio
+quiero usar el auditorio en la noche se puede,reservar_espacio
+se me rompió el sticker,estacionamiento
+cuánto tiempo dura vigente el sticker,estacionamiento
+la tarjeta de la pluma se desmagnetizó,estacionamiento
+puede entrar un taxi al instituto,estacionamiento
+cómo pido la camioneta para una brigada,vehiculo
+hay vehículos con remolque,vehiculo
+qué hago si se poncha una llanta del vehículo oficial,vehiculo
+se puede pedir vehículo con un día de anticipación,vehiculo
+mi computadora no tiene sonido,soporte_computo
+no me reconoce la cámara web,soporte_computo
+necesito que me instalen una impresora nueva,soporte_computo
+se cayó el sistema de correo,soporte_computo
+mi pantalla se ve con rayas,soporte_computo
+la cisterna está vacía,mantenimiento
+se quemó un foco del laboratorio,mantenimiento
+el piso del pasillo está mojado,mantenimiento
+la puerta del cubículo 4 no abre con la llave,mantenimiento
+hay un nido de avispas,mantenimiento
+cómo publico un aviso de convocatoria en pantallas,pantallas
+las pantallas del edificio b funcionan,pantallas
+mi video para pantallas pesa 200 mb qué hago,pantallas
+cuándo se quita mi anuncio de las pantallas,pantallas
+puedo pedir licencia para cuidar a un familiar,licencias_consejo
+qué hago si mi licencia se empalma con clases,licencias_consejo
+dónde se consulta el reglamento de licencias,licencias_consejo
+las licencias cuentan fines de semana,licencias_consejo
+cómo veo si me autorizaron el sticker,estado_solicitud
+dónde reviso si ya está aprobada mi reservación de aula,estado_solicitud
+mi solicitud de cómputo dice asignada qué significa,estado_solicitud
+dónde veo el seguimiento de mi licencia,estado_solicitud
+cómo cancelo el vehículo que pedí para el lunes,cancelar_solicitud
+quiero dar de baja mi reservación del auditorio,cancelar_solicitud
+cómo anulo una solicitud de pantallas,cancelar_solicitud
+cómo cancelo el ticket de la impresora,cancelar_solicitud
+no me llegan avisos al teléfono,notificaciones
+dónde activo los avisos,notificaciones
+qué hago con tantas notificaciones,notificaciones
+mi código no sirve en la noche,codigo_acceso
+dónde encuentro el código de acceso a puertas,codigo_acceso
+el código es personal,codigo_acceso
+cuánto tiempo tengo para completar mi perfil,cuenta_pendiente
+cómo cambio mi área de adscripción,cuenta_pendiente
+por qué sigo como pendiente,cuenta_pendiente
+no me deja entrar con mi correo,iniciar_sesion
+me aparece cuenta deshabilitada,iniciar_sesion
+puedo entrar desde fuera de la unam,iniciar_sesion
+reserva el aula 2 el lunes 16 de 10 a 12,accion_reservar_aula
+apártame un salón para una plática el viernes,accion_reservar_aula
+reserva el auditorio para la conferencia del 30,accion_reservar_auditorio
+aparta el auditorio para un concierto el sábado,accion_reservar_auditorio
+pide soporte porque mi computadora no tiene sonido,accion_solicitar_computo
+solicita que me instalen la impresora nueva,accion_solicitar_computo
+reporta el nido de avispas,accion_solicitar_mantenimiento
+pide que cambien el foco del laboratorio,accion_solicitar_mantenimiento
+saca un sticker para mi moto,accion_solicitar_estacionamiento
+tramita la tarjeta del estacionamiento de mi coche nuevo,accion_solicitar_estacionamiento
+abre la página de mi código,accion_abrir_pagina
+llévame a licencias,accion_abrir_pagina
+muéstrame mis solicitudes de mantenimiento,accion_ver_solicitudes
+qué reservaciones de auditorio he hecho,accion_ver_solicitudes
+marca todos mis avisos como leídos por favor,accion_marcar_avisos
+limpia las notificaciones,accion_marcar_avisos
+quién me asignó el aula,accion_o_dato_propio
+por qué me cancelaron el vehículo,accion_o_dato_propio
+cuándo me contestan del sticker,accion_o_dato_propio
+hola buen día,saludo
+qué tal encore buenas,saludo
+gracias encore ya terminé,despedida
+muy bien gracias adiós,despedida
+reinicia la conversación por favor,reiniciar
+empecemos de nuevo encore,reiniciar
+cuál es el océano más grande,fuera_de_dominio
+cómo hago una presentación bonita,fuera_de_dominio
+quién ganó el oscar,fuera_de_dominio

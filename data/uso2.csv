@@ -1,0 +1,129 @@
+texto,intencion
+quisiera saber cómo se aparta un aula,reservar_espacio
+para el congreso necesito el auditorio qué hago,reservar_espacio
+el auditorio se puede usar los sábados,reservar_espacio
+cómo veo qué días está ocupado el auditorio,reservar_espacio
+qué tengo que llenar para un salón,reservar_espacio
+para quién son las aulas del instituto,reservar_espacio
+es muy difícil reservar un aula?,reservar_espacio
+mi carro no tiene sticker cómo lo saco,estacionamiento
+por qué no se levanta la pluma,estacionamiento
+el estacionamiento es para todos?,estacionamiento
+qué pasa si no tengo sticker,estacionamiento
+vendí mi carro qué hago con el sticker,estacionamiento
+mi credencial no abre la pluma,estacionamiento
+quiero ir a un muestreo en camioneta cómo la pido,vehiculo
+los vehículos tienen gasolina incluida,vehiculo
+quién puede pedir vehículos,vehiculo
+se puede pedir chofer,vehiculo
+qué pasa si choco el carro oficial,vehiculo
+cómo aparto la suburban,vehiculo
+mi computadora se reinicia sola,soporte_computo
+no puedo instalar un programa,soporte_computo
+se me olvidó la contraseña de mi computadora,soporte_computo
+necesito un cable de red,soporte_computo
+el escáner no funciona,soporte_computo
+mi correo no sincroniza,soporte_computo
+el internet está muy lento en el edificio,soporte_computo
+se inundó el sótano,mantenimiento
+la regadera del laboratorio no sirve,mantenimiento
+hay un vidrio roto,mantenimiento
+falta jabón en los baños,mantenimiento
+el piso está levantado,mantenimiento
+no prende la luz del pasillo,mantenimiento
+la tubería hace ruido,mantenimiento
+qué se puede publicar en las pantallas,pantallas
+cómo hago que salga mi cartel en la tele de la entrada,pantallas
+las pantallas tienen sonido,pantallas
+a qué hora se ven las pantallas,pantallas
+quiero anunciar una conferencia en las pantallas,pantallas
+puedo publicar un gif en pantallas,pantallas
+cómo solicito ausentarme por un mes,licencias_consejo
+qué es una licencia con goce,licencias_consejo
+me invitaron a dar un curso fuera qué permiso pido,licencias_consejo
+dónde se pide la licencia para viajar,licencias_consejo
+el consejo cuándo responde las licencias,licencias_consejo
+qué hago para una estancia de investigación,licencias_consejo
+dónde checo si ya autorizaron mi aula,estado_solicitud
+me contestaron lo del sticker? dónde veo,estado_solicitud
+cómo sé el estado de lo que pedí a cómputo,estado_solicitud
+ya revisaron mi licencia? cómo lo checo,estado_solicitud
+dónde veo si ya me asignaron la camioneta,estado_solicitud
+mi solicitud de mantenimiento en qué va,estado_solicitud
+ya pasó mi anuncio a aprobado? dónde lo veo,estado_solicitud
+quiero cancelar lo que pedí,cancelar_solicitud
+cómo echo para atrás una reservación,cancelar_solicitud
+cómo cancelo mi apartado de auditorio,cancelar_solicitud
+cómo cancelo el ticket de cómputo,cancelar_solicitud
+se puede cancelar una licencia aprobada,cancelar_solicitud
+quiero quitar mi anuncio antes de tiempo,cancelar_solicitud
+no recibo nada de psi en mi correo,notificaciones
+cómo hago que me lleguen avisos al cel,notificaciones
+qué son los avisos de la campana,notificaciones
+por qué tengo tantas notificaciones,notificaciones
+me llegó un correo de psi es real?,notificaciones
+cómo veo mi pin de acceso,codigo_acceso
+el código lo puedo compartir,codigo_acceso
+no me abre la puerta con mi código,codigo_acceso
+cómo saco un código nuevo para el lector,codigo_acceso
+qué hago para entrar al edificio en fin de semana,codigo_acceso
+mi cuenta sigue en pendiente,cuenta_pendiente
+qué datos piden para activar la cuenta,cuenta_pendiente
+me pide mi teléfono y mi área,cuenta_pendiente
+no sé en qué sede estoy,cuenta_pendiente
+me sale una ventana de bienvenida que no puedo cerrar,cuenta_pendiente
+no me deja entrar con mi correo de la unam,iniciar_sesion
+me dice acceso denegado al entrar,iniciar_sesion
+el login no funciona,iniciar_sesion
+puedo entrar con hotmail,iniciar_sesion
+se queda cargando el inicio de sesión,iniciar_sesion
+aparta el aula 1 para el viernes a las 10,accion_reservar_aula
+consígueme el aula 3 el martes 4 de 9 a 13,accion_reservar_aula
+reserva un salón para un examen el lunes,accion_reservar_aula
+apártame un aula para mañana en la mañana,accion_reservar_aula
+reserva el auditorio el 2 de marzo de 10 a 14,accion_reservar_auditorio
+aparta el auditorio para un homenaje,accion_reservar_auditorio
+consígueme el auditorio para el simposio,accion_reservar_auditorio
+haz un reporte de cómputo porque no prende el proyector,accion_solicitar_computo
+pide que revisen mi conexión a internet,accion_solicitar_computo
+solicita soporte porque mi laptop no carga,accion_solicitar_computo
+reporta a mantenimiento que se tapó el lavabo,accion_solicitar_mantenimiento
+pide que arreglen la luz del pasillo,accion_solicitar_mantenimiento
+levanta un reporte por el vidrio roto,accion_solicitar_mantenimiento
+sácame el sticker para mi coche nuevo,accion_solicitar_estacionamiento
+haz mi solicitud de tarjeta de estacionamiento,accion_solicitar_estacionamiento
+registra mi moto en el estacionamiento,accion_solicitar_estacionamiento
+llévame a pedir un vehículo,accion_abrir_pagina
+abre la página del calendario de aulas,accion_abrir_pagina
+ve a mis solicitudes de pantallas,accion_abrir_pagina
+llévame al formulario de mantenimiento,accion_abrir_pagina
+muéstrame lo que tengo pedido,accion_ver_solicitudes
+enséñame mis reservaciones,accion_ver_solicitudes
+qué solicitudes he hecho,accion_ver_solicitudes
+lista mis solicitudes de cómputo,accion_ver_solicitudes
+marca como leídas mis notificaciones,accion_marcar_avisos
+quita los pendientes de la campana,accion_marcar_avisos
+ya vi todo márcalo como leído,accion_marcar_avisos
+cuántas reservaciones tengo aprobadas,accion_o_dato_propio
+por qué me rechazaron la licencia,accion_o_dato_propio
+quién está viendo mi reporte,accion_o_dato_propio
+cambia mi reservación al martes,accion_o_dato_propio
+cuándo tengo que entregar el vehículo,accion_o_dato_propio
+qué me falta para que aprueben mi solicitud,accion_o_dato_propio
+holi,saludo
+buen día encore,saludo
+hola quién eres,saludo
+buenas,saludo
+muchas gracias,despedida
+gracias hasta luego,despedida
+eso es todo gracias,despedida
+chao,despedida
+empecemos otra vez,reiniciar
+borra todo y empecemos,reiniciar
+nueva plática,reiniciar
+cuál es el precio del dólar,fuera_de_dominio
+quién descubrió américa,fuera_de_dominio
+cómo cocino arroz,fuera_de_dominio
+cuántos habitantes tiene méxico,fuera_de_dominio
+recomiéndame una serie,fuera_de_dominio
+cuánto mide el popocatépetl,fuera_de_dominio

@@ -1,0 +1,96 @@
+texto,intencion
+oigan cómo se aparta el auditorio chico,reservar_espacio
+qué requisitos hay para pedir un aula,reservar_espacio
+el aula se puede pedir por horas,reservar_espacio
+quiero hacer una junta dónde pido sala,reservar_espacio
+hay que pagar por usar el auditorio,reservar_espacio
+mi sticker ya no sirve qué hago,estacionamiento
+cómo consigo lugar para estacionarme,estacionamiento
+traje a un invitado puede entrar en coche,estacionamiento
+qué pasa si pierdo el tarjetón,estacionamiento
+la pluma de salida está trabada,estacionamiento
+cómo pido una van para mis alumnos,vehiculo
+el vehículo oficial se puede usar en fin de semana,vehiculo
+con cuántos días aparto la camioneta,vehiculo
+quién autoriza los vehículos,vehiculo
+mi laptop no enciende,soporte_computo
+no me aparece la impresora,soporte_computo
+necesito que me respalden la información,soporte_computo
+la computadora del laboratorio está bloqueada,soporte_computo
+no puedo conectarme a la vpn,soporte_computo
+se zafó la puerta del clóset,mantenimiento
+el boiler no calienta,mantenimiento
+hay un foco parpadeando,mantenimiento
+se trabó la cortina del salón,mantenimiento
+hay basura acumulada en el pasillo,mantenimiento
+cómo pongo información en las pantallas del instituto,pantallas
+quién ve lo que pongo en pantallas,pantallas
+puedo anunciar una defensa de tesis en pantallas,pantallas
+las pantallas pasan videos con audio,pantallas
+quiero ir a una escuela de verano qué trámite hago,licencias_consejo
+cuántos días al año me puedo ausentar,licencias_consejo
+la licencia se pide antes o después del viaje,licencias_consejo
+qué pasa con mis clases si pido licencia,licencias_consejo
+ya vieron mi solicitud del vehículo,estado_solicitud
+dónde aparece si ya aprobaron mi reservación,estado_solicitud
+cómo veo el avance de mi reporte de cómputo,estado_solicitud
+dónde checo si mi sticker ya salió,estado_solicitud
+ya autorizaron mi licencia? dónde lo veo,estado_solicitud
+cómo cancelo el auditorio que pedí,cancelar_solicitud
+puedo cancelar la reservación el mismo día,cancelar_solicitud
+cómo retiro mi solicitud de vehículo,cancelar_solicitud
+ya no necesito soporte cómo cancelo,cancelar_solicitud
+me equivoqué al pedir el aula cómo la quito,cancelar_solicitud
+dónde veo los mensajes que me manda psi,notificaciones
+por qué no me suena el celular con los avisos,notificaciones
+cómo desactivo los correos de psi,notificaciones
+qué es el número en la campanita,notificaciones
+el código me lo mandan por correo,codigo_acceso
+cada cuánto cambia el código de las puertas,codigo_acceso
+mi código no funciona en el edificio nuevo,codigo_acceso
+dónde está mi pin,codigo_acceso
+llevo días con la cuenta pendiente,cuenta_pendiente
+qué pongo en sobrenombre,cuenta_pendiente
+cómo termino mi registro,cuenta_pendiente
+me pide llenar un perfil qué pongo,cuenta_pendiente
+no puedo acceder a psi,iniciar_sesion
+cómo inicio sesión si no tengo correo de la unam,iniciar_sesion
+me aparece un error al entrar,iniciar_sesion
+psi no me reconoce,iniciar_sesion
+apártame el aula 4 el jueves 12 de 16 a 18,accion_reservar_aula
+reserva un aula para mi asesoría del viernes,accion_reservar_aula
+quiero el aula 2 mañana de 8 a 10 apártala,accion_reservar_aula
+reserva el auditorio para mi seminario del 8 de mayo,accion_reservar_auditorio
+pídeme el auditorio el jueves para una premiación,accion_reservar_auditorio
+levanta una solicitud de cómputo porque no tengo red,accion_solicitar_computo
+pide que instalen el programa arcgis en mi compu,accion_solicitar_computo
+reporta que el boiler no calienta,accion_solicitar_mantenimiento
+haz una solicitud para que limpien el pasillo,accion_solicitar_mantenimiento
+pide un sticker para mi camioneta,accion_solicitar_estacionamiento
+tramita la tarjeta del estacionamiento para mi coche,accion_solicitar_estacionamiento
+llévame a la página de licencias,accion_abrir_pagina
+abre el formulario de estacionamiento,accion_abrir_pagina
+ve al calendario de reservaciones,accion_abrir_pagina
+qué tengo solicitado,accion_ver_solicitudes
+muéstrame mis apartados de vehículo,accion_ver_solicitudes
+enséñame mis solicitudes de estacionamiento,accion_ver_solicitudes
+marca mis notificaciones como vistas,accion_marcar_avisos
+ya revisé los avisos pásalos a leídos,accion_marcar_avisos
+cuándo es mi reservación del auditorio,accion_o_dato_propio
+quién me aprobó el vehículo,accion_o_dato_propio
+cuántos reportes de cómputo he hecho,accion_o_dato_propio
+mueve mi reservación al viernes,accion_o_dato_propio
+hola buenos días encore,saludo
+qué tal encore,saludo
+buenas tardes me puedes ayudar,saludo
+gracias encore,despedida
+eso sería todo,despedida
+adiós y gracias,despedida
+reinicia por favor,reiniciar
+empezar de nuevo,reiniciar
+olvida esta conversación,reiniciar
+quién ganó la última copa,fuera_de_dominio
+cuál es el río más largo,fuera_de_dominio
+cómo cambio una llanta,fuera_de_dominio
+dame una receta de mole,fuera_de_dominio
+cuál es el mejor celular,fuera_de_dominio

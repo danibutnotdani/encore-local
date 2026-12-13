@@ -1,0 +1,79 @@
+texto,intencion
+qué tan seguido puedo reservar el auditorio,reservar_espacio
+dónde veo los horarios libres de las aulas,reservar_espacio
+el aula tiene computadoras,reservar_espacio
+necesito una sala para una videoconferencia,reservar_espacio
+me cambiaron el coche cómo actualizo el registro,estacionamiento
+el sticker se pone en el vidrio,estacionamiento
+qué hago si la pluma no lee mi tarjeta,estacionamiento
+pueden entrar visitas con su carro,estacionamiento
+hay camionetas 4x4 para campo,vehiculo
+el instituto presta autos para congresos,vehiculo
+qué pasa si regreso tarde la camioneta,vehiculo
+quién paga la gasolina de la salida de campo,vehiculo
+mi laptop se sobrecalienta,soporte_computo
+no puedo descargar archivos,soporte_computo
+necesito una cuenta en el servidor de cómputo,soporte_computo
+el teléfono de mi oficina no da tono,soporte_computo
+la impresora imprime manchado,soporte_computo
+se cayó el falso plafón,mantenimiento
+la llave de la cocineta no cierra,mantenimiento
+hay un corto en el enchufe,mantenimiento
+el aire acondicionado gotea,mantenimiento
+huele a humedad en el archivo,mantenimiento
+se puede anunciar un examen de grado en las pantallas,pantallas
+las pantallas muestran avisos de otros institutos,pantallas
+qué tamaño de letra conviene para las pantallas,pantallas
+cómo cambio el archivo que subí a pantallas,pantallas
+qué licencia pido para un posdoc,licencias_consejo
+la licencia se puede pedir por horas,licencias_consejo
+quién firma las licencias,licencias_consejo
+tengo que informar al consejo si salgo un día,licencias_consejo
+ya me autorizaron el aula del lunes? dónde lo veo,estado_solicitud
+dónde veo si mi reporte de mantenimiento ya está cerrado,estado_solicitud
+cómo sé si ya me aprobaron pantallas,estado_solicitud
+dónde reviso el avance de mi licencia,estado_solicitud
+cómo libero el auditorio que pedí,cancelar_solicitud
+cómo deshago mi solicitud de vehículo,cancelar_solicitud
+quiero cancelar el sticker de mi coche viejo,cancelar_solicitud
+cómo retiro la solicitud de cómputo,cancelar_solicitud
+no me notifican cuando me aprueban,notificaciones
+dónde se ven las notificaciones antiguas,notificaciones
+puedo silenciar los avisos,notificaciones
+se puede cambiar el código de acceso,codigo_acceso
+el pin es el mismo para el estacionamiento,codigo_acceso
+mi código dejó de funcionar,codigo_acceso
+sigo con la cuenta pendiente,cuenta_pendiente
+cómo corrijo mi sede,cuenta_pendiente
+qué pasa si no completo el perfil,cuenta_pendiente
+no me deja entrar a la plataforma,iniciar_sesion
+entro pero me saca enseguida,iniciar_sesion
+cómo entro con otra cuenta,iniciar_sesion
+resérvame el aula 3 el jueves 20 de 9 a 11,accion_reservar_aula
+aparta un salón para un examen mañana a las 10,accion_reservar_aula
+reserva el auditorio para la bienvenida de alumnos,accion_reservar_auditorio
+aparta el auditorio el martes 3 de 10 a 14,accion_reservar_auditorio
+levanta un ticket porque mi laptop se sobrecalienta,accion_solicitar_computo
+pide que me den cuenta en el servidor,accion_solicitar_computo
+reporta el corto en el enchufe,accion_solicitar_mantenimiento
+pide que arreglen el plafón,accion_solicitar_mantenimiento
+solicita sticker para mi coche nuevo,accion_solicitar_estacionamiento
+pide la tarjeta de estacionamiento de mi esposa,accion_solicitar_estacionamiento
+abre la página de reservar auditorio,accion_abrir_pagina
+llévame a mi perfil,accion_abrir_pagina
+qué solicitudes tengo abiertas,accion_ver_solicitudes
+muéstrame mis reportes de cómputo,accion_ver_solicitudes
+marca todas las notificaciones como leídas ya,accion_marcar_avisos
+quita los avisos sin leer,accion_marcar_avisos
+quién aprobó mi reservación,accion_o_dato_propio
+cuándo me contestan la licencia,accion_o_dato_propio
+qué observación tiene mi solicitud de pantallas,accion_o_dato_propio
+holaa,saludo
+buenos días encore,saludo
+gracias encore eres muy útil,despedida
+eso es todo por hoy,despedida
+empecemos otra conversación,reiniciar
+borra lo que te dije,reiniciar
+qué hora es en españa,fuera_de_dominio
+cómo hago un currículum,fuera_de_dominio
+cuál es el planeta más grande,fuera_de_dominio

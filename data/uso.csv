@@ -1,0 +1,151 @@
+texto,intencion
+oye y como le hago para apartar el aula 4,reservar_espacio
+necesito un salón para dar clase el jueves como lo pido,reservar_espacio
+donde reservo el auditorio tlaloc,reservar_espacio
+se puede apartar un auditorio para un seminario,reservar_espacio
+k necesito para reservar un aula,reservar_espacio
+como veo si el auditorio esta libre el viernes,reservar_espacio
+que aulas hay disponibles para reservar,reservar_espacio
+quiero dar un curso necesito espacio,reservar_espacio
+como pido el auditorio para un evento externo,reservar_espacio
+hay que pedir con anticipación las aulas?,reservar_espacio
+el calendario de las aulas donde esta,reservar_espacio
+puedo reservar un aula todos los lunes del semestre,reservar_espacio
+como pido un sticker para mi coche,estacionamiento
+que necesito para entrar con mi carro al instituto,estacionamiento
+no me abre la pluma del estacionamiento,estacionamiento
+perdí mi tarjeta del estacionamiento que hago,estacionamiento
+cambié de carro como actualizo la placa,estacionamiento
+cuanto tarda en salir el engomado,estacionamiento
+la pluma no me deja salir,estacionamiento
+puedo registrar dos coches,estacionamiento
+como meto mi moto al estacionamiento,estacionamiento
+quiero pedir una camioneta para salida de campo,vehiculo
+como aparto un vehículo del instituto,vehiculo
+con cuanto tiempo pido el carro oficial,vehiculo
+necesito licencia para manejar los vehículos?,vehiculo
+cuantos dias maximo me prestan la camioneta,vehiculo
+puedo pedir vehículo para ir a guerrero a una campaña,vehiculo
+como reservo transporte para trabajo de campo,vehiculo
+mi compu no prende,soporte_computo
+la impresora no imprime a quien le digo,soporte_computo
+necesito que me instalen matlab,soporte_computo
+no tengo internet en mi cubículo,soporte_computo
+como pido soporte técnico,soporte_computo
+mi laptop esta muy lenta,soporte_computo
+se me descompuso el monitor,soporte_computo
+no me conecta el wifi,soporte_computo
+quien me ayuda a configurar el correo en outlook,soporte_computo
+hay una gotera en mi oficina,mantenimiento
+no sirve el aire acondicionado del laboratorio,mantenimiento
+se rompió la chapa de la puerta,mantenimiento
+como reporto que no hay agua en el baño,mantenimiento
+hay que cambiar unas lamparas,mantenimiento
+la silla de mi cubículo esta rota,mantenimiento
+quiero que pinten mi oficina,mantenimiento
+el contacto de luz echa chispas,mantenimiento
+como pongo un anuncio en las pantallas,pantallas
+quiero difundir mi seminario en las teles del instituto,pantallas
+que formato debe tener el video para las pantallas,pantallas
+cuanto tiempo dura mi anuncio en pantalla,pantallas
+se puede subir un pdf a las pantallas,pantallas
+como publico un cartel en las pantallas del pasillo,pantallas
+como pido una licencia al consejo interno,licencias_consejo
+cuantos dias de licencia tengo derecho,licencias_consejo
+necesito permiso para ir a un congreso como lo tramito,licencias_consejo
+la licencia con goce de sueldo como se pide,licencias_consejo
+que pasa si cancelo mi licencia,licencias_consejo
+quien aprueba las licencias,licencias_consejo
+cuando sesiona el consejo para ver mi licencia,licencias_consejo
+dónde veo si ya me aprobaron el aula,estado_solicitud
+como va mi solicitud del auditorio,estado_solicitud
+ya me aprobaron el sticker? donde lo veo,estado_solicitud
+donde reviso mis solicitudes de computo,estado_solicitud
+en que estado esta mi reporte de mantenimiento,estado_solicitud
+donde veo mis apartados de vehículo,estado_solicitud
+como se si me aceptaron el anuncio de pantallas,estado_solicitud
+donde veo mis licencias,estado_solicitud
+como cancelo mi reservación de aula,cancelar_solicitud
+ya no necesito el auditorio como lo cancelo,cancelar_solicitud
+puedo cancelar la camioneta que pedí,cancelar_solicitud
+como quito mi anuncio de las pantallas,cancelar_solicitud
+hasta cuando puedo cancelar una reservación,cancelar_solicitud
+me equivoque de fecha como cancelo,cancelar_solicitud
+como doy de baja mi solicitud de mantenimiento,cancelar_solicitud
+no me llegan los correos de psi,notificaciones
+como activo las notificaciones en el celular,notificaciones
+donde veo mis notificaciones,notificaciones
+que es la campanita de arriba,notificaciones
+como dejo de recibir tantos correos,notificaciones
+me llegan avisos repetidos,notificaciones
+cual es mi codigo para abrir las puertas,codigo_acceso
+olvide mi pin de acceso,codigo_acceso
+como cambio mi código de la puerta,codigo_acceso
+el lector no me reconoce el código,codigo_acceso
+donde veo mi código de acceso,codigo_acceso
+mi cuenta dice pendiente,cuenta_pendiente
+me sale que complete mi perfil,cuenta_pendiente
+por que no puedo usar psi si ya me registré,cuenta_pendiente
+como activo mi cuenta,cuenta_pendiente
+que pongo en sede área y subárea,cuenta_pendiente
+no puedo entrar a psi,iniciar_sesion
+me dice que mi cuenta ya no tiene acceso,iniciar_sesion
+con que correo entro a la plataforma,iniciar_sesion
+no me deja iniciar con mi gmail,iniciar_sesion
+olvidé mi contraseña de psi,iniciar_sesion
+apártame el aula 3 el lunes de 10 a 12,accion_reservar_aula
+reserva un aula para mañana a las 4,accion_reservar_aula
+quiero que me apartes un salón para el martes,accion_reservar_aula
+haz la reservación del aula 1 para el 20 de enero,accion_reservar_aula
+reserva el auditorio para mi seminario del viernes,accion_reservar_auditorio
+apártame el auditorio el 15 de febrero en la mañana,accion_reservar_auditorio
+pide el auditorio para mi examen de grado,accion_reservar_auditorio
+levanta un reporte porque mi impresora no jala,accion_solicitar_computo
+crea una solicitud de soporte para mi computadora,accion_solicitar_computo
+pide que vengan a instalarme office,accion_solicitar_computo
+reporta que no sirve el aire acondicionado del cubículo 3,accion_solicitar_mantenimiento
+levanta una solicitud de mantenimiento por una fuga,accion_solicitar_mantenimiento
+pide que arreglen la chapa de mi oficina,accion_solicitar_mantenimiento
+solicítame un sticker para mi carro,accion_solicitar_estacionamiento
+tramita mi tarjeta de estacionamiento,accion_solicitar_estacionamiento
+registra mi coche nuevo para el estacionamiento,accion_solicitar_estacionamiento
+llévame a la página de mis solicitudes,accion_abrir_pagina
+abre el calendario de aulas,accion_abrir_pagina
+ábreme mi código de acceso,accion_abrir_pagina
+llévame a la página de pantallas,accion_abrir_pagina
+muéstrame mis solicitudes,accion_ver_solicitudes
+que solicitudes tengo,accion_ver_solicitudes
+enséñame mis trámites,accion_ver_solicitudes
+lista mis reservaciones,accion_ver_solicitudes
+marca mis avisos como leídos,accion_marcar_avisos
+quita las notificaciones sin leer,accion_marcar_avisos
+pon todos mis avisos como leídos,accion_marcar_avisos
+cuantas solicitudes tengo pendientes,accion_o_dato_propio
+cancela mi reservación del jueves,accion_o_dato_propio
+cuando es mi próxima reservación,accion_o_dato_propio
+por que me denegaron el auditorio,accion_o_dato_propio
+cuantos días de licencia me quedan este año,accion_o_dato_propio
+quien atendió mi reporte de mantenimiento,accion_o_dato_propio
+cambia la hora de mi reservación,accion_o_dato_propio
+hola,saludo
+buenas tardes,saludo
+que tal,saludo
+hola encore,saludo
+buen día,saludo
+gracias,despedida
+muchas gracias eso era todo,despedida
+adiós,despedida
+nos vemos,despedida
+gracias por la ayuda,despedida
+empecemos de nuevo,reiniciar
+olvida todo,reiniciar
+nueva conversación,reiniciar
+borra lo anterior,reiniciar
+quien ganó el mundial,fuera_de_dominio
+cuál es la capital de francia,fuera_de_dominio
+cuéntame un chiste,fuera_de_dominio
+a qué hora cierra la biblioteca central,fuera_de_dominio
+cómo está el clima en coyoacán,fuera_de_dominio
+recomiéndame un restaurante cerca de cu,fuera_de_dominio
+cuánto es 2 más 2,fuera_de_dominio
+qué temblor hubo hoy,fuera_de_dominio

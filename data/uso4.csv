@@ -1,0 +1,79 @@
+texto,intencion
+el auditorio tiene proyector,reservar_espacio
+cómo sé si puedo usar el aula el sábado,reservar_espacio
+quién aprueba las reservaciones de aulas,reservar_espacio
+puedo reservar para alguien más,reservar_espacio
+tengo coche nuevo cómo lo registro,estacionamiento
+me cobraron por estacionarme es normal,estacionamiento
+el sticker va en el parabrisas,estacionamiento
+hay lugares reservados en el estacionamiento,estacionamiento
+para ir a campo qué vehículo pido,vehiculo
+tengo que llevar el carro lavado,vehiculo
+cuántas personas caben en la camioneta,vehiculo
+se puede pedir vehículo para una conferencia en otra ciudad,vehiculo
+no me abre word,soporte_computo
+mi monitor no da imagen,soporte_computo
+necesito acceso a una carpeta compartida,soporte_computo
+la impresora atasca el papel,soporte_computo
+se me cayó el café en el teclado,soporte_computo
+la llave del lavabo gotea,mantenimiento
+el sanitario no jala,mantenimiento
+se rompió el vidrio de mi ventana,mantenimiento
+el techo del laboratorio tiene manchas de humedad,mantenimiento
+la chapa del archivero no abre,mantenimiento
+cómo subo un anuncio a las pantallas,pantallas
+qué resolución deben tener las imágenes de pantallas,pantallas
+mi anuncio puede durar un mes en pantallas,pantallas
+quiero promocionar un taller en las pantallas del instituto,pantallas
+cómo pido licencia para una estancia corta,licencias_consejo
+puedo pedir licencia por motivos personales,licencias_consejo
+dónde lleno la licencia para el consejo,licencias_consejo
+cuántos días hábiles cuenta la licencia,licencias_consejo
+ya me contestaron lo del aula? dónde lo veo,estado_solicitud
+dónde reviso si mi solicitud de pantallas fue aprobada,estado_solicitud
+mi reporte de cómputo ya está atendido? dónde veo,estado_solicitud
+cómo reviso el estado de mi licencia,estado_solicitud
+cómo cancelo una reservación aprobada,cancelar_solicitud
+quiero cancelar mi licencia,cancelar_solicitud
+cómo anulo la solicitud de sticker,cancelar_solicitud
+cómo cancelo lo de mantenimiento,cancelar_solicitud
+no me llega la notificación cuando aprueban,notificaciones
+dónde configuro los avisos,notificaciones
+los avisos se borran solos,notificaciones
+el código de acceso caduca,codigo_acceso
+cómo abro el laboratorio con mi código,codigo_acceso
+no recuerdo mi código de 4 dígitos,codigo_acceso
+mi cuenta no se activa,cuenta_pendiente
+completé el perfil y sigue pendiente,cuenta_pendiente
+qué es el sobrenombre en el perfil,cuenta_pendiente
+no puedo entrar me dice que no tengo acceso,iniciar_sesion
+cómo cierro sesión,iniciar_sesion
+entro con google o con contraseña,iniciar_sesion
+aparta el aula 3 para el 14 de marzo de 10 a 12,accion_reservar_aula
+reserva un aula para mañana de 4 a 6,accion_reservar_aula
+reserva el auditorio el lunes 9 para la ceremonia,accion_reservar_auditorio
+aparta el auditorio para el jueves todo el día,accion_reservar_auditorio
+pide soporte porque no abre word,accion_solicitar_computo
+levanta un reporte porque mi monitor no da imagen,accion_solicitar_computo
+reporta que gotea la llave del lavabo,accion_solicitar_mantenimiento
+pide que cambien el vidrio roto,accion_solicitar_mantenimiento
+solicita el sticker de mi coche nuevo,accion_solicitar_estacionamiento
+haz mi trámite de estacionamiento,accion_solicitar_estacionamiento
+abre la página de mis licencias,accion_abrir_pagina
+llévame a crear un reporte de mantenimiento,accion_abrir_pagina
+muéstrame mis solicitudes de licencia,accion_ver_solicitudes
+qué solicitudes de aulas tengo,accion_ver_solicitudes
+marca mis avisos como vistos,accion_marcar_avisos
+quita el número de la campana,accion_marcar_avisos
+cuándo me aprobaron la licencia,accion_o_dato_propio
+qué aula me tocó,accion_o_dato_propio
+cuánto tiempo llevo esperando mi sticker,accion_o_dato_propio
+hola encore buenas tardes,saludo
+qué tal me ayudas con algo,saludo
+gracias encore hasta luego,despedida
+ya quedó gracias,despedida
+reinicia todo,reiniciar
+volver a empezar,reiniciar
+cuál es la montaña más alta de méxico,fuera_de_dominio
+dónde compro boletos de cine,fuera_de_dominio
+cómo me inscribo al gimnasio de cu,fuera_de_dominio

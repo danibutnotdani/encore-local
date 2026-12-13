@@ -1,0 +1,79 @@
+texto,intencion
+me urge un aula para hoy cómo le hago,reservar_espacio
+el auditorio se presta a estudiantes,reservar_espacio
+qué capacidad tiene el auditorio,reservar_espacio
+las aulas tienen aire acondicionado,reservar_espacio
+el sticker sirve para cualquier entrada,estacionamiento
+me multaron por estacionarme mal,estacionamiento
+cómo doy de baja un coche que ya no uso,estacionamiento
+la pluma se queda abierta,estacionamiento
+puedo pedir vehículo para una práctica escolar,vehiculo
+tengo que reportar el kilometraje,vehiculo
+quién entrega las llaves de la camioneta,vehiculo
+hay vehículo eléctrico,vehiculo
+mi computadora tarda mucho en prender,soporte_computo
+no puedo entrar a la intranet,soporte_computo
+se borró mi perfil de windows,soporte_computo
+necesito una cuenta de correo para un estudiante,soporte_computo
+mi bocina no suena,soporte_computo
+hay goteras en el pasillo,mantenimiento
+se trabó la ventana del cubículo,mantenimiento
+falta luz en el estacionamiento,mantenimiento
+el lavabo está tapado,mantenimiento
+hay moho en el techo,mantenimiento
+puedo poner un aviso urgente en las pantallas,pantallas
+las pantallas pasan avisos de la unam,pantallas
+mi anuncio salió cortado en la pantalla,pantallas
+cómo elimino un anuncio que ya pasó,pantallas
+cómo pido licencia para un curso de verano,licencias_consejo
+puedo pedir licencia para un trámite personal,licencias_consejo
+la licencia se aprueba en la sesión del consejo,licencias_consejo
+qué formato uso para la licencia,licencias_consejo
+dónde veo si ya me dieron el auditorio,estado_solicitud
+cómo checo si aprobaron mi anuncio,estado_solicitud
+dónde reviso mis solicitudes de vehículo,estado_solicitud
+ya atendieron mi reporte de la gotera? dónde veo,estado_solicitud
+cómo cancelo la solicitud de vehículo de la próxima semana,cancelar_solicitud
+cómo quito un anuncio que pedí,cancelar_solicitud
+puedo cancelar una solicitud de mantenimiento ya asignada,cancelar_solicitud
+cómo cancelo mi aula del viernes,cancelar_solicitud
+los avisos me llegan dos veces,notificaciones
+cómo veo un aviso que borré,notificaciones
+qué avisos manda psi,notificaciones
+el lector me pide código y no lo sé,codigo_acceso
+cómo comparto el acceso con un alumno,codigo_acceso
+el código cambia cada semestre,codigo_acceso
+mi registro no está completo,cuenta_pendiente
+cómo termino de configurar mi cuenta,cuenta_pendiente
+me dice que falta mi subárea,cuenta_pendiente
+psi no carga cuando inicio sesión,iniciar_sesion
+cómo entro si mi correo cambió,iniciar_sesion
+me pide verificar mi cuenta,iniciar_sesion
+aparta el aula 6 el miércoles de 8 a 10,accion_reservar_aula
+reserva un aula para mi grupo el jueves,accion_reservar_aula
+reserva el auditorio el sábado para una jornada,accion_reservar_auditorio
+pide el auditorio para mi informe anual,accion_reservar_auditorio
+pide que revisen mi bocina,accion_solicitar_computo
+levanta un reporte porque no entro a la intranet,accion_solicitar_computo
+reporta el moho del techo,accion_solicitar_mantenimiento
+pide que destapen el lavabo,accion_solicitar_mantenimiento
+haz la solicitud de sticker para mi coche,accion_solicitar_estacionamiento
+pide un tarjetón nuevo,accion_solicitar_estacionamiento
+abre la página de mis vehículos,accion_abrir_pagina
+llévame a mantenimiento,accion_abrir_pagina
+muéstrame mis reservaciones de salones,accion_ver_solicitudes
+qué solicitudes de vehículo tengo,accion_ver_solicitudes
+marca como leídos los avisos,accion_marcar_avisos
+quita todos los pendientes de la campana,accion_marcar_avisos
+quién canceló mi aula,accion_o_dato_propio
+cuándo me llega el sticker,accion_o_dato_propio
+por qué está detenida mi solicitud,accion_o_dato_propio
+hola buenas tardes,saludo
+buenos días me ayudas,saludo
+gracias hasta pronto,despedida
+listo gracias,despedida
+reinicia la plática,reiniciar
+empecemos nuevamente,reiniciar
+cuál es la moneda de japón,fuera_de_dominio
+cómo se hace un origami,fuera_de_dominio
+quién pintó la mona lisa,fuera_de_dominio

@@ -1,0 +1,79 @@
+texto,intencion
+hay que reservar con tiempo el auditorio,reservar_espacio
+qué aula es la más grande,reservar_espacio
+cómo hago una reservación recurrente,reservar_espacio
+puedo reservar un aula sin ser investigador,reservar_espacio
+mi sticker se despegó,estacionamiento
+la pluma me cobra al salir,estacionamiento
+cómo sé si tengo sticker vigente,estacionamiento
+me dieron otra placa cómo actualizo el estacionamiento,estacionamiento
+hay vehículos para ir a oaxaca,vehiculo
+el vehículo se entrega con tanque lleno,vehiculo
+necesito un carro para mover equipo de laboratorio,vehiculo
+cuánto antes devuelvo la camioneta,vehiculo
+no puedo instalar actualizaciones,soporte_computo
+mi computadora está infectada,soporte_computo
+no funciona el cañón del salón,soporte_computo
+la red se cae a cada rato,soporte_computo
+necesito acceso al servidor,soporte_computo
+hay una fuga en la azotea,mantenimiento
+la tapa del registro está rota,mantenimiento
+el extintor está vacío,mantenimiento
+el ventilador no gira,mantenimiento
+hay ratas en el almacén,mantenimiento
+puedo anunciar un curso en las pantallas,pantallas
+quién se encarga de las pantallas,pantallas
+cuánto dura cada anuncio en las pantallas,pantallas
+las pantallas son de todos los edificios,pantallas
+la licencia se pide en psi,licencias_consejo
+qué tipo de permisos da el consejo,licencias_consejo
+cuántas licencias puedo tener al mismo tiempo,licencias_consejo
+me pagan durante la licencia,licencias_consejo
+ya respondieron mi solicitud de aula? dónde se ve,estado_solicitud
+cómo reviso si aprobaron mi vehículo,estado_solicitud
+dónde veo si ya me atendieron lo de cómputo,estado_solicitud
+dónde consulto el estado de mi anuncio,estado_solicitud
+cómo libero el aula que aparté,cancelar_solicitud
+cómo cancelo el apartado de vehículo de mañana,cancelar_solicitud
+quiero cancelar mi anuncio de pantallas,cancelar_solicitud
+cómo cancelo una solicitud de licencia,cancelar_solicitud
+no recibo avisos en mi celular,notificaciones
+cómo marco un aviso como importante,notificaciones
+los avisos llegan también por correo,notificaciones
+qué hago si olvidé mi código de puertas,codigo_acceso
+el código lo da psi,codigo_acceso
+mi código abre todas las puertas,codigo_acceso
+me falta completar algo en mi perfil,cuenta_pendiente
+cuenta pendiente qué significa,cuenta_pendiente
+cómo actualizo mi área en el perfil,cuenta_pendiente
+no logro iniciar sesión,iniciar_sesion
+me dice que mi correo no está permitido,iniciar_sesion
+cómo salgo de mi cuenta,iniciar_sesion
+aparta el aula 2 el viernes 7 de 10 a 12,accion_reservar_aula
+resérvame un salón para el lunes temprano,accion_reservar_aula
+reserva el auditorio para mi examen de doctorado,accion_reservar_auditorio
+aparta el auditorio el miércoles 11 por la tarde,accion_reservar_auditorio
+levanta un ticket porque mi compu está infectada,accion_solicitar_computo
+pide acceso al servidor para mí,accion_solicitar_computo
+reporta la fuga de la azotea,accion_solicitar_mantenimiento
+pide que revisen el extintor,accion_solicitar_mantenimiento
+tramita el sticker de mi coche,accion_solicitar_estacionamiento
+pide un sticker nuevo porque se despegó,accion_solicitar_estacionamiento
+abre la página de mis avisos,accion_abrir_pagina
+llévame a pantallas,accion_abrir_pagina
+muéstrame mis licencias,accion_ver_solicitudes
+qué reservaciones tengo,accion_ver_solicitudes
+deja la campana en cero,accion_marcar_avisos
+marca mis notificaciones,accion_marcar_avisos
+qué técnico atendió mi reporte,accion_o_dato_propio
+cuándo me entregan el sticker,accion_o_dato_propio
+qué contestaron de mi apartado de vehículo,accion_o_dato_propio
+hola buenas me ayudas,saludo
+qué tal buenas tardes,saludo
+muchas gracias eso es todo,despedida
+gracias ya me ayudaste,despedida
+reinicia,reiniciar
+olvídalo todo y empecemos,reiniciar
+cuánto cuesta un boleto de avión,fuera_de_dominio
+cómo se juega ajedrez,fuera_de_dominio
+cuál es el animal más grande,fuera_de_dominio
