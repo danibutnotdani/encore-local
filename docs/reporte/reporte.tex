@@ -281,6 +281,8 @@ Para PSI, el resultado es la pieza que faltaba en Encore: un enrutador que decid
 
 \textbf{Limitaciones.} (1) El dataset es redactado, no tomado de conversaciones reales; el siguiente paso es reentrenar con los mensajes que PSI registre. (2) El stemming borra el modo del verbo, que es justo lo que separa una duda de una acción. (3) La detección de varias acciones parte el texto con reglas fijas y se le escapan las acciones sin conector. (4) Cada dato de una acción se guarda como texto libre; validarlo le toca a la plataforma. (5) \intencion{fuera\_de\_dominio} es una clase abierta. (6) El margen de aclaración (0.10) y la meta de 0.90 se fijaron a mano. (7) Si cambia una regla o una ruta de PSI, hay que actualizar \texttt{respuestas.json}. (8) El costo de Bedrock se midió con un grupo pequeño de cuentas; la proyección a todo el instituto es lineal y no considera caché.
 
+\textbf{Uso de herramientas de IA.} Además del apoyo en la redacción de frases del dataset (sección~3), se usó Claude Opus 5.5 (Anthropic) como asistente para los cálculos numéricos y estadísticos del reporte: las métricas de clasificación y su comparación, la elección de los umbrales por validación cruzada, las confianzas medias, los costos, tokens y latencias de Bedrock, la proyección de costo y la latencia del clasificador. Todas las métricas salen del código del repositorio (scikit-learn) y se reproducen con \texttt{python -m src.entrenar} y \texttt{python -m src.evaluar}; las de Bedrock, de CloudWatch.
+
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}\small
 \bibitem{sklearn} F.~Pedregosa \emph{et al.}, «Scikit-learn: Machine Learning in Python», \emph{Journal of Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
