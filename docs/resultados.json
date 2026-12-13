@@ -3,112 +3,94 @@
   "metricas_prueba": {
     "naive_bayes": {
       "accuracy": 0.9,
-      "precision_macro": 0.9190476190476191,
+      "precision_macro": 0.9056776556776557,
       "recall_macro": 0.8999999999999999,
-      "f1_macro": 0.8955017205017205
+      "f1_macro": 0.8951048951048952
     },
     "regresion_logistica": {
-      "accuracy": 0.8846153846153846,
-      "precision_macro": 0.892948717948718,
-      "recall_macro": 0.8846153846153846,
-      "f1_macro": 0.8820707070707071
+      "accuracy": 0.9076923076923077,
+      "precision_macro": 0.9121794871794872,
+      "recall_macro": 0.9076923076923078,
+      "f1_macro": 0.9031468531468531
     }
   },
   "ruta_acciones_prueba": {
-    "umbral": 0.45,
-    "precision": 0.975609756097561,
-    "cobertura": 0.925
+    "umbral": 0.5,
+    "precision": 0.9736842105263158,
+    "cobertura": 0.9
   },
   "errores": [
     {
       "texto": "bueno, me despido",
       "real": "despedida",
       "predicho": "saludo",
-      "confianza": 0.968
-    },
-    {
-      "texto": "qué día es hoy",
-      "real": "fuera_de_dominio",
-      "predicho": "despedida",
-      "confianza": 0.469
+      "confianza": 0.96
     },
     {
       "texto": "cambia el aula de mi reservación del jueves",
       "real": "accion_o_dato_propio",
       "predicho": "accion_reservar_aula",
-      "confianza": 0.456
+      "confianza": 0.579
+    },
+    {
+      "texto": "cancela mi solicitud de pantallas",
+      "real": "accion_o_dato_propio",
+      "predicho": "cancelar_solicitud",
+      "confianza": 0.655
     },
     {
       "texto": "hazme la solicitud de licencia",
       "real": "accion_o_dato_propio",
       "predicho": "licencias_consejo",
-      "confianza": 0.925
-    },
-    {
-      "texto": "con qué correo me meto",
-      "real": "iniciar_sesion",
-      "predicho": "notificaciones",
-      "confianza": 0.478
+      "confianza": 0.911
     },
     {
       "texto": "necesito el auditorio para una conferencia",
       "real": "reservar_espacio",
       "predicho": "accion_reservar_auditorio",
-      "confianza": 0.908
+      "confianza": 0.904
     },
     {
       "texto": "cómo veo qué salones están libres",
       "real": "reservar_espacio",
       "predicho": "estado_solicitud",
-      "confianza": 0.297
+      "confianza": 0.299
     },
     {
-      "texto": "qué piden para prestarme un carro",
-      "real": "vehiculo",
-      "predicho": "accion_solicitar_estacionamiento",
-      "confianza": 0.382
-    },
-    {
-      "texto": "no enciende mi pc",
-      "real": "soporte_computo",
-      "predicho": "accion_solicitar_computo",
-      "confianza": 0.454
-    },
-    {
-      "texto": "cómo reporto un foco fundido",
-      "real": "mantenimiento",
-      "predicho": "accion_solicitar_mantenimiento",
-      "confianza": 0.751
-    },
-    {
-      "texto": "qué significa la campana",
-      "real": "notificaciones",
-      "predicho": "accion_marcar_avisos",
-      "confianza": 0.224
+      "texto": "cuántos días de licencia me dan por año",
+      "real": "licencias_consejo",
+      "predicho": "accion_o_dato_propio",
+      "confianza": 0.639
     },
     {
       "texto": "en qué página está mi pin para entrar",
       "real": "codigo_acceso",
       "predicho": "iniciar_sesion",
-      "confianza": 0.351
+      "confianza": 0.714
     },
     {
       "texto": "solicita que revisen mi computadora, hace ruidos raros",
       "real": "accion_solicitar_computo",
       "predicho": "soporte_computo",
-      "confianza": 0.303
+      "confianza": 0.72
+    },
+    {
+      "texto": "reporta que se rompió el vidrio de la ventana del pasillo",
+      "real": "accion_solicitar_mantenimiento",
+      "predicho": "mantenimiento",
+      "confianza": 0.721
     },
     {
       "texto": "registra mi carro en el estacionamiento",
       "real": "accion_solicitar_estacionamiento",
       "predicho": "estacionamiento",
-      "confianza": 0.511
+      "confianza": 0.819
     },
     {
       "texto": "abre el calendario de reservaciones de aulas",
       "real": "accion_abrir_pagina",
       "predicho": "reservar_espacio",
-      "confianza": 0.619
+      "confianza": 0.537
     }
   ]
 }

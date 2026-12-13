@@ -5,26 +5,24 @@ Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intenció
 ## Paráfrasis de una misma intención
 
 **Usuario:** ¿dónde pido el sticker para el coche?  
-**Encore** [estacionamiento, 0.91, atendido=True]: Necesita los datos de su vehículo para la [solicitud](/igef/tecnica/computo/estacionamiento/solicitar); una placa, un sticker vigente. Si la pluma no le deja entrar o salir, puede que su sticker haya quedado marcado como dentro: el servicio puede corregirlo, acérquese a él.
+**Encore** [estacionamiento, 0.97, atendido=True]: Necesita los datos de su vehículo para la [solicitud](/igef/tecnica/computo/estacionamiento/solicitar); una placa, un sticker vigente. Si la pluma no le deja entrar o salir, puede que su sticker haya quedado marcado como dentro: el servicio puede corregirlo, acérquese a él.
 
 **Usuario:** /reiniciar  
 **Encore** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
 
 **Usuario:** necesito el engomado para meter mi carro al instituto  
-**Encore** [accion_solicitar_estacionamiento, 0.80, atendido=False]: Claro, armo su solicitud de sticker de estacionamiento con proponer_solicitud, formulario «estacionamiento».  
-  
-¿Qué marca es su vehículo?
+**Encore** [estacionamiento, 0.44, atendido=True]: Necesita los datos de su vehículo para la [solicitud](/igef/tecnica/computo/estacionamiento/solicitar); una placa, un sticker vigente. Si la pluma no le deja entrar o salir, puede que su sticker haya quedado marcado como dentro: el servicio puede corregirlo, acérquese a él.
 
 ## Frases nuevas con faltas de ortografía
 
 **Usuario:** kiero publicar un bideo en las pantayas  
-**Encore** [pantallas, 1.00, atendido=True]: Suba imágenes o video MP4 (hasta 100 MB por archivo) a la carpeta de su [solicitud](/igef/tecnica/computo/pantallas/solicitar). Al terminar el periodo, el servicio la retira de las pantallas.
+**Encore** [pantallas, 0.99, atendido=True]: Suba imágenes o video MP4 (hasta 100 MB por archivo) a la carpeta de su [solicitud](/igef/tecnica/computo/pantallas/solicitar). Al terminar el periodo, el servicio la retira de las pantallas.
 
 **Usuario:** /reiniciar  
 **Encore** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
 
 **Usuario:** se descompuso la yave del baño  
-**Encore** [soporte_computo, 0.52, atendido=True]: Pida apoyo en [Crear Solicitud de Servicio de Cómputo](/igef/tecnica/computo/servicio/solicitud). El servicio asigna a una o más personas técnicas y le avisa; al terminar, la finalizan con una nota de lo que se hizo.
+**Encore** [mantenimiento, 0.82, atendido=True]: Repórtelo en [Crear Solicitud de Mantenimiento](/igef/tecnica/infraestructura/mantenimiento/solicitud). Su solicitud recibe un folio; el servicio la autoriza, asigna a quien hará el trabajo y la finaliza con una nota. Le avisamos en cada paso.
 
 ## Contexto de varios turnos (apartar un lugar y cancelarlo)
 
@@ -43,7 +41,7 @@ Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intenció
 ## Diagnóstico de inicio de sesión (cuenta pendiente)
 
 **Usuario:** no me deja entrar  
-**Encore** [iniciar_sesion, 0.95, atendido=True]: Revisemos por qué no puede entrar.  
+**Encore** [iniciar_sesion, 0.75, atendido=True]: Revisemos por qué no puede entrar.  
   
 ¿Ve un aviso de cuenta pendiente o el formulario «Completa tu perfil»?
 
@@ -69,7 +67,7 @@ Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intenció
 ## Saludo con contenido
 
 **Usuario:** hola, quiero apartar un aula  
-**Encore** [reservar_espacio, 0.84, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
+**Encore** [reservar_espacio, 0.92, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
 
 **Usuario:** gracias  
 **Encore** [despedida, 1.00, atendido=False]: ¡Con gusto! Aquí estoy si surge otra duda.
@@ -83,7 +81,7 @@ Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intenció
 **Encore** [estado_solicitud, 1.00, atendido=True]: Revísela en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes); ahí ve si está pendiente, aprobada o denegada. Además le avisamos por correo y en la plataforma cuando cambia.
 
 **Usuario:** ¿y si la quiero cancelar?  
-**Encore** [cancelar_solicitud, 0.99, atendido=True]: Puede cancelar su publicación mientras esté pendiente; al terminar su periodo, el servicio la retira de las pantallas. Está en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes).
+**Encore** [cancelar_solicitud, 1.00, atendido=True]: Puede cancelar su publicación mientras esté pendiente; al terminar su periodo, el servicio la retira de las pantallas. Está en [Mis Solicitudes de Publicación en Pantalla](/igef/tecnica/computo/pantallas/solicitudes).
 
 ## Dato propio o acción sin herramienta (se cede al agente completo)
 
@@ -91,7 +89,7 @@ Generadas con `python -m src.evaluar` (semilla fija). Entre corchetes: intenció
 **Encore** [accion_o_dato_propio, 0.96, atendido=False]: Para eso hay que entrar a su cuenta: desde el panel de Encore en PSI puedo consultarlo o hacerlo con usted.
 
 **Usuario:** cancela mi reservación del viernes  
-**Encore** [accion_o_dato_propio, 0.83, atendido=False]: Eso necesita ver sus datos o hacer el trámite por usted, y aquí solo explico cómo funciona PSI. Pídamelo desde el panel de Encore en la plataforma y lo hacemos juntos.
+**Encore** [accion_o_dato_propio, 0.96, atendido=False]: Eso necesita ver sus datos o hacer el trámite por usted, y aquí solo explico cómo funciona PSI. Pídamelo desde el panel de Encore en la plataforma y lo hacemos juntos.
 
 ## Acción con formulario: los datos se piden uno por turno
 
@@ -138,13 +136,13 @@ Revise los datos y confírmelos en la tarjeta.
 ## Varias acciones en un mensaje (se cede al agente completo)
 
 **Usuario:** aparta el auditorio el viernes y marca mis avisos como leídos  
-**Encore** [accion_marcar_avisos, 0.58, atendido=False, varias=True]: Me pide varias cosas a la vez; eso lo atiende el agente completo de Encore.
+**Encore** [accion_marcar_avisos, 0.72, atendido=False, varias=True]: Me pide varias cosas a la vez; eso lo atiende el agente completo de Encore.
 
 **Usuario:** /reiniciar  
 **Encore** [reiniciar, 1.00, atendido=False]: Listo, empecemos de nuevo. ¿Qué duda tiene de PSI?
 
 **Usuario:** aparta el aula, ábreme avisos  
-**Encore** [accion_reservar_aula, 0.55, atendido=False, varias=True]: Me pide varias cosas a la vez; eso lo atiende el agente completo de Encore.
+**Encore** [accion_reservar_aula, 0.53, atendido=False, varias=True]: Me pide varias cosas a la vez; eso lo atiende el agente completo de Encore.
 
 ## Fuera de dominio
 
@@ -152,7 +150,7 @@ Revise los datos y confírmelos en la tarjeta.
 **Encore** [fuera_de_dominio, 0.96, atendido=False]: Esa pregunta está fuera de lo que sé. Puedo explicarle cómo usar PSI.
 
 **Usuario:** ¿quién ganó el partido?  
-**Encore** [fuera_de_dominio, 0.97, atendido=False]: Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.
+**Encore** [fuera_de_dominio, 0.98, atendido=False]: Eso no es de mi tema: solo resuelvo dudas sobre el uso de PSI.
 
 ## Reinicio por intención
 
@@ -163,4 +161,4 @@ Revise los datos y confírmelos en la tarjeta.
 **Encore** [reiniciar, 1.00, atendido=False]: Conversación reiniciada. Cuénteme.
 
 **Usuario:** aula  
-**Encore** [reservar_espacio, 0.69, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.
+**Encore** [reservar_espacio, 0.95, atendido=True]: Para Reservación de Aulas, entre a [crear la solicitud](/igef/tecnica/computo/aulas/reservar). Antes revise el [calendario](/igef/tecnica/computo/aulas/calendario), que muestra lo reservado y los horarios libres. Su solicitud queda pendiente hasta que el servicio la aprueba; le avisamos cuando cambia de estado. Al aprobarse su reservación, su credencial de acceso queda habilitada para esa aula en el horario reservado.

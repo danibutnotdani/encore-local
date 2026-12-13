@@ -14,10 +14,11 @@ Son 26 intenciones: 5 de conversación, 13 dudas de PSI y 8 acciones. El bot res
 
 | Archivo | Frases | Por intención | Uso |
 |---|---|---|---|
-| `train.csv` | 662 | 25 (33 en `estado_solicitud`, 29 en `accion_o_dato_propio`) | Entrenamiento, búsqueda de hiperparámetros y ajuste de los dos umbrales (validación cruzada) |
+| `train.csv` | 1,196 | 30 a 82 | Entrenamiento, búsqueda de hiperparámetros y ajuste de los dos umbrales (validación cruzada) |
 | `test.csv` | 130 | 5 | Evaluación final, una sola vez |
+| `uso.csv` … `uso11.csv` | 997 | variable | Prueba de uso del diálogo completo (`python -m src.probar_uso`) |
 
-Las 12 frases de más se agregaron después de usar Encore en producción, a partir de lo que falló ahí: preguntas por el estado que nombran el servicio («dónde veo mis reservaciones de aulas», «en qué va mi solicitud de mantenimiento»), que se tomaban como «cómo pedirlo», y preguntas por datos propios («cuántas solicitudes de aulas tengo pendientes»), que pedían una aclaración en lugar de cederse. El conjunto de prueba no se tocó.
+La primera versión tuvo 650 frases (25 por intención). Las demás se agregaron en rondas: primero con lo que falló en producción (preguntas por el estado que nombran el servicio, como «dónde veo mis reservaciones de aulas», que se tomaban como «cómo pedirlo»), después con lo que fallaba en cada banco de uso: vocabulario de cada servicio, estado o cancelación con el servicio nombrado y preguntas por datos propios. Cada frase nueva se redactó distinto de la del banco que la motivó, y cada banco nuevo se escribió desde cero. El banco 11 no guió ninguna ronda: solo mide. El conjunto de prueba no se tocó.
 
 Formato: CSV en UTF-8 con dos columnas: `texto` (la frase tal como la escribiría una persona) e `intencion` (la etiqueta).
 
